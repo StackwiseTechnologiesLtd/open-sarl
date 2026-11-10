@@ -1242,7 +1242,7 @@
 .corporate-stamp--overlay {
   position: absolute;
   z-index: 2;
-  top: -2mm;
+  top: -16mm;
   right: auto;
   left: 40mm;
   display: block;
@@ -1289,7 +1289,7 @@
 
 .receipt-sign .signatory-block > .corporate-stamp,
 .receipt-sign .corporate-stamp--overlay {
-  top: 2mm;
+  top: -12mm;
   right: auto;
   left: 40mm;
   height: 58mm;
