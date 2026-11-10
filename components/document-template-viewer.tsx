@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { DocumentA4Viewport } from "@/components/document-a4-viewport";
-import { CorporateStamp } from "@/components/brand/corporate-stamp";
+import { SignatoryBlock } from "@/components/brand/corporate-stamp";
 import { OpenDocumentSheet } from "@/components/open-document-sheet";
 import { documentTemplateCatalog, type DocumentTemplateId } from "@/lib/document-templates";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
@@ -61,10 +61,9 @@ function LetterheadLetterBody({ locale }: { locale: Locale }) {
       <p className="doc-letter-prose">{lh.bodyParagraph1}</p>
       <p className="doc-letter-prose">{lh.bodyParagraph2}</p>
       {lh.closing ? <p className="doc-letter-prose">{lh.closing}</p> : null}
-      <div className="doc-letter-signoff">
+      <SignatoryBlock>
         <p className="doc-letter-prose doc-letter-signature whitespace-pre-line">{lh.signatureBlock}</p>
-        <CorporateStamp className="corporate-stamp--composer" />
-      </div>
+      </SignatoryBlock>
     </>
   );
 }

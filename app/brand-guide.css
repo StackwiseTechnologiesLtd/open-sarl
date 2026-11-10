@@ -1217,15 +1217,41 @@
   letter-spacing: -0.03em;
 }
 
-.corporate-stamp {
+.signatory-block {
+  position: relative;
+  margin-top: 0.35rem;
+  min-height: 52mm;
+}
+
+.signatory-block__text {
+  position: relative;
+  z-index: 1;
+  min-height: 48mm;
+  padding: 0.15rem 0 0 0.35rem;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.signatory-block__text .receipt-for {
+  margin-top: 0;
+}
+
+/* Stamp sits on top of signature lines (not stacked above in document flow). */
+.signatory-block > .corporate-stamp,
+.corporate-stamp--overlay {
+  position: absolute;
+  z-index: 2;
+  top: -2mm;
+  left: -1mm;
   display: block;
   width: auto;
-  height: 32mm;
-  max-width: 42mm;
-  min-width: 28mm;
-  margin: 0.75rem 0 0.35rem;
+  height: 78mm;
+  max-width: 86mm;
+  min-width: 60mm;
+  margin: 0;
   object-fit: contain;
   object-position: left center;
+  pointer-events: none;
 }
 
 .letter-sign {
@@ -1234,10 +1260,42 @@
   line-height: 1.45;
 }
 
+.letter-sign .signatory-block > .corporate-stamp,
+.letter-sign .corporate-stamp--overlay {
+  height: 76mm;
+}
+
+.letter-sign .signatory-block__text {
+  padding: 8mm 0 0 22mm;
+  min-height: 50mm;
+}
+
 .receipt-sign {
   margin-top: 28px;
   font-size: 15px;
   line-height: 1.45;
+}
+
+.receipt-sign > .signatory-block {
+  margin-top: 0.65rem;
+  min-height: 56mm;
+}
+
+.receipt-sign .signatory-block > .corporate-stamp,
+.receipt-sign .corporate-stamp--overlay {
+  top: 0;
+  left: 0;
+  height: 82mm;
+  max-width: 90mm;
+}
+
+.receipt-sign .signatory-block__text {
+  min-height: 52mm;
+  padding: 10mm 0 0 24mm;
+}
+
+.receipt-sign .signatory-block__text .receipt-for {
+  margin-top: 0;
 }
 
 .receipt-for {
