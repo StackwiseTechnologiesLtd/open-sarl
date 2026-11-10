@@ -1246,9 +1246,9 @@
   left: -1mm;
   display: block;
   width: auto;
-  height: 78mm;
-  max-width: 86mm;
-  min-width: 60mm;
+  height: 70mm;
+  max-width: 76mm;
+  min-width: 0;
   margin: 0;
   object-fit: contain;
   object-position: left center;
@@ -1263,12 +1263,13 @@
 
 .letter-sign .signatory-block > .corporate-stamp,
 .letter-sign .corporate-stamp--overlay {
-  height: 76mm;
+  height: 64mm;
+  max-width: 68mm;
 }
 
 .letter-sign .signatory-block__text {
-  padding: 8mm 0 0 22mm;
-  min-height: 50mm;
+  padding: 6mm 0 0 40mm;
+  min-height: 46mm;
 }
 
 .receipt-sign {
@@ -1279,20 +1280,21 @@
 
 .receipt-sign > .signatory-block {
   margin-top: 0.65rem;
-  min-height: 56mm;
+  min-height: 48mm;
 }
 
 .receipt-sign .signatory-block > .corporate-stamp,
 .receipt-sign .corporate-stamp--overlay {
-  top: 0;
+  top: 2mm;
   left: 0;
-  height: 82mm;
-  max-width: 90mm;
+  height: 58mm;
+  max-width: 64mm;
+  min-width: 0;
 }
 
 .receipt-sign .signatory-block__text {
-  min-height: 52mm;
-  padding: 10mm 0 0 24mm;
+  min-height: 44mm;
+  padding: 6mm 0 0 42mm;
 }
 
 .receipt-sign .signatory-block__text .receipt-for {
