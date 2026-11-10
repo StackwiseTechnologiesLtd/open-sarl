@@ -45,6 +45,7 @@ export const letterArt = {
   topStrip: "/images/letter-top-strip.svg",
   bottomStrip: "/images/footer-strip.svg",
   background: "/images/background-icon.svg",
+  corporateStamp: "/images/open-corporate-stamp.png",
 } as const;
 
 export function stripSvg(svg: string) {

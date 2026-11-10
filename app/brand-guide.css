@@ -1217,6 +1217,22 @@
   letter-spacing: -0.03em;
 }
 
+.corporate-stamp {
+  display: block;
+  width: auto;
+  height: 4.25rem;
+  max-width: min(5rem, 32vw);
+  margin: 0.65rem 0 0.35rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.letter-sign {
+  margin-top: 1.25rem;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 .receipt-sign {
   margin-top: 28px;
   font-size: 15px;

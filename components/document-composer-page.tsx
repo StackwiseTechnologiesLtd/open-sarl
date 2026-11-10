@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { CorporateStamp } from "@/components/brand/corporate-stamp";
 import {
   InvoiceSheet,
   LetterSheet,
@@ -199,7 +200,10 @@ function ComposerPreview({
           <p className="doc-letter-prose">{f.salutation}</p>
           <p className="doc-letter-prose">{f.bodyParagraph1}</p>
           <p className="doc-letter-prose">{f.bodyParagraph2}</p>
-          <p className="doc-letter-prose doc-letter-signature whitespace-pre-line">{f.signatureBlock}</p>
+          <div className="doc-letter-signoff">
+            <p className="doc-letter-prose doc-letter-signature whitespace-pre-line">{f.signatureBlock}</p>
+            <CorporateStamp className="corporate-stamp--composer" />
+          </div>
         </OpenDocumentSheet>
         {extras}
       </>

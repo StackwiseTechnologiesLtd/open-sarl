@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { Logo } from "@/components/logo";
 import { EnvelopeDecor } from "@/components/brand/envelope-decor";
+import { CorporateStamp } from "@/components/brand/corporate-stamp";
 import {
   MailIcon,
   PhoneIcon,
@@ -157,6 +158,12 @@ export function LetterSheet({
           ) : null}
         </section>
       ))}
+      <div className="letter-sign">
+        <CorporateStamp />
+        <p className="receipt-for">{copy.receiptSign}</p>
+        <p className="receipt-name">{cardIdentity.name}</p>
+        <p>{cardIdentity.title}</p>
+      </div>
     </StationerySheet>
   );
 }
@@ -292,6 +299,7 @@ export function ReceiptSheet({
       </div>
       <div className="receipt-sign">
         <p>{data?.place ?? copy.receiptPlace}</p>
+        <CorporateStamp />
         <p className="receipt-for">{data?.signLabel ?? copy.receiptSign}</p>
         <p className="receipt-name">{cardIdentity.name}</p>
         <p>{cardIdentity.title}</p>

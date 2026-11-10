@@ -360,6 +360,8 @@ const fr = {
     { href: "/images/open-logo.svg", label: "Verrouillage SVG (legacy)" },
     { href: "/images/open-logo-mark.svg", label: "Symbole SVG" },
     { href: "/images/open-qr.svg", label: "QR du site SVG" },
+    { href: "/images/open-corporate-stamp.png", label: "Cachet officiel PNG" },
+    { href: "/downloads/OPEN_Corporate_Stamp.pdf", label: "Cachet officiel PDF" },
   ],
   qrAlt: "QR vers " + siteUrl,
 };
@@ -586,6 +588,8 @@ const en = {
     { href: "/images/open-logo.svg", label: "Lockup SVG (legacy)" },
     { href: "/images/open-logo-mark.svg", label: "Symbol SVG" },
     { href: "/images/open-qr.svg", label: "Site QR SVG" },
+    { href: "/images/open-corporate-stamp.png", label: "Corporate stamp PNG" },
+    { href: "/downloads/OPEN_Corporate_Stamp.pdf", label: "Corporate stamp PDF" },
   ],
   qrAlt: "QR code for " + siteUrl,
 };
