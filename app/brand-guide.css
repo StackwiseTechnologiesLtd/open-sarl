@@ -1294,7 +1294,7 @@
 
 .receipt-sign .signatory-block__text {
   min-height: 44mm;
-  padding: 6mm 0 0 42mm;
+  padding: 0;
 }
 
 .receipt-sign .signatory-block__text .receipt-for {
