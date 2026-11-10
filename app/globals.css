@@ -2467,9 +2467,10 @@ button:focus-visible {
 }
 
 .doc-letter-signoff .corporate-stamp--composer {
-  height: 3.5rem;
-  max-width: 4rem;
-  margin: 0.5rem 0 0.25rem;
+  height: 32mm;
+  max-width: 42mm;
+  min-width: 28mm;
+  margin: 0.65rem 0 0.35rem;
 }
 
 .doc-letter-prose--placeholder {

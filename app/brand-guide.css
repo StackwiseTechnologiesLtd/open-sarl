@@ -1220,9 +1220,10 @@
 .corporate-stamp {
   display: block;
   width: auto;
-  height: 4.25rem;
-  max-width: min(5rem, 32vw);
-  margin: 0.65rem 0 0.35rem;
+  height: 32mm;
+  max-width: 42mm;
+  min-width: 28mm;
+  margin: 0.75rem 0 0.35rem;
   object-fit: contain;
   object-position: left center;
 }
