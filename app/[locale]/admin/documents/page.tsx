@@ -5,6 +5,6 @@ type Props = { params: Promise<{ locale: string }> };
 
 export default async function DocumentsHubPage({ params }: Props) {
   const { locale } = await params;
-  if (!isLocale(locale)) redirect("/fr/branding#documents");
-  redirect(`/${locale}/branding#documents`);
+  if (!isLocale(locale)) redirect("/fr/admin/branding#documents");
+  redirect(`/${locale}/admin/branding#documents`);
 }

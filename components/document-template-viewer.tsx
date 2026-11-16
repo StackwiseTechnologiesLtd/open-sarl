@@ -170,7 +170,7 @@ export function DocumentTemplatesAllViewer({
   const v = dict.documentViewer;
   const pageCount = documentTemplateCatalog.length * 2;
 
-  const branding = `/${locale}/branding`;
+  const branding = `/${locale}/admin/branding`;
   const kinds = dict.documentTemplates.kinds;
 
   if (embedded) {
@@ -258,7 +258,10 @@ export function DocumentTemplateViewer({ templateId }: { templateId: DocumentTem
           pageCountHint={v.a4TwoPagesHint}
           toolbarExtra={
             <p className="text-sm text-on-surface-variant">
-              <Link href={`/${locale}/documents/templates`} className="font-semibold text-primary hover:underline">
+              <Link
+                href={`/${locale}/admin/documents/templates`}
+                className="font-semibold text-primary hover:underline"
+              >
                 {hub.allTemplatesCombined}
               </Link>
             </p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DocumentA4Viewport } from "@/components/document-a4-viewport";
 import { OpenDocumentSheet } from "@/components/open-document-sheet";
+import { adminBrandingPath } from "@/lib/admin-routes";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { contactEmail, mailHref } from "@/lib/i18n";
 
@@ -20,7 +21,7 @@ function BrochureToolbarLinks({
   const b = dict.brochure;
   const v = dict.documentViewer;
   const home = `/${locale}`;
-  const branding = `${home}/branding`;
+  const branding = adminBrandingPath(locale);
 
   const links = embedded ? (
     <>

@@ -1,27 +1,12 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { BrandGuide } from "@/components/brand/guide";
-import { brandGuide } from "@/lib/brand-guide";
+import { redirect } from "next/navigation";
+import { adminBrandingPath } from "@/lib/admin-routes";
 import { isLocale } from "@/lib/i18n";
-import "@/app/brand-guide.css";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+/** @deprecated Use /[locale]/admin/branding */
+export default async function LegacyBrandingRedirect({ params }: Props) {
   const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const copy = brandGuide[locale];
-  return {
-    title: copy.metaTitle,
-    description: copy.metaDescription,
-    alternates: {
-      languages: { fr: "/fr/branding", en: "/en/branding" },
-    },
-  };
-}
-
-export default async function BrandingPage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  return <BrandGuide locale={locale} />;
+  if (!isLocale(locale)) redirect("/fr/admin/branding");
+  redirect(adminBrandingPath(locale));
 }

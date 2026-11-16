@@ -53,6 +53,11 @@ export async function proxy(request: NextRequest) {
   if (gate) return gate;
 
   const { pathname } = request.nextUrl;
+
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.next();
+  }
+
   const first = pathname.split("/")[1];
 
   if (first === "fr" || first === "en") {

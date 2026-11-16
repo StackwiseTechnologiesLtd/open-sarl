@@ -13,8 +13,8 @@ export async function generateStaticParams() {
 
 export default async function DocumentViewerPage({ params }: Props) {
   const { locale, docId } = await params;
-  if (!isLocale(locale)) redirect("/fr/branding#documents-pdfs");
+  if (!isLocale(locale)) redirect("/fr/admin/branding#documents-pdfs");
   const doc = getDocument(docId);
-  if (!doc) redirect(`/${locale}/branding#documents-pdfs`);
-  redirect(`/${locale}/branding#documents-pdfs`);
+  if (!doc) redirect(`/${locale}/admin/branding#documents-pdfs`);
+  redirect(`/${locale}/admin/branding#documents-pdfs`);
 }

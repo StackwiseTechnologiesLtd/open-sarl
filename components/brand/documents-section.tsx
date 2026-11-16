@@ -6,6 +6,7 @@ import { StationeryPrintPack } from "@/components/brand/stationery-print-pack";
 import { documentCatalog } from "@/lib/documents";
 import { brandGuide } from "@/lib/brand-guide";
 import { printPdfUrl } from "@/lib/print-pdf-url";
+import { adminDocumentsPath } from "@/lib/admin-routes";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 export function BrandDocumentsSection({ locale }: { locale: Locale }) {
@@ -19,21 +20,25 @@ export function BrandDocumentsSection({ locale }: { locale: Locale }) {
       <div className="brand-documents-block brand-documents-compose-cta">
         <h3 className="brand-documents-heading">{copy.documentsComposeTitle}</h3>
         <p className="brand-prose">{copy.documentsComposeBody}</p>
-        <a href={`/${locale}/documents/compose`} className="brand-doc-compose-link">
+        <a href={adminDocumentsPath(locale, "compose")} className="brand-doc-compose-link">
           {compose.openComposer}
         </a>
         <ul className="brand-doc-compose-types">
           <li>
-            <a href={`/${locale}/documents/compose?type=official-letter`}>{compose.templateTypes["official-letter"]}</a>
+            <a href={`${adminDocumentsPath(locale, "compose")}?type=official-letter`}>
+              {compose.templateTypes["official-letter"]}
+            </a>
           </li>
           <li>
-            <a href={`/${locale}/documents/compose?type=invoice`}>{compose.templateTypes.invoice}</a>
+            <a href={`${adminDocumentsPath(locale, "compose")}?type=invoice`}>{compose.templateTypes.invoice}</a>
           </li>
           <li>
-            <a href={`/${locale}/documents/compose?type=receipt`}>{compose.templateTypes.receipt}</a>
+            <a href={`${adminDocumentsPath(locale, "compose")}?type=receipt`}>{compose.templateTypes.receipt}</a>
           </li>
           <li>
-            <a href={`/${locale}/documents/compose?type=invoice-receipt`}>{compose.templateTypes["invoice-receipt"]}</a>
+            <a href={`${adminDocumentsPath(locale, "compose")}?type=invoice-receipt`}>
+              {compose.templateTypes["invoice-receipt"]}
+            </a>
           </li>
         </ul>
       </div>

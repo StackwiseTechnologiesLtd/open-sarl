@@ -5,17 +5,19 @@ import { createAdminSessionValue, verifyAdminSessionValue } from "@/lib/admin-se
 import { verifyAdminOtp } from "@/lib/admin-totp";
 
 describe("admin paths", () => {
-  it("protects branding and documents", () => {
-    expect(isAdminProtectedPath("/fr/branding")).toBe(true);
-    expect(isAdminProtectedPath("/en/documents/compose")).toBe(true);
+  it("protects admin area except login", () => {
+    expect(isAdminProtectedPath("/fr/admin/branding")).toBe(true);
+    expect(isAdminProtectedPath("/en/admin/documents/compose")).toBe(true);
+    expect(isAdminProtectedPath("/fr/admin")).toBe(true);
     expect(isAdminProtectedPath("/fr/portfolio")).toBe(false);
+    expect(isAdminProtectedPath("/fr/branding")).toBe(false);
     expect(isAdminProtectedPath("/fr/admin/login")).toBe(false);
   });
 
   it("sanitizes return URLs", () => {
-    expect(safeAdminReturnPath("/fr/branding#documents", "fr")).toBe("/fr/branding#documents");
-    expect(safeAdminReturnPath("https://evil.test", "fr")).toBe("/fr/branding");
-    expect(safeAdminReturnPath("/en/branding", "fr")).toBe("/fr/branding");
+    expect(safeAdminReturnPath("/fr/admin/branding#documents", "fr")).toBe("/fr/admin/branding#documents");
+    expect(safeAdminReturnPath("https://evil.test", "fr")).toBe("/fr/admin/branding");
+    expect(safeAdminReturnPath("/en/admin/branding", "fr")).toBe("/fr/admin/branding");
   });
 });
 

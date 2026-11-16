@@ -7,7 +7,7 @@ type Props = { params: Promise<{ locale: string }> };
 
 export default async function DocumentComposePage({ params }: Props) {
   const { locale } = await params;
-  if (!isLocale(locale)) redirect("/fr/documents/compose");
+  if (!isLocale(locale)) redirect("/fr/admin/documents/compose");
   const dict = getDictionary(locale);
   return (
     <Suspense fallback={null}>

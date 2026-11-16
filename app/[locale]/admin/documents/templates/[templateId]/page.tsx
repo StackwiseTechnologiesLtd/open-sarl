@@ -7,5 +7,5 @@ type Props = { params: Promise<{ locale: string; templateId: string }> };
 export default async function DocumentTemplateLegacyRedirect({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  redirect(`/${locale}/documents/templates`);
+  redirect(`/${locale}/admin/documents/templates`);
 }
