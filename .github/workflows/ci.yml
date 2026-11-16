@@ -7,6 +7,9 @@ on:
 jobs:
   lint-test-build:
     runs-on: ubuntu-latest
+    env:
+      ADMIN_SESSION_SECRET: ci-test-session-secret-minimum-32-chars
+      ADMIN_TOTP_SECRET: JBSWY3DPEHPK3PXP
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

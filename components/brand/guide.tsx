@@ -26,10 +26,12 @@ import {
   logoHeights,
   type BrandSectionId,
 } from "@/lib/brand-guide";
-import type { Locale } from "@/lib/i18n";
+import { AdminSignOutButton } from "@/components/admin-sign-out-button";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 export function BrandGuide({ locale }: { locale: Locale }) {
   const copy = brandGuide[locale];
+  const dict = getDictionary(locale);
   const pathname = usePathname();
   const [theme, setTheme] = useState<"paper" | "ink">("paper");
   const [active, setActive] = useState<BrandSectionId>("introduction");
@@ -120,6 +122,7 @@ export function BrandGuide({ locale }: { locale: Locale }) {
           <a className="brand-home" href={`/${locale}`}>
             {copy.home}
           </a>
+          <AdminSignOutButton dict={dict} locale={locale} className="brand-home brand-home--signout" />
         </div>
       </header>
 

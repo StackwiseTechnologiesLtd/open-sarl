@@ -2774,6 +2774,13 @@ button:focus-visible {
   margin-bottom: 1.5rem;
 }
 
+.doc-compose-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
 .doc-compose-kicker {
   margin: 0;
   font-family: var(--font-label-md);
@@ -3050,4 +3057,124 @@ button:focus-visible {
     animation: none;
     transform: scaleX(1);
   }
+}
+
+/* Admin OTP gate */
+.admin-auth-page {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: linear-gradient(165deg, #f4f7fa 0%, #e8eef4 100%);
+}
+
+.admin-auth-card {
+  width: min(420px, 100%);
+  padding: 2rem 1.75rem;
+  border: 1px solid #d8e0e8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(10, 22, 40, 0.08);
+}
+
+.admin-auth-brand {
+  margin-bottom: 1.25rem;
+}
+
+.admin-auth-title {
+  margin: 0;
+  font-family: var(--font-headline-md);
+  font-size: 1.35rem;
+  font-weight: 650;
+  color: var(--color-primary);
+}
+
+.admin-auth-lead {
+  margin: 0.65rem 0 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-on-surface-variant);
+}
+
+.admin-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-auth-label {
+  font-family: var(--font-label-md);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+.admin-auth-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #c8d2dc;
+  border-radius: 8px;
+  font-family: var(--font-display-lg);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-align: center;
+}
+
+.admin-auth-input:focus {
+  outline: 2px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+
+.admin-auth-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-on-surface-variant);
+}
+
+.admin-auth-error,
+.admin-auth-alert {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #b42318;
+}
+
+.admin-auth-submit {
+  margin-top: 0.5rem;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-label-md);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.admin-auth-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-auth-footer {
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.admin-auth-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-auth-link:hover {
+  text-decoration: underline;
 }

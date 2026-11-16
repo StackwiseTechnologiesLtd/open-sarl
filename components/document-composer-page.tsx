@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { AdminSignOutButton } from "@/components/admin-sign-out-button";
 import { SignatoryBlock } from "@/components/brand/corporate-stamp";
 import {
   InvoiceSheet,
@@ -687,9 +688,12 @@ function DocumentComposerPageInner({
             <h1 className="doc-compose-title">{c.title}</h1>
             <p className="doc-compose-lead">{c.lead}</p>
           </div>
-          <Link href={`/${locale}/branding#documents`} className="doc-compose-back">
-            {c.backToDocuments}
-          </Link>
+          <div className="doc-compose-header-actions">
+            <Link href={`/${locale}/branding#documents`} className="doc-compose-back">
+              {c.backToDocuments}
+            </Link>
+            <AdminSignOutButton dict={dict} locale={locale} className="doc-compose-back" />
+          </div>
         </header>
 
         <div className="doc-compose-layout">
