@@ -170,8 +170,8 @@ function main() {
       },
       body: { en: body, fr: body },
       metaDescription: {
-        en: `${row.topic} — OPEN infrastructure perspective.`,
-        fr: `${TOPIC_FR[row.post] ?? row.topic} — perspective OPEN.`,
+        en: `${row.topic}. OPEN field note.`,
+        fr: `${TOPIC_FR[row.post] ?? row.topic}. Note de terrain OPEN.`,
       },
       clientType: block.clientType,
       role: block.role,

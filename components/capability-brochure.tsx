@@ -135,7 +135,7 @@ export function CapabilityBrochure({
           {dict.missions.steps.map((step) => (
             <li key={step.title}>
               <strong>
-                {step.range} — {step.title}.
+                {step.range} · {step.title}.
               </strong>{" "}
               {step.text}
             </li>

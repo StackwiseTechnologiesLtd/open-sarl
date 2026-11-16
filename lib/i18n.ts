@@ -83,7 +83,7 @@ const dictionaries = {
     meta: {
       title: "OPEN | Conseil et ingénierie d'infrastructures",
       description:
-        "OPEN SARL — plateforme intégrée advisory et delivery à Kinshasa : préparation, ingénierie et supervision de programmes pour autorités publiques, UGP/PIU et bailleurs en RDC et Afrique centrale.",
+        "OPEN SARL, Kinshasa : préparation, ingénierie et supervision de programmes pour autorités publiques, UGP/PIU et bailleurs en RDC et Afrique centrale.",
     },
     ui: {
       skip: "Aller au contenu",
@@ -117,7 +117,7 @@ const dictionaries = {
       { href: "#portfolio", label: "Portfolio" },
     ],
     polesMenu: {
-      ariaLabel: "Pôles OPEN — Infrastructure Advisory et Engineering & Delivery",
+      ariaLabel: "Pôles OPEN : Infrastructure Advisory et Engineering & Delivery",
       kicker: "Deux métiers complémentaires au sein d'une même société",
       overviewHref: "#poles",
       overviewLabel: "Vue d'ensemble des pôles",
@@ -145,7 +145,7 @@ const dictionaries = {
     polesSection: {
       title: "Nos pôles",
       intro:
-        "OPEN sarl structure son offre autour de deux branches complémentaires — de la préparation et la bancabilité jusqu'à l'ingénierie et l'appui à l'exécution.",
+        "OPEN sarl structure son offre autour de deux branches complémentaires : de la préparation et la bancabilité jusqu'à l'ingénierie et l'appui à l'exécution.",
       practices: [
         {
           id: "advisory",
@@ -162,7 +162,7 @@ const dictionaries = {
           kicker: "Engineering & Delivery",
           title: "OPEN Engineering & Delivery",
           summary:
-            "Études techniques, ingénierie, conception, maîtrise d'œuvre, contrôle et supervision, assistance à la réalisation et appui à l'exécution — sans se présenter comme entreprise de construction générale.",
+            "Études techniques, ingénierie, conception, maîtrise d'œuvre, contrôle et supervision, assistance à la réalisation et appui à l'exécution. Pas de rôle d'entreprise de construction générale.",
           highlights: "Ingénierie • Conception • Supervision • Appui à la mise en œuvre",
         },
       ],
@@ -170,7 +170,7 @@ const dictionaries = {
       valueChain: {
         title: "De la décision à l'exécution",
         intro:
-          "Les deux pôles couvrent la chaîne de valeur du projet public — préparation finançable d'un côté, ingénierie et supervision de l'autre.",
+          "Les deux pôles couvrent la chaîne de valeur du projet public : préparation finançable d'un côté, ingénierie et supervision de l'autre.",
         advisoryTag: "Pôle 1 · Advisory",
         engineeringTag: "Pôle 2 · Delivery",
         steps: [
@@ -206,7 +206,7 @@ const dictionaries = {
         capabilitiesTitle: "Champs d'intervention",
         projectsTitle: "Projets et références",
         projectsIntro:
-          "Publications LinkedIn et notes de terrain — thèmes de préparation, financement et exécution des infrastructures en RDC.",
+          "Publications LinkedIn et notes de terrain : thèmes de préparation, financement et exécution des infrastructures en RDC.",
         projectRole: "Rôle d'OPEN",
         projectSector: "Secteur",
         projectLocation: "Localisation",
@@ -231,7 +231,7 @@ const dictionaries = {
       advisory: {
         metaTitle: "Infrastructure Advisory",
         metaDescription:
-          "Préparation, bancabilité, stratégie et appui institutionnel — OPEN Infrastructure Advisory en RDC et Afrique centrale.",
+          "Préparation, bancabilité, stratégie et appui institutionnel : OPEN Infrastructure Advisory en RDC et Afrique centrale.",
         kicker: "Pôle 1",
         title: "OPEN Infrastructure Advisory",
         lead: "Préparer, structurer et piloter des programmes d'infrastructure pour des décisions finançables et exécutables.",
@@ -248,10 +248,10 @@ const dictionaries = {
       engineering: {
         metaTitle: "Engineering & Delivery",
         metaDescription:
-          "Ingénierie, conception, supervision et appui à l'exécution — OPEN Engineering & Delivery en RDC et Afrique centrale.",
+          "Ingénierie, conception, supervision et appui à l'exécution : OPEN Engineering & Delivery en RDC et Afrique centrale.",
         kicker: "Pôle 2",
         title: "OPEN Engineering & Delivery",
-        lead: "Relier la préparation des projets aux réalités techniques — études, ingénierie, supervision et appui à la mise en œuvre.",
+        lead: "Relier la préparation des projets aux réalités techniques : études, ingénierie, supervision et appui à la mise en œuvre.",
         body: "OPEN intervient sur la chaîne technique et d'exécution, en respectant les agréments applicables et en s'appuyant sur des partenaires qualifiés lorsque requis.",
         capabilities: [
           "Études techniques et ingénierie de conception",
@@ -267,11 +267,11 @@ const dictionaries = {
     portfolio: {
       title: "Portfolio",
       intro:
-        "Publications LinkedIn et perspectives sectorielles — préparation, financement et exécution en RDC.",
+        "Publications LinkedIn et perspectives sectorielles : préparation, financement et exécution en RDC.",
       viewAllCta: "Voir toutes les références",
       pageTitle: "Portfolio & références",
       pageIntro:
-        "Références issues des publications LinkedIn d'OPEN — texte, visuels et liens source.",
+        "Références issues des publications LinkedIn d'OPEN : texte, visuels et liens source.",
       categories: [
         "Water & Urban Infrastructure",
         "Energy & Power Systems",
@@ -291,11 +291,11 @@ const dictionaries = {
     },
     hero: {
       imageAlt: "Programmes d'infrastructures stratégiques en RDC",
-      centerCta: "Découvrir nos services",
+      centerCta: "Voir les pôles",
       platform:
-        "Une plateforme intégrée pour transformer les priorités d'infrastructure en projets finançables et exécutables.",
+        "Priorités d'infrastructure, dossiers finançables, exécution suivie : une même équipe pour les trois.",
       scope:
-        "Ministères, gouvernorats, agences publiques, UGP/PIU, régies et bailleurs — conseil, ingénierie et supervision en RDC et Afrique centrale.",
+        "Ministères, gouvernorats, agences publiques, UGP/PIU, régies et bailleurs. Conseil, ingénierie et supervision en RDC et Afrique centrale.",
       clients: [
         "Ministères",
         "Gouvernorats",
@@ -309,7 +309,7 @@ const dictionaries = {
           watermark: "ADVISORY",
           title: "Infrastructure Advisory",
           subtitle: "Préparation & bancabilité",
-          text: "Diagnostics, pipelines, structuration bailleurs et appui institutionnel — du concept à des dossiers finançables.",
+          text: "Diagnostics, pipelines, structuration bailleurs et appui institutionnel, du concept au dossier finançable.",
           quote: "",
           cta: "Explorer le pôle Advisory",
           ctaHref: "/poles/advisory",
@@ -319,7 +319,7 @@ const dictionaries = {
           watermark: "DELIVERY",
           title: "Engineering & Delivery",
           subtitle: "Ingénierie & exécution",
-          text: "Études, conception, supervision et appui au maître d'ouvrage — sans se présenter comme entreprise de construction générale.",
+          text: "Études, conception, supervision et appui au maître d'ouvrage. OPEN n'est pas une entreprise de construction générale.",
           quote: "",
           cta: "Explorer le pôle Delivery",
           ctaHref: "/poles/engineering",
@@ -329,7 +329,7 @@ const dictionaries = {
     method: {
       title: "Expertise",
       intro:
-        "Quatre domaines d'intervention pour structurer des programmes à fort impact, alignés sur les attentes des bailleurs et des autorités publiques.",
+        "Quatre domaines d'intervention pour structurer des programmes avec les autorités et les bailleurs.",
       items: [
         {
           icon: "construction" as IconName,
@@ -358,7 +358,7 @@ const dictionaries = {
       text: "Branche conseil en infrastructures de OPEN SARL, basée à Kinshasa (RDC). Nous articulons les réalités institutionnelles locales et les standards attendus par les bailleurs et financiers.",
       standards: [
         "Appui aux ministères, autorités provinciales et agences d'exécution.",
-        "Production de livrables prêts pour décision — options, coûts, plans et risques.",
+        "Production de livrables prêts pour décision : options, coûts, plans et risques.",
         "Réalisme d'exécution local combiné aux standards internationaux (UE, Banque mondiale, BAD, KfW, AFD, USAID).",
         "Posture d'appui indépendant centrée sur la valeur publique, la gouvernance et les résultats.",
       ],
@@ -394,7 +394,7 @@ const dictionaries = {
         },
         {
           title: "Appui indépendant",
-          text: "Une posture centrée sur la valeur publique, la gouvernance et les résultats — pas sur la production de rapports.",
+          text: "Valeur publique, gouvernance et résultats avant le volume de pages.",
         },
       ],
     },
@@ -410,7 +410,7 @@ const dictionaries = {
         },
         {
           title: "Notes de décision",
-          text: "Briefings pour Ministre, Gouverneur ou Comité de pilotage — options, coûts, risques et recommandations.",
+          text: "Briefings pour Ministre, Gouverneur ou Comité de pilotage : options, coûts, risques et recommandations.",
         },
         {
           title: "TdR et maturité",
@@ -425,7 +425,7 @@ const dictionaries = {
     missions: {
       title: "Missions",
       intro:
-        "Quatre modalités d'intervention — du diagnostic rapide à la co-delivery avec des partenaires techniques internationaux.",
+        "Quatre modalités d'intervention : du diagnostic rapide à la co-delivery avec des partenaires techniques internationaux.",
       steps: [
         {
           range: "01",
@@ -436,7 +436,7 @@ const dictionaries = {
         {
           range: "02",
           title: "Préparation de projets",
-          text: "Du concept à la faisabilité — coordination des études et structuration.",
+          text: "Du concept à la faisabilité : coordination des études et structuration.",
           border: "primary" as const,
         },
         {
@@ -502,7 +502,7 @@ const dictionaries = {
         },
         {
           title: "Préparation de projets",
-          text: "Du concept à la faisabilité — coordination des études et structuration.",
+          text: "Du concept à la faisabilité : coordination des études et structuration.",
           featured: false,
         },
         {
@@ -519,7 +519,7 @@ const dictionaries = {
     },
     cta: {
       title: "Structurer votre pipeline d'investissements",
-      text: "Ministères nationaux, gouvernorats, agences publiques, UGP/PIU, régies et autorités de corridors — discutons de vos programmes prioritaires.",
+      text: "Ministères nationaux, gouvernorats, agences publiques, UGP/PIU, régies et autorités de corridors : discutons de vos programmes prioritaires.",
       primary: "Prendre contact",
       secondary: "Télécharger la note de capacités",
     },
@@ -555,11 +555,11 @@ const dictionaries = {
     brochure: {
       metaTitle: "Note de capacités",
       metaDescription:
-        "Note de capacités OPEN SARL — conseil en infrastructures pour autorités publiques et bailleurs, basée à Kinshasa (RDC).",
+        "Note de capacités OPEN SARL : conseil en infrastructures pour autorités publiques et bailleurs, basée à Kinshasa (RDC).",
       kicker: "OPEN SARL",
-      title: "Note de capacités — Conseil en infrastructures",
+      title: "Note de capacités : Conseil en infrastructures",
       coverTitle: "Note de capacités",
-      coverSubtitle: "Infrastructure Advisory & Engineering — RDC & Afrique centrale",
+      coverSubtitle: "Infrastructure Advisory & Engineering : RDC & Afrique centrale",
       lead: "Accompagner les autorités nationales et provinciales dans la préparation, la structuration et la mise en œuvre de programmes d'infrastructures stratégiques.",
       downloadOfficial: "Télécharger le PDF officiel (EN–US/RDC)",
       downloadBilingual: "PDF bilingue EN–FR",
@@ -576,7 +576,7 @@ const dictionaries = {
       metaTitle: "Mentions légales",
       title: "Mentions légales",
       intro:
-        "Ce site présente OPEN SARL — branche conseil en infrastructures basée à Kinshasa (RDC), au service des autorités publiques et de leurs partenaires bailleurs.",
+        "Ce site présente OPEN SARL : branche conseil en infrastructures basée à Kinshasa (RDC), au service des autorités publiques et de leurs partenaires bailleurs.",
       editor: "Éditeur",
       publisher: "Directeur de la publication",
       publisherBody: "La direction d'OPEN SARL.",
@@ -604,7 +604,7 @@ const dictionaries = {
         "OPEN SARL est une société de conseil et d'ingénierie basée à Kinshasa. Nous aidons les autorités publiques et leurs partenaires à préparer, structurer et mettre en œuvre des programmes d'infrastructures stratégiques en RDC et en Afrique centrale.",
       roleTitle: "Ce que nous faisons",
       roleBody:
-        "Deux pôles complémentaires — conseil amont (préparation, faisabilité, structuration, appui institutionnel) et ingénierie de delivery (études, supervision, coordination) — au sein d'une même équipe, avec une charte documentaire et des livrables alignés sur les standards des bailleurs.",
+        "Deux pôles complémentaires : conseil amont (préparation, faisabilité, structuration, appui institutionnel) et ingénierie de delivery (études, supervision, coordination) : au sein d'une même équipe, avec une charte documentaire et des livrables alignés sur les standards des bailleurs.",
       officeTitle: "Siège",
       officeBody: officeAddress,
       webLabel: "Site",
@@ -618,24 +618,24 @@ const dictionaries = {
     },
     documentsHub: {
       metaTitle: "Documents OPEN",
-      metaDescription: "Notes de capacités et modèles — visualisation A4 et téléchargement.",
+      metaDescription: "Notes de capacités et modèles : visualisation A4 et téléchargement.",
       title: "Documents",
       intro: "Consultez les PDF officiels ou la version web au format A4, puis téléchargez-les depuis le navigateur.",
-      brandLink: "Charte graphique — couverture, enveloppe, lettre, facture et cartes",
+      brandLink: "Charte graphique : couverture, enveloppe, lettre, facture et cartes",
       viewInBrowser: "Aperçu A4 · téléchargement",
       webBadge: "Web · A4",
       webBrochureTitle: "Note de capacités (version web)",
-      webBrochureDesc: "Pages letterhead OPEN — export PDF depuis le navigateur.",
+      webBrochureDesc: "Pages letterhead OPEN : export PDF depuis le navigateur.",
       templateBadge: "Modèles",
       templatesSectionTitle: "Modèles documentaires",
       templatesSectionIntro:
-        "En-tête, proposition et rapport sur une seule page A4 — textes de communication complets, export PDF.",
+        "En-tête, proposition et rapport sur une seule page A4 : textes de communication complets, export PDF.",
       templateTitle: "Modèles documentaires OPEN",
       templateDesc: "Voir la liste des trois gabarits OPEN.",
       backToList: "Retour à la liste des documents",
       titles: {
-        capabilityUsDrcEn: "Capability Statement — US / RDC (EN)",
-        capabilityBilingual: "Capability Statement — bilingue EN / FR",
+        capabilityUsDrcEn: "Capability Statement : US / RDC (EN)",
+        capabilityBilingual: "Capability Statement : bilingue EN / FR",
       },
     },
     documentViewer: {
@@ -704,7 +704,7 @@ const dictionaries = {
     documentTemplatesHub: {
       metaTitle: "Modèles documentaires",
       metaDescription:
-        "En-tête, proposition et rapport OPEN — gabarits A4 complets pour la communication institutionnelle, export PDF.",
+        "En-tête, proposition et rapport OPEN : gabarits A4 complets pour la communication institutionnelle, export PDF.",
       title: "Modèles documentaires",
       intro:
         "En-tête, proposition et rapport sur une vue A4. Remplacez les textes d’exemple avant envoi.",
@@ -713,7 +713,7 @@ const dictionaries = {
       allTemplatesCombined: "Voir les trois modèles",
       combinedViewerTitle: "Modèles documentaires OPEN",
       combinedIntro:
-        "En-tête (bandeau institutionnel + variante épurée filigrane), proposition et rapport — textes prêts à personnaliser.",
+        "En-tête (bandeau institutionnel + variante épurée filigrane), proposition et rapport : textes prêts à personnaliser.",
       pageCountHint: "{count} pages A4 · faites défiler",
       backToDocuments: "Retour aux documents",
     },
@@ -721,7 +721,7 @@ const dictionaries = {
       print: "Imprimer",
       backToBrochure: "Retour à la note de capacités",
       coverHint: "Page de garde",
-      bodyHint: "Contenu du document — remplacer ce texte.",
+      bodyHint: "Contenu du document : remplacer ce texte.",
       sampleDate: "28 août 2024",
       toLabel: "À.",
       toName: "M. / Mme [Nom du destinataire]",
@@ -732,19 +732,19 @@ const dictionaries = {
         coverTitle: "En-tête minimal",
         coverSubtitle: "Filigrane · pied de page contact",
         coverLead:
-          "Mise en page sobre : logo en tête, marque en filigrane à droite, coordonnées en bas de page — sans bandeau géométrique.",
+          "Mise en page sobre : logo en tête, marque en filigrane à droite, coordonnées en bas de page : sans bandeau géométrique.",
         footerAddressLines: [...officeAddressLines],
       },
       kinds: {
         letterhead: {
           title: "En-tête",
-          desc: "Courriers officiels — variante institutionnelle (bandeau) et variante épurée (filigrane).",
+          desc: "Courriers officiels : variante institutionnelle (bandeau) et variante épurée (filigrane).",
           viewerTitle: "Modèle en-tête OPEN",
           intro: "Gabarit en-tête pour courriers et notes.",
           coverTitle: "En-tête OPEN",
           coverSubtitle: "Infrastructure Advisory & Engineering",
           coverLead:
-            "Correspondance institutionnelle — charte OPEN SARL pour courriers, notes de service et transmissions aux partenaires.",
+            "Correspondance institutionnelle : charte OPEN SARL pour courriers, notes de service et transmissions aux partenaires.",
           subjectLabel: "Objet : [Préciser l’objet du courrier]",
           salutation: "Monsieur / Madame,",
           bodyParagraph1:
@@ -756,7 +756,7 @@ const dictionaries = {
         },
         proposal: {
           title: "Proposition",
-          desc: "Offre de services — contexte, périmètre, livrables et conditions.",
+          desc: "Offre de services : contexte, périmètre, livrables et conditions.",
           viewerTitle: "Modèle proposition OPEN",
           intro: "Gabarit proposition commerciale.",
           coverTitle: "Proposition de services",
@@ -765,7 +765,7 @@ const dictionaries = {
             "Offre d’accompagnement technique pour la préparation, la structuration et la mise en œuvre d’un programme d’infrastructure.",
           toName: "Point focal / décideur",
           toCompany: "Institution cliente ou partenaire",
-          subjectLabel: "Objet : Proposition d’accompagnement — [intitulé du programme]",
+          subjectLabel: "Objet : Proposition d’accompagnement pour [intitulé du programme]",
           sectionObjectiveIntro:
             "OPEN SARL propose un appui intégré combinant conseil en amont (préparation, faisabilité, structuration) et ingénierie de delivery, aligné sur les standards des bailleurs et les procédures nationales.",
           sectionObjectiveTitle: "Contexte et objectifs",
@@ -793,7 +793,7 @@ const dictionaries = {
         },
         report: {
           title: "Rapport",
-          desc: "Compte rendu de mission — synthèse, constats, recommandations.",
+          desc: "Compte rendu de mission : synthèse, constats, recommandations.",
           viewerTitle: "Modèle rapport OPEN",
           intro: "Gabarit rapport de mission ou note de synthèse.",
           coverTitle: "Rapport de mission",
@@ -830,7 +830,7 @@ const dictionaries = {
     meta: {
       title: "OPEN | Infrastructure advisory & engineering",
       description:
-        "OPEN SARL — integrated advisory and delivery platform in Kinshasa: preparation, engineering, and supervision for public authorities, PIUs, and development partners across the DRC and Central Africa.",
+        "OPEN SARL, Kinshasa: project preparation, engineering, and supervision for public authorities, PIUs, and development partners in the DRC and Central Africa.",
     },
     ui: {
       skip: "Skip to content",
@@ -864,7 +864,7 @@ const dictionaries = {
       { href: "#portfolio", label: "Portfolio" },
     ],
     polesMenu: {
-      ariaLabel: "OPEN practices — Infrastructure Advisory and Engineering & Delivery",
+      ariaLabel: "OPEN practices : Infrastructure Advisory and Engineering & Delivery",
       kicker: "Two complementary practices within one firm",
       overviewHref: "#poles",
       overviewLabel: "Overview of our practices",
@@ -892,7 +892,7 @@ const dictionaries = {
     polesSection: {
       title: "Our practices",
       intro:
-        "OPEN sarl is structured around two complementary branches — from preparation and bankability through engineering and delivery support.",
+        "OPEN sarl is structured around two complementary branches : from preparation and bankability through engineering and delivery support.",
       practices: [
         {
           id: "advisory",
@@ -909,7 +909,7 @@ const dictionaries = {
           kicker: "Engineering & Delivery",
           title: "OPEN Engineering & Delivery",
           summary:
-            "Technical studies, engineering, design, supervision, construction oversight, and implementation support — without positioning OPEN as a general contractor.",
+            "Technical studies, engineering, design, supervision, construction oversight, and implementation support. Not a general contractor role.",
           highlights: "Engineering • Design • Supervision • Implementation support",
         },
       ],
@@ -917,7 +917,7 @@ const dictionaries = {
       valueChain: {
         title: "From decision to delivery",
         intro:
-          "Both practices span the project lifecycle — bankable preparation on one side, engineering and supervision on the other.",
+          "Both practices span the project lifecycle : bankable preparation on one side, engineering and supervision on the other.",
         advisoryTag: "Practice 1 · Advisory",
         engineeringTag: "Practice 2 · Delivery",
         steps: [
@@ -953,7 +953,7 @@ const dictionaries = {
         capabilitiesTitle: "Scope of services",
         projectsTitle: "Projects and references",
         projectsIntro:
-          "LinkedIn publications and field notes — project preparation, finance, and delivery themes across the DRC.",
+          "LinkedIn publications and field notes : project preparation, finance, and delivery themes across the DRC.",
         projectRole: "OPEN role",
         projectSector: "Sector",
         projectLocation: "Location",
@@ -978,7 +978,7 @@ const dictionaries = {
       advisory: {
         metaTitle: "Infrastructure Advisory",
         metaDescription:
-          "Project preparation, bankability, strategy, and institutional support — OPEN Infrastructure Advisory in the DRC and Central Africa.",
+          "Project preparation, bankability, strategy, and institutional support : OPEN Infrastructure Advisory in the DRC and Central Africa.",
         kicker: "Practice 1",
         title: "OPEN Infrastructure Advisory",
         lead: "Prepare, structure, and steer infrastructure programmes toward bankable, implementable decisions.",
@@ -995,10 +995,10 @@ const dictionaries = {
       engineering: {
         metaTitle: "Engineering & Delivery",
         metaDescription:
-          "Engineering, design, supervision, and implementation support — OPEN Engineering & Delivery in the DRC and Central Africa.",
+          "Engineering, design, supervision, and implementation support : OPEN Engineering & Delivery in the DRC and Central Africa.",
         kicker: "Practice 2",
         title: "OPEN Engineering & Delivery",
-        lead: "Connect project preparation to technical reality — studies, engineering, supervision, and delivery support.",
+        lead: "Connect project preparation to technical reality : studies, engineering, supervision, and delivery support.",
         body: "OPEN supports the technical and delivery chain in line with applicable licences, working with qualified partners where required.",
         capabilities: [
           "Technical studies and design engineering",
@@ -1013,10 +1013,10 @@ const dictionaries = {
     projectDetails: {},
     portfolio: {
       title: "Portfolio",
-      intro: "LinkedIn publications and sector perspectives — preparation, finance, and delivery in the DRC.",
+      intro: "LinkedIn publications and sector perspectives : preparation, finance, and delivery in the DRC.",
       viewAllCta: "View all projects",
       pageTitle: "Portfolio & references",
-      pageIntro: "References drawn from OPEN LinkedIn publications — text, visuals, and source links.",
+      pageIntro: "References drawn from OPEN LinkedIn publications : text, visuals, and source links.",
       categories: [
         "Water & Urban Infrastructure",
         "Energy & Power Systems",
@@ -1036,11 +1036,11 @@ const dictionaries = {
     },
     hero: {
       imageAlt: "Strategic infrastructure programs in the DRC",
-      centerCta: "Explore our services",
+      centerCta: "View our practices",
       platform:
-        "An integrated platform to turn infrastructure priorities into bankable, implementable projects.",
+        "Infrastructure priorities, financeable dossiers, tracked delivery: one team for all three.",
       scope:
-        "Ministries, provincial governments, public agencies, PIUs, utilities, and donors — advisory, engineering, and supervision across the DRC and Central Africa.",
+        "Ministries, provincial governments, public agencies, PIUs, utilities, and donors. Advisory, engineering, and supervision in the DRC and Central Africa.",
       clients: [
         "Ministries",
         "Provincial governments",
@@ -1054,7 +1054,7 @@ const dictionaries = {
           watermark: "ADVISORY",
           title: "Infrastructure Advisory",
           subtitle: "Preparation & bankability",
-          text: "Diagnostics, pipelines, donor structuring, and institutional support — from concept to financeable packages.",
+          text: "Diagnostics, pipelines, donor structuring, and institutional support, from concept to financeable packages.",
           quote: "",
           cta: "Explore Advisory",
           ctaHref: "/poles/advisory",
@@ -1064,7 +1064,7 @@ const dictionaries = {
           watermark: "DELIVERY",
           title: "Engineering & Delivery",
           subtitle: "Engineering & execution",
-          text: "Studies, design, supervision, and owner support — without positioning OPEN as a general contractor.",
+          text: "Studies, design, supervision, and owner support. OPEN is not a general contractor.",
           quote: "",
           cta: "Explore Delivery",
           ctaHref: "/poles/engineering",
@@ -1074,7 +1074,7 @@ const dictionaries = {
     method: {
       title: "Expertise",
       intro:
-        "Four areas of practice to structure high-impact programs for public authorities and development partners.",
+        "Four areas of practice to structure programs with public authorities and development partners.",
       items: [
         {
           icon: "construction" as IconName,
@@ -1103,7 +1103,7 @@ const dictionaries = {
       text: "Infrastructure advisory branch of OPEN SARL based in Kinshasa, DRC. We bridge local institutional realities with international standards expected by development partners and financiers.",
       standards: [
         "Support to ministries, provincial authorities, and implementing agencies.",
-        "Decision-ready outputs — options, costs, delivery plans, and risk-managed structures.",
+        "Decision-ready outputs : options, costs, delivery plans, and risk-managed structures.",
         "Local delivery realism plus international standards (EU, World Bank, AfDB, KfW, AFD, USAID).",
         "Independent advisory posture focused on public value, governance, and results.",
       ],
@@ -1139,7 +1139,7 @@ const dictionaries = {
         },
         {
           title: "Independent advisory",
-          text: "Focused on public value, governance, and results — not report production.",
+          text: "Public value, governance, and results before page count.",
         },
       ],
     },
@@ -1155,7 +1155,7 @@ const dictionaries = {
         },
         {
           title: "Decision briefs",
-          text: "Briefings for Ministers, Governors, or Steering Committees — options, costs, risks, and recommendations.",
+          text: "Briefings for Ministers, Governors, or Steering Committees : options, costs, risks, and recommendations.",
         },
         {
           title: "ToR and readiness",
@@ -1170,7 +1170,7 @@ const dictionaries = {
     missions: {
       title: "Missions",
       intro:
-        "Four ways we work with clients — from rapid diagnostics to joint delivery with international technical partners.",
+        "Four ways we work with clients : from rapid diagnostics to joint delivery with international technical partners.",
       steps: [
         {
           range: "01",
@@ -1304,7 +1304,7 @@ const dictionaries = {
       kicker: "OPEN SARL",
       title: "Infrastructure advisory capability statement",
       coverTitle: "Capability Statement",
-      coverSubtitle: "US–DRC & Central Africa — Infrastructure Advisory & Engineering",
+      coverSubtitle: "US–DRC & Central Africa : Infrastructure Advisory & Engineering",
       lead: "Supporting national and provincial governments to prepare, structure, and deliver strategic infrastructure programs.",
       downloadOfficial: "Download official PDF (US–DRC EN)",
       downloadBilingual: "Bilingual PDF (EN–FR)",
@@ -1321,7 +1321,7 @@ const dictionaries = {
       metaTitle: "Legal notice",
       title: "Legal notice",
       intro:
-        "This site presents OPEN SARL — an infrastructure advisory branch based in Kinshasa, DRC, serving public authorities and their development partners.",
+        "This site presents OPEN SARL : an infrastructure advisory branch based in Kinshasa, DRC, serving public authorities and their development partners.",
       editor: "Publisher",
       publisher: "Publication director",
       publisherBody: "The management of OPEN SARL.",
@@ -1349,7 +1349,7 @@ const dictionaries = {
         "OPEN SARL is an advisory and engineering firm based in Kinshasa. We help public authorities and their partners prepare, structure, and deliver strategic infrastructure programmes in the DRC and Central Africa.",
       roleTitle: "What we do",
       roleBody:
-        "Two complementary practices — upstream advisory (preparation, feasibility, structuring, institutional support) and delivery engineering (design support, supervision, coordination) — within one team, with document standards and deliverables aligned to donor requirements.",
+        "Two complementary practices : upstream advisory (preparation, feasibility, structuring, institutional support) and delivery engineering (design support, supervision, coordination) : within one team, with document standards and deliverables aligned to donor requirements.",
       officeTitle: "Office",
       officeBody: officeAddress,
       webLabel: "Website",
@@ -1363,24 +1363,24 @@ const dictionaries = {
     },
     documentsHub: {
       metaTitle: "OPEN documents",
-      metaDescription: "Capability statements and templates — A4 preview and download.",
+      metaDescription: "Capability statements and templates : A4 preview and download.",
       title: "Documents",
       intro: "Preview official PDFs or the web letterhead version in A4, then download from your browser.",
-      brandLink: "Brand guidelines — cover, envelope, letter, invoice and cards",
+      brandLink: "Brand guidelines : cover, envelope, letter, invoice and cards",
       viewInBrowser: "A4 preview · download",
       webBadge: "Web · A4",
       webBrochureTitle: "Capability statement (web version)",
-      webBrochureDesc: "OPEN letterhead pages — export PDF from the browser.",
+      webBrochureDesc: "OPEN letterhead pages : export PDF from the browser.",
       templateBadge: "Templates",
       templatesSectionTitle: "Document templates",
       templatesSectionIntro:
-        "Letterhead, proposal, and report on one A4 page — full communication copy and PDF export.",
+        "Letterhead, proposal, and report on one A4 page : full communication copy and PDF export.",
       templateTitle: "OPEN document templates",
       templateDesc: "Browse the three OPEN layout templates.",
       backToList: "Back to document list",
       titles: {
-        capabilityUsDrcEn: "Capability Statement — US / DRC (EN)",
-        capabilityBilingual: "Capability Statement — bilingual EN / FR",
+        capabilityUsDrcEn: "Capability Statement : US / DRC (EN)",
+        capabilityBilingual: "Capability Statement : bilingual EN / FR",
       },
     },
     documentViewer: {
@@ -1449,7 +1449,7 @@ const dictionaries = {
     documentTemplatesHub: {
       metaTitle: "Document templates",
       metaDescription:
-        "OPEN letterhead, proposal, and report — full A4 templates for institutional communications and PDF export.",
+        "OPEN letterhead, proposal, and report : full A4 templates for institutional communications and PDF export.",
       title: "Document templates",
       intro:
         "Letterhead, proposal, and report in one A4 scroll. Replace the sample copy before you send.",
@@ -1458,7 +1458,7 @@ const dictionaries = {
       allTemplatesCombined: "View all three templates",
       combinedViewerTitle: "OPEN document templates",
       combinedIntro:
-        "Letterhead (institutional banner + minimal watermark variant), proposal, and report — ready-to-edit copy.",
+        "Letterhead (institutional banner + minimal watermark variant), proposal, and report : ready-to-edit copy.",
       pageCountHint: "{count} A4 pages · scroll through",
       backToDocuments: "Back to documents",
     },
@@ -1466,7 +1466,7 @@ const dictionaries = {
       print: "Print",
       backToBrochure: "Back to capability statement",
       coverHint: "Cover page",
-      bodyHint: "Document body — replace this placeholder text.",
+      bodyHint: "Document body : replace this placeholder text.",
       sampleDate: "August 28, 2024",
       toLabel: "TO.",
       toName: "Mr / Ms [Recipient name]",
@@ -1477,19 +1477,19 @@ const dictionaries = {
         coverTitle: "Minimal letterhead",
         coverSubtitle: "Watermark · contact footer",
         coverLead:
-          "Quiet layout: header logo, right-side watermark mark, contact lines at the foot — no geometric banner.",
+          "Quiet layout: header logo, right-side watermark mark, contact lines at the foot : no geometric banner.",
         footerAddressLines: [...officeAddressLines],
       },
       kinds: {
         letterhead: {
           title: "Letterhead",
-          desc: "Official letters — institutional (banner) and minimal (watermark) variants.",
+          desc: "Official letters : institutional (banner) and minimal (watermark) variants.",
           viewerTitle: "OPEN letterhead template",
           intro: "Letterhead layout for correspondence.",
           coverTitle: "OPEN letterhead",
           coverSubtitle: "Infrastructure Advisory & Engineering",
           coverLead:
-            "Institutional correspondence — OPEN SARL branding for letters, service notes, and partner communications.",
+            "Institutional correspondence : OPEN SARL branding for letters, service notes, and partner communications.",
           subjectLabel: "Re: [Subject of the letter]",
           salutation: "Dear Sir or Madam,",
           bodyParagraph1:
@@ -1501,7 +1501,7 @@ const dictionaries = {
         },
         proposal: {
           title: "Proposal",
-          desc: "Service offer — context, scope, deliverables, and terms.",
+          desc: "Service offer : context, scope, deliverables, and terms.",
           viewerTitle: "OPEN proposal template",
           intro: "Commercial proposal layout.",
           coverTitle: "Proposal of services",
@@ -1510,7 +1510,7 @@ const dictionaries = {
             "Technical assistance offer for preparation, structuring, and delivery of an infrastructure programme.",
           toName: "Focal point / decision-maker",
           toCompany: "Client institution or partner",
-          subjectLabel: "Re: Proposal for technical assistance — [programme title]",
+          subjectLabel: "Re: Proposal for technical assistance for [programme title]",
           sectionObjectiveIntro:
             "OPEN SARL proposes integrated support combining upstream advisory (preparation, feasibility, structuring) and delivery engineering, aligned with donor standards and national procedures.",
           sectionObjectiveTitle: "Context and objectives",
@@ -1538,7 +1538,7 @@ const dictionaries = {
         },
         report: {
           title: "Report",
-          desc: "Mission report — summary, findings, and recommendations.",
+          desc: "Mission report : summary, findings, and recommendations.",
           viewerTitle: "OPEN report template",
           intro: "Mission report or briefing note layout.",
           coverTitle: "Mission report",

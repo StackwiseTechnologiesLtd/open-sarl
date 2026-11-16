@@ -114,7 +114,7 @@ export const paymentTransferDetails = {
     heading: "Coordonnées bancaires",
     rows: [
       { label: "Titulaire", value: "OPEN SARL" },
-      { label: "Banque", value: "Rawbank — Goma" },
+      { label: "Banque", value: "Rawbank : Goma" },
       { label: "IBAN", value: "CDxx xxxx xxxx xxxx xxxx xxxx xxx" },
       { label: "SWIFT", value: "RAWBCDCG" },
     ],
@@ -123,7 +123,7 @@ export const paymentTransferDetails = {
     heading: "Bank transfer details",
     rows: [
       { label: "Account holder", value: "OPEN SARL" },
-      { label: "Bank", value: "Rawbank — Goma" },
+      { label: "Bank", value: "Rawbank : Goma" },
       { label: "IBAN", value: "CDxx xxxx xxxx xxxx xxxx xxxx xxx" },
       { label: "SWIFT", value: "RAWBCDCG" },
     ],
@@ -160,14 +160,14 @@ const fr = {
   },
   eyebrow: "OPEN SARL · Optimum Engineering Service",
   title: "Charte graphique",
-  lead: "Couverture, enveloppe, lettre, facture, reçu et carte. Deux champs seulement : le papier, et le marine #000068. Le chantier — grue, bâtiment, réserve — reste en filigrane.",
+  lead: "Couverture, enveloppe, lettre, facture, reçu et carte. Deux champs seulement : le papier et le marine #000068. Grue, bâtiment, réserve en filigrane.",
   coverCaption: "Couverture A4 · 210 × 297 mm. Logo en haut à gauche. Filigrane à droite, jamais en compétition avec un titre.",
   coverLight: "Champ papier",
   coverNavy: "Champ marine",
   introTitle: "Ce que la marque tient",
   intro: [
     "OPEN SARL relie une décision publique à un programme qui peut être financé, puis construit. Le symbole le dit sans phrase : la grue, le bâtiment, l’eau. Le mot OPEN est dessiné avec eux. On ne le retape pas.",
-    "Les pièces qui partent — couverture de dossier, enveloppe, courrier, facture — reprennent le même placement. Le logo ouvre la page. Le pied ferme la page. Le filigrane occupe le silence du milieu.",
+    "Les pièces qui partent (couverture, enveloppe, courrier, facture) gardent le même placement. Le logo ouvre la page. Le pied ferme la page. Le filigrane tient le milieu.",
   ],
   marksTitle: "Verrouillage",
   marksBody:
@@ -176,7 +176,7 @@ const fr = {
   marksNavy: "Blanc sur marine. Une seule teinte : le symbole et le nom restent ensemble.",
   markAlone: "Le symbole seul tient les très petits usages : favicon, pastille, filigrane. Il a besoin d’air pour que la grue reste lisible.",
   clearTitle: "Marge de protection",
-  clearBody: "Autour du verrouillage, une marge au moins égale à la hauteur du O de OPEN. Rien — texte, filet, bord de photo — n’entre dans cette zone.",
+  clearBody: "Autour du verrouillage, une marge au moins égale à la hauteur du O de OPEN. Rien : texte, filet, bord de photo : n’entre dans cette zone.",
   scaleTitle: "Échelle",
   scaleBody: "À 24 px de haut, vérifier que OPTIMUM ENGINEERING SERVICE se lit encore. En dessous, passer au symbole seul.",
   colorTitle: "Palette",
@@ -246,7 +246,7 @@ const fr = {
   letterDate: "28 août 2024",
   letterToLabel: "À.",
   letterTo: ["Point focal / décideur", "Institution cliente ou partenaire", "Adresse postale", officeAddress],
-  letterSubject: "Objet : Proposition d’accompagnement — [intitulé du programme]",
+  letterSubject: "Objet : Proposition d’accompagnement pour [intitulé du programme]",
   letterIntro:
     "OPEN SARL propose un appui intégré combinant conseil en amont (préparation, faisabilité, structuration) et ingénierie de delivery, aligné sur les standards des bailleurs et les procédures nationales.",
   letterSections: [
@@ -303,7 +303,7 @@ const fr = {
   receiptFromLabel: "Reçu de",
   receiptAmountLabel: "La somme de",
   receiptForLabel: "Pour",
-  receiptFor: "Acompte sur la proposition d’accompagnement — [intitulé du programme].",
+  receiptFor: "Acompte sur la proposition d’accompagnement pour [intitulé du programme].",
   receiptSign: "Pour OPEN SARL",
   receiptPlace: "Kinshasa, le 28 août 2024",
   cardsTitle: "Cartes de visite",
@@ -388,14 +388,14 @@ const en = {
   },
   eyebrow: "OPEN SARL · Optimum Engineering Service",
   title: "Brand guidelines",
-  lead: "Cover, envelope, letter, invoice, receipt, and card. Two fields only: paper, and navy #000068. The works — crane, building, reservoir — stay as a watermark.",
+  lead: "Cover, envelope, letter, invoice, receipt, and card. Two fields only: paper, and navy #000068. The works : crane, building, reservoir : stay as a watermark.",
   coverCaption: "A4 cover · 210 × 297 mm. Logo at the top left. Watermark on the right, never competing with a title.",
   coverLight: "Paper field",
   coverNavy: "Navy field",
   introTitle: "What the mark holds",
   intro: [
     "OPEN SARL connects a public decision to a programme that can be financed, then built. The symbol says it without a slogan: the crane, the building, the water. The word OPEN is drawn with them. It is not retyped.",
-    "Pieces that travel — a dossier cover, an envelope, a letter, an invoice — keep the same placement. The logo opens the page. The footer closes it. The watermark occupies the quiet middle.",
+    "Pieces that travel : a dossier cover, an envelope, a letter, an invoice : keep the same placement. The logo opens the page. The footer closes it. The watermark occupies the quiet middle.",
   ],
   marksTitle: "Lockup",
   marksBody:
@@ -474,7 +474,7 @@ const en = {
   letterDate: "28 August 2024",
   letterToLabel: "To.",
   letterTo: ["Focal point / decision-maker", "Client institution or partner", "Postal address", officeAddress],
-  letterSubject: "Re: Proposal for technical assistance — [programme title]",
+  letterSubject: "Re: Proposal for technical assistance for [programme title]",
   letterIntro:
     "OPEN SARL proposes integrated support combining upstream advisory (preparation, feasibility, structuring) and delivery engineering, aligned with donor standards and national procedures.",
   letterSections: [
@@ -531,7 +531,7 @@ const en = {
   receiptFromLabel: "Received from",
   receiptAmountLabel: "The sum of",
   receiptForLabel: "For",
-  receiptFor: "Advance on the technical-assistance proposal — [programme title].",
+  receiptFor: "Advance on the technical-assistance proposal for [programme title].",
   receiptSign: "For OPEN SARL",
   receiptPlace: "Kinshasa, 28 August 2024",
   cardsTitle: "Business cards",
