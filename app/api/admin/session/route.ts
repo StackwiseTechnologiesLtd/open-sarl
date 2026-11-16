@@ -13,6 +13,6 @@ export async function GET() {
   const token = (await cookies()).get(adminCookie.name)?.value;
   return NextResponse.json({
     authenticated: await verifyAdminSessionValue(token),
-    mode: "totp",
+    mode: "email_otp",
   });
 }

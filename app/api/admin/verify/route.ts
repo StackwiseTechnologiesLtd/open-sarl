@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server";
-import { adminCookie, isAdminAuthConfigured, isAdminAuthDisabled } from "@/lib/admin-config";
+import { cookies } from "next/headers";
+import {
+  adminCookie,
+  adminOtpChallengeCookie,
+  isAdminAuthConfigured,
+  isAdminAuthDisabled,
+} from "@/lib/admin-config";
+import { normalizeAdminEmail } from "@/lib/admin-allowlist";
 import { createAdminSessionValue } from "@/lib/admin-session";
-import { verifyAdminOtp } from "@/lib/admin-totp";
+import { verifyAdminOtpChallenge } from "@/lib/admin-email-otp";
 
 export async function POST(request: Request) {
   if (isAdminAuthDisabled()) {
@@ -11,15 +18,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
   }
 
-  let body: { code?: string };
+  let body: { email?: string; code?: string };
   try {
-    body = (await request.json()) as { code?: string };
+    body = (await request.json()) as { email?: string; code?: string };
   } catch {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
   }
 
+  const email = typeof body.email === "string" ? normalizeAdminEmail(body.email) : "";
   const code = typeof body.code === "string" ? body.code : "";
-  if (!verifyAdminOtp(code)) {
+  if (!email || !code) {
+    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
+  const challenge = (await cookies()).get(adminOtpChallengeCookie.name)?.value;
+  if (!(await verifyAdminOtpChallenge(challenge, email, code))) {
     return NextResponse.json({ error: "invalid_code" }, { status: 401 });
   }
 
@@ -35,6 +48,13 @@ export async function POST(request: Request) {
     sameSite: adminCookie.sameSite,
     path: adminCookie.path,
     maxAge: adminCookie.maxAge,
+  });
+  res.cookies.set(adminOtpChallengeCookie.name, "", {
+    httpOnly: adminOtpChallengeCookie.httpOnly,
+    secure: adminOtpChallengeCookie.secure,
+    sameSite: adminOtpChallengeCookie.sameSite,
+    path: adminOtpChallengeCookie.path,
+    maxAge: 0,
   });
   return res;
 }

@@ -6,14 +6,14 @@ function bytesToBase64Url(bytes: Uint8Array): string {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function timingSafeEqualStr(a: string, b: string): boolean {
+export function timingSafeEqualStr(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let ok = 0;
   for (let i = 0; i < a.length; i++) ok |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return ok === 0;
 }
 
-async function signPayload(payload: string, secret: string): Promise<string> {
+export async function adminHmacSign(payload: string, secret: string): Promise<string> {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey(
     "raw",
@@ -31,7 +31,7 @@ export async function createAdminSessionValue(): Promise<string | null> {
   const secret = resolveAdminSessionSecret();
   if (!secret) return null;
   const exp = String(Date.now() + adminCookie.maxAge * 1000);
-  const sig = await signPayload(exp, secret);
+  const sig = await adminHmacSign(exp, secret);
   return `${exp}.${sig}`;
 }
 
@@ -47,6 +47,6 @@ export async function verifyAdminSessionValue(token: string | undefined): Promis
   const exp = Number(payload);
   if (!Number.isFinite(exp) || exp < Date.now()) return false;
 
-  const expected = await signPayload(payload, secret);
+  const expected = await adminHmacSign(payload, secret);
   return timingSafeEqualStr(sig, expected);
 }

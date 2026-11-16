@@ -3125,6 +3125,23 @@ button:focus-visible {
   text-align: center;
 }
 
+.admin-auth-input--text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.admin-auth-change-email {
+  margin-top: 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
 .admin-auth-input:focus {
   outline: 2px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
   outline-offset: 2px;

@@ -10,9 +10,13 @@ type Props = {
   configured: boolean;
 };
 
+type Step = "email" | "code";
+
 export function AdminLoginForm({ dict, returnPath, configured }: Props) {
   const c = dict.adminAuth;
   const router = useRouter();
+  const [step, setStep] = useState<Step>("email");
+  const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -25,7 +29,31 @@ export function AdminLoginForm({ dict, returnPath, configured }: Props) {
     );
   }
 
-  async function onSubmit(event: React.FormEvent) {
+  async function requestCode(event: React.FormEvent) {
+    event.preventDefault();
+    setError(null);
+    setPending(true);
+    try {
+      const res = await fetch("/api/admin/request-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) {
+        setError(res.status === 400 ? c.invalidEmail : c.requestFailed);
+        setPending(false);
+        return;
+      }
+      setStep("code");
+      setCode("");
+      setPending(false);
+    } catch {
+      setError(c.requestFailed);
+      setPending(false);
+    }
+  }
+
+  async function verifyCode(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
     setPending(true);
@@ -33,7 +61,7 @@ export function AdminLoginForm({ dict, returnPath, configured }: Props) {
       const res = await fetch("/api/admin/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code }),
+        body: JSON.stringify({ email, code }),
       });
       if (!res.ok) {
         setError(c.invalidCode);
@@ -48,8 +76,39 @@ export function AdminLoginForm({ dict, returnPath, configured }: Props) {
     }
   }
 
+  if (step === "email") {
+    return (
+      <form className="admin-auth-form" onSubmit={requestCode}>
+        <label className="admin-auth-label" htmlFor="admin-email">
+          {c.emailLabel}
+        </label>
+        <input
+          id="admin-email"
+          className="admin-auth-input admin-auth-input--text"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          disabled={pending}
+        />
+        <p className="admin-auth-hint">{c.emailHint}</p>
+        {error ? (
+          <p className="admin-auth-error" role="alert">
+            {error}
+          </p>
+        ) : null}
+        <button type="submit" className="admin-auth-submit" disabled={pending || !email.includes("@")}>
+          {pending ? c.sendingCode : c.sendCode}
+        </button>
+      </form>
+    );
+  }
+
   return (
-    <form className="admin-auth-form" onSubmit={onSubmit}>
+    <form className="admin-auth-form" onSubmit={verifyCode}>
+      <p className="admin-auth-hint">{c.codeSentTo.replace("{email}", email)}</p>
       <label className="admin-auth-label" htmlFor="admin-otp-code">
         {c.codeLabel}
       </label>
@@ -75,6 +134,18 @@ export function AdminLoginForm({ dict, returnPath, configured }: Props) {
       ) : null}
       <button type="submit" className="admin-auth-submit" disabled={pending || code.length < 6}>
         {pending ? c.submitting : c.submit}
+      </button>
+      <button
+        type="button"
+        className="admin-auth-link admin-auth-change-email"
+        disabled={pending}
+        onClick={() => {
+          setStep("email");
+          setError(null);
+          setCode("");
+        }}
+      >
+        {c.changeEmail}
       </button>
     </form>
   );

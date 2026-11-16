@@ -1,8 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { authenticator } from "otplib";
+import { contactEmail } from "@/lib/site";
 import { isAdminProtectedPath, safeAdminReturnPath } from "@/lib/admin-paths";
+import { getAdminAllowedEmails, isAdminEmailAllowed, normalizeAdminEmail } from "@/lib/admin-allowlist";
+import {
+  createAdminOtpChallengeValue,
+  verifyAdminOtpChallenge,
+} from "@/lib/admin-email-otp";
 import { createAdminSessionValue, verifyAdminSessionValue } from "@/lib/admin-session";
-import { verifyAdminOtp } from "@/lib/admin-totp";
 
 describe("admin paths", () => {
   it("protects admin area except login", () => {
@@ -21,6 +25,18 @@ describe("admin paths", () => {
   });
 });
 
+describe("admin allowlist", () => {
+  it("normalizes and checks allowed emails", () => {
+    vi.stubEnv("ADMIN_ALLOWED_EMAILS", "Team@Example.com, other@test.io");
+    vi.stubEnv("NODE_ENV", "test");
+    expect(normalizeAdminEmail("  Team@Example.com ")).toBe("team@example.com");
+    expect(getAdminAllowedEmails()).toEqual(["team@example.com", "other@test.io"]);
+    expect(isAdminEmailAllowed("team@example.com")).toBe(true);
+    expect(isAdminEmailAllowed("nope@test.io")).toBe(false);
+    vi.unstubAllEnvs();
+  });
+});
+
 describe("admin session", () => {
   it("creates and verifies a signed session", async () => {
     vi.stubEnv("ADMIN_SESSION_SECRET", "test-secret-minimum-32-characters-long");
@@ -36,12 +52,21 @@ describe("admin session", () => {
   });
 });
 
-describe("admin totp", () => {
-  it("accepts a valid code for the configured secret", () => {
-    vi.stubEnv("ADMIN_TOTP_SECRET", "JBSWY3DPEHPK3PXP");
-    const code = authenticator.generate("JBSWY3DPEHPK3PXP");
-    expect(verifyAdminOtp(code)).toBe(true);
-    expect(verifyAdminOtp("000000")).toBe(false);
+describe("admin email otp", () => {
+  it("issues and verifies a challenge for the same email and code", async () => {
+    vi.stubEnv("ADMIN_SESSION_SECRET", "test-secret-minimum-32-characters-long");
+    vi.stubEnv("ADMIN_ALLOWED_EMAILS", contactEmail);
+    vi.stubEnv("NODE_ENV", "test");
+
+    const code = "482910";
+    const challenge = await createAdminOtpChallengeValue(contactEmail, code);
+    expect(challenge).toBeTruthy();
+    if (!challenge) throw new Error("expected challenge");
+
+    await expect(verifyAdminOtpChallenge(challenge, contactEmail, code)).resolves.toBe(true);
+    await expect(verifyAdminOtpChallenge(challenge, contactEmail, "000000")).resolves.toBe(false);
+    await expect(verifyAdminOtpChallenge(challenge, "other@example.com", code)).resolves.toBe(false);
+
     vi.unstubAllEnvs();
   });
 });
