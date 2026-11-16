@@ -50,8 +50,8 @@ describe("bilingual content", () => {
       expect(copy.portfolio.featuredSlugs.length).toBeGreaterThan(0);
       expect(copy.sectors.items).toHaveLength(4);
     }
-    expect(getDictionary("fr").hero.platform).toContain("plateforme");
-    expect(getDictionary("en").hero.platform).toContain("integrated");
+    expect(getDictionary("fr").hero.platform).toContain("finançables");
+    expect(getDictionary("en").hero.platform).toContain("financeable");
     expect(getDictionary("fr").method.items.map((item) => item.title)).toEqual([
       "Préparation des projets",
       "Structuration pour financement bailleurs",
