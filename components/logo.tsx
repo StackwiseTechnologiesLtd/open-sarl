@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { MouseEventHandler } from "react";
 
 const FULL_RATIO = 4408 / 2974;
 /** Matches open-logo-mark.svg viewBox (crane mark, wordmark clipped out). */
@@ -11,6 +12,7 @@ const fullLogoSrc = {
 
 type LogoProps = {
   href?: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
   className?: string;
   variant?: "full" | "mark";
   tone?: "brand" | "light";
@@ -22,6 +24,7 @@ type LogoProps = {
 
 export function Logo({
   href,
+  onClick,
   className = "",
   variant = "full",
   tone = "brand",
@@ -62,7 +65,7 @@ export function Logo({
 
   if (href) {
     return (
-      <Link href={href} className="inline-flex shrink-0 items-center" aria-label="OPEN">
+      <Link href={href} onClick={onClick} className="inline-flex shrink-0 items-center" aria-label="OPEN">
         {image}
       </Link>
     );

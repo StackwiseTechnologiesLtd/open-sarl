@@ -4,6 +4,7 @@ import {
   getDictionary,
   isNavActive,
   localePath,
+  NAV_HOME_HREF,
   resolveNavItemHref,
   locales,
   mailHref,
@@ -17,6 +18,9 @@ describe("locale routing", () => {
   });
 
   it("highlights a section only on the homepage, and only after one is chosen", () => {
+    expect(isNavActive(NAV_HOME_HREF, "", "/fr")).toBe(true);
+    expect(isNavActive(NAV_HOME_HREF, "#missions", "/fr")).toBe(false);
+    expect(isNavActive(NAV_HOME_HREF, "", "/fr/portfolio")).toBe(false);
     expect(isNavActive("#expertise", "", "/fr")).toBe(false);
     expect(isNavActive("#expertise", "#expertise", "/fr")).toBe(true);
     expect(isNavActive("#expertise", "#expertise", "/fr/brochure")).toBe(false);
@@ -27,6 +31,7 @@ describe("locale routing", () => {
   });
 
   it("resolves portfolio nav to the portfolio page", () => {
+    expect(resolveNavItemHref("fr", NAV_HOME_HREF)).toBe("/fr");
     expect(resolveNavItemHref("fr", "#portfolio")).toBe("/fr/portfolio");
     expect(resolveNavItemHref("en", "#missions")).toBe("/en#missions");
   });
@@ -36,7 +41,7 @@ describe("bilingual content", () => {
   it("keeps the same navigation targets in French and English", () => {
     const targets = locales.map((locale) => getDictionary(locale).nav.map((item) => item.href));
     expect(targets[0]).toEqual(targets[1]);
-    expect(targets[0]).toEqual(["#missions", "#poles", "#expertise", "#secteurs", "#portfolio"]);
+    expect(targets[0]).toEqual([NAV_HOME_HREF, "#missions", "#poles", "#expertise", "#secteurs", "#portfolio"]);
   });
 
   it("matches the original homepage structure from code.html", () => {

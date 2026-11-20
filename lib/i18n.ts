@@ -27,14 +27,23 @@ export function localePath(pathname: string, locale: Locale) {
 
 const polesHashes = ["#poles", "#poles-advisory", "#poles-engineering"] as const;
 
+/** Primary nav target for the homepage hero (URL stays `/${locale}` without a hash). */
+export const NAV_HOME_HREF = "#accueil" as const;
+
 /** Nav items in copy use `#section`; resolve to routes where the homepage anchor is not enough. */
 export function resolveNavItemHref(locale: Locale, itemHref: string) {
   const home = `/${locale}`;
+  if (itemHref === NAV_HOME_HREF) return home;
   if (itemHref === "#portfolio") return `${home}/portfolio`;
   return `${home}${itemHref}`;
 }
 
 export function isNavActive(itemHref: string, hash: string, pathname: string) {
+  if (itemHref === NAV_HOME_HREF) {
+    if (!/^\/(fr|en)$/.test(pathname)) return false;
+    return !hash || hash === NAV_HOME_HREF;
+  }
+
   if (itemHref === "#portfolio") {
     if (/^\/(fr|en)\/portfolio\/?$/.test(pathname)) return true;
   }
@@ -118,6 +127,7 @@ const dictionaries = {
       signOut: "Se déconnecter",
     },
     nav: [
+      { href: NAV_HOME_HREF, label: "Accueil" },
       { href: "#missions", label: "Missions" },
       { href: "#poles", label: "Pôles" },
       { href: "#expertise", label: "Expertise" },
@@ -541,6 +551,7 @@ const dictionaries = {
         "Infrastructures urbaines",
       ],
       companyLinks: [
+        { href: NAV_HOME_HREF, label: "Accueil" },
         { href: "/about", label: "À propos" },
         { href: "#missions", label: "Missions" },
         { href: "#poles", label: "Pôles" },
@@ -873,6 +884,7 @@ const dictionaries = {
       signOut: "Sign out",
     },
     nav: [
+      { href: NAV_HOME_HREF, label: "Home" },
       { href: "#missions", label: "Missions" },
       { href: "#poles", label: "Practices" },
       { href: "#expertise", label: "Expertise" },
@@ -1294,6 +1306,7 @@ const dictionaries = {
         "Urban infrastructure",
       ],
       companyLinks: [
+        { href: NAV_HOME_HREF, label: "Home" },
         { href: "/about", label: "About" },
         { href: "#missions", label: "Missions" },
         { href: "#poles", label: "Practices" },

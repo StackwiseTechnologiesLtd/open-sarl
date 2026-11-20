@@ -15,7 +15,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <div className="mx-auto w-full max-w-container-max px-4 sm:px-margin-mobile md:px-margin-desktop">
         <div className="grid grid-cols-1 gap-10 sm:gap-12 md:grid-cols-12">
           <div className="md:col-span-4 lg:col-span-5">
-            <Logo tone="light" unbounded className="footer-premium-logo" />
+            <Logo href={home} tone="light" unbounded className="footer-premium-logo" />
             <p className="mb-6 max-w-sm text-sm leading-relaxed text-white/60 sm:mb-8 sm:text-body-md">{dict.footer.about}</p>
           </div>
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:col-span-8 lg:col-span-7">

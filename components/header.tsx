@@ -7,7 +7,13 @@ import { Icon } from "@/components/icon";
 import { LanguageSwitch } from "@/components/language-switch";
 import { Logo } from "@/components/logo";
 import { PolesNavPanel } from "@/components/poles-nav-panel";
-import { isNavActive, resolveNavItemHref, type Dictionary, type Locale } from "@/lib/i18n";
+import {
+  isNavActive,
+  NAV_HOME_HREF,
+  resolveNavItemHref,
+  type Dictionary,
+  type Locale,
+} from "@/lib/i18n";
 
 const SCROLL_RANGE = 120;
 const HEADER_OFFSET = 116;
@@ -105,7 +111,29 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     };
   }, [useFixedHeader]);
 
-  function follow(event: { preventDefault: () => void }, href: string) {
+  function scrollHomeTop(behavior?: ScrollBehavior) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.history.pushState(null, "", `${home}${window.location.search}`);
+    setHash("");
+    window.scrollTo({ top: 0, behavior: behavior ?? (reduce ? "auto" : "smooth") });
+  }
+
+  function follow(event: { preventDefault: () => void }, href: string, itemHref: string) {
+    if (itemHref === NAV_HOME_HREF) {
+      if (pathname !== home) {
+        setOpen(false);
+        setMobilePolesOpen(false);
+        setPolesMenuOpen(false);
+        return;
+      }
+      event.preventDefault();
+      setOpen(false);
+      setMobilePolesOpen(false);
+      setPolesMenuOpen(false);
+      scrollHomeTop();
+      return;
+    }
+
     const hashIndex = href.indexOf("#");
     if (hashIndex === -1) return;
 
@@ -135,11 +163,28 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     setOpen(false);
     setMobilePolesOpen(false);
     const hashIndex = href.indexOf("#");
+    const itemHref = hashIndex === -1 ? href : href.slice(hashIndex);
+    if (itemHref === NAV_HOME_HREF) {
+      if (pathname === home) {
+        event.preventDefault();
+        scrollHomeTop();
+      }
+      return;
+    }
     if (hashIndex === -1) return;
     const pathPart = href.slice(0, hashIndex) || home;
     if (pathPart === home && pathname === home) {
-      follow(event, href);
+      follow(event, href, itemHref);
     }
+  }
+
+  function onLogoClick(event: { preventDefault: () => void }) {
+    if (pathname !== home) return;
+    event.preventDefault();
+    setOpen(false);
+    setMobilePolesOpen(false);
+    setPolesMenuOpen(false);
+    scrollHomeTop();
   }
 
   const links = dict.nav.map((item) => ({
@@ -202,7 +247,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <a
           key={`${layerKey}-${link.href}`}
           href={link.href}
-          onClick={(event) => follow(event, link.href)}
+          onClick={(event) => follow(event, link.href, link.itemHref)}
           aria-current={isNavActive(link.itemHref, hash, pathname) ? "page" : undefined}
           className={`transition-colors duration-200 ${navLinkClass(isNavActive(link.itemHref, hash, pathname), tone)}`}
         >
@@ -223,6 +268,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <div className="header-logo-slot">
             <Logo
               href={home}
+              onClick={onLogoClick}
               variant="full"
               unbounded
               tone={headerSolid > 0.4 ? "brand" : "light"}
@@ -265,7 +311,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <div className="header-fade-layer" style={{ opacity: headerLight, pointerEvents: headerLight > 0.4 ? "auto" : "none" }}>
                 <ButtonLink
                   href={`${home}#contact`}
-                  onClick={(event) => follow(event, `${home}#contact`)}
+                  onClick={(event) => follow(event, `${home}#contact`, "#contact")}
                   variant="outline-light"
                 >
                   {dict.ui.contact}
@@ -277,7 +323,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               >
                 <ButtonLink
                   href={`${home}#contact`}
-                  onClick={(event) => follow(event, `${home}#contact`)}
+                  onClick={(event) => follow(event, `${home}#contact`, "#contact")}
                   variant="primary"
                 >
                   {dict.ui.contact}
@@ -364,7 +410,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                   <a
                     key={`${link.itemHref}-${link.label}-mobile`}
                     href={link.href}
-                    onClick={(event) => follow(event, link.href)}
+                    onClick={(event) => follow(event, link.href, link.itemHref)}
                     aria-current={active ? "page" : undefined}
                     className={
                       lightMenu
@@ -382,7 +428,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               })}
               <ButtonLink
                 href={`${home}#contact`}
-                onClick={(event) => follow(event, `${home}#contact`)}
+                onClick={(event) => follow(event, `${home}#contact`, "#contact")}
                 full
                 variant={headerSolid < 0.5 ? "secondary" : "primary"}
                 className="mt-4"
