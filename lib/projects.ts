@@ -1,10 +1,13 @@
 import type { Locale } from "@/lib/i18n";
 import { locales } from "@/lib/i18n";
 import {
-  getFeaturedReferenceSlugs,
+  catalogExperiences,
+  catalogInsights,
+  experiencesForPole,
+  getFeaturedExperienceSlugs,
+  getFeaturedInsightSlugs,
   getProjectReference,
-  projectReferenceCatalog,
-  referencesForPole,
+  insightsForPole,
   type ResolvedProjectReference,
 } from "@/lib/project-references";
 import { type PoleSlug, poleSlugs, projectPath } from "@/lib/poles";
@@ -40,38 +43,81 @@ function toListing(ref: ResolvedProjectReference): PoleProjectListing {
   };
 }
 
-export function getPoleProject(locale: Locale, pole: PoleSlug, slug: string): PoleProjectWithDetail | null {
+export function getInsight(locale: Locale, slug: string): ResolvedProjectReference | null {
   const ref = getProjectReference(slug, locale);
-  if (!ref || ref.pole !== pole) return null;
+  if (!ref) return null;
+  const record = catalogInsights().find((item) => item.slug === slug);
+  if (!record) return null;
   return ref;
 }
 
+export function getExperience(locale: Locale, slug: string): ResolvedProjectReference | null {
+  const ref = getProjectReference(slug, locale);
+  if (!ref) return null;
+  const record = catalogExperiences().find((item) => item.slug === slug);
+  if (!record) return null;
+  return ref;
+}
+
+export function getPoleProject(locale: Locale, pole: PoleSlug, slug: string): PoleProjectWithDetail | null {
+  return getExperience(locale, slug)?.pole === pole ? getExperience(locale, slug) : null;
+}
+
 export function projectSlugsForPole(pole: PoleSlug) {
-  return referencesForPole(pole).map((item) => item.slug);
+  return experiencesForPole(pole).map((item) => item.slug);
 }
 
 export function findPoleForProject(slug: string): PoleSlug | null {
-  const record = projectReferenceCatalog.items.find((item) => item.slug === slug);
-  return record?.pole ?? null;
+  const record = catalogExperiences().find((item) => item.slug === slug);
+  return record?.pole ?? insightsForPole("advisory").find((i) => i.slug === slug)?.pole ?? null;
 }
 
-export function getAllProjects(locale: Locale): ProjectListing[] {
-  return projectReferenceCatalog.items.map((record) => {
+export function getAllInsights(locale: Locale): ProjectListing[] {
+  return catalogInsights().map((record) => {
     const ref = getProjectReference(record.slug, locale)!;
     return { pole: record.pole, project: toListing(ref) };
   });
 }
 
-export function getFeaturedProjects(locale: Locale): ProjectListing[] {
-  return getFeaturedReferenceSlugs()
+export function getAllExperiences(locale: Locale): ProjectListing[] {
+  return catalogExperiences().map((record) => {
+    const ref = getProjectReference(record.slug, locale)!;
+    return { pole: record.pole, project: toListing(ref) };
+  });
+}
+
+export function getFeaturedInsights(locale: Locale): ProjectListing[] {
+  return getFeaturedInsightSlugs()
     .map((slug) => {
-      const pole = findPoleForProject(slug);
-      if (!pole) return null;
+      const record = catalogInsights().find((item) => item.slug === slug);
+      if (!record) return null;
       const ref = getProjectReference(slug, locale);
       if (!ref) return null;
-      return { pole, project: toListing(ref) };
+      return { pole: record.pole, project: toListing(ref) };
     })
     .filter((item): item is ProjectListing => item !== null);
+}
+
+export function getFeaturedExperiences(locale: Locale): ProjectListing[] {
+  return getFeaturedExperienceSlugs()
+    .map((slug) => {
+      const record = catalogExperiences().find((item) => item.slug === slug);
+      if (!record) return null;
+      const ref = getProjectReference(slug, locale);
+      if (!ref) return null;
+      return { pole: record.pole, project: toListing(ref) };
+    })
+    .filter((item): item is ProjectListing => item !== null);
+}
+
+/** @deprecated use getFeaturedInsights */
+export function getFeaturedProjects(locale: Locale): ProjectListing[] {
+  return getFeaturedInsights(locale);
+}
+
+/** @deprecated use getAllInsights */
+export function getAllProjects(locale: Locale): ProjectListing[] {
+  return getAllInsights(locale);
 }
 
 export function buildProjectStaticParams() {
@@ -82,8 +128,38 @@ export function buildProjectStaticParams() {
   );
 }
 
+export function buildInsightStaticParams() {
+  return locales.flatMap((locale) =>
+    catalogInsights().map((item) => ({ locale, slug: item.slug })),
+  );
+}
+
+export function buildExperienceStaticParams() {
+  return locales.flatMap((locale) =>
+    catalogExperiences().map((item) => ({ locale, slug: item.slug })),
+  );
+}
+
+/** Legacy pole project URLs — still generated so insights can redirect. */
+export function buildLegacyPoleProjectRedirectParams() {
+  return locales.flatMap((locale) =>
+    catalogInsights().map((item) => ({
+      locale,
+      pole: item.pole,
+      project: item.slug,
+    })),
+  );
+}
+
 export function poleProjects(locale: Locale, pole: PoleSlug): ProjectListing[] {
-  return referencesForPole(pole).map((record) => {
+  return experiencesForPole(pole).map((record) => {
+    const ref = getProjectReference(record.slug, locale)!;
+    return { pole, project: toListing(ref) };
+  });
+}
+
+export function poleInsights(locale: Locale, pole: PoleSlug): ProjectListing[] {
+  return insightsForPole(pole).map((record) => {
     const ref = getProjectReference(record.slug, locale)!;
     return { pole, project: toListing(ref) };
   });

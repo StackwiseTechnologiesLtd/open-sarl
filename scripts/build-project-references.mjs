@@ -157,6 +157,7 @@ function main() {
 
     items.push({
       slug: `ref-${postId}-${slugify(row.topic)}`,
+      kind: "insight",
       post: row.post,
       pole,
       linkedinUrl: row.resolvedUrl ?? row.url,
@@ -186,10 +187,13 @@ function main() {
     });
   }
 
+  const featuredInsightSlugs = items.slice(0, 6).map((i) => i.slug);
   const payload = {
     source: "linkedin-articles-enriched.json",
     builtAt: new Date().toISOString(),
-    featuredSlugs: items.slice(0, 6).map((i) => i.slug),
+    featuredInsightSlugs,
+    featuredSlugs: featuredInsightSlugs,
+    featuredExperienceSlugs: [],
     items,
   };
 

@@ -6,7 +6,8 @@ import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { getPoleHeroImage, getProjectImage } from "@/lib/project-images";
 import { mailHref, type Dictionary, type Locale } from "@/lib/i18n";
-import { polePath, projectPath, type PoleSlug } from "@/lib/poles";
+import { portfolioPath, referencePath } from "@/lib/portfolio-paths";
+import { polePath, type PoleSlug } from "@/lib/poles";
 import { poleProjects } from "@/lib/projects";
 
 const otherPole: Record<PoleSlug, PoleSlug> = {
@@ -81,22 +82,30 @@ export function PoleDetailView({
         <Container>
           <Reveal>
             <h2 className="section-heading mb-3">{shared.projectsTitle}</h2>
-            <p className="mb-8 max-w-prose text-sm text-on-surface-variant sm:mb-10 sm:text-body-md">{shared.projectsIntro}</p>
+            <p className="mb-8 max-w-prose text-sm text-on-surface-variant sm:mb-10 sm:text-body-md">
+              {poleProjectList.length > 0 ? shared.projectsIntro : shared.projectsEmpty}
+            </p>
           </Reveal>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-gutter lg:grid-cols-3">
-            {poleProjectList.map(({ project }, index) => (
-              <Reveal key={project.slug} delay={index * 0.04} className="h-full">
-                <ProjectCard
-                  href={projectPath(locale, pole, project.slug)}
-                  title={project.title}
-                  summary={project.summary}
-                  imageSrc={getProjectImage(project.slug)}
-                  imageAlt={project.title}
-                  ctaLabel={shared.viewProject}
-                />
-              </Reveal>
-            ))}
-          </div>
+          {poleProjectList.length > 0 ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-gutter lg:grid-cols-3">
+              {poleProjectList.map(({ project }, index) => (
+                <Reveal key={project.slug} delay={index * 0.04} className="h-full">
+                  <ProjectCard
+                    href={referencePath(locale, project.slug)}
+                    title={project.title}
+                    summary={project.summary}
+                    imageSrc={getProjectImage(project.slug)}
+                    imageAlt={project.title}
+                    ctaLabel={dict.portfolio.viewExperienceCta}
+                  />
+                </Reveal>
+              ))}
+            </div>
+          ) : (
+            <ButtonLink href={`${portfolioPath(locale)}#insights`} variant="outline">
+              {shared.projectsEmptyPortfolioLink}
+            </ButtonLink>
+          )}
         </Container>
       </section>
 

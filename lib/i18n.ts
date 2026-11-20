@@ -222,9 +222,12 @@ const dictionaries = {
     polePages: {
       shared: {
         capabilitiesTitle: "Champs d'intervention",
-        projectsTitle: "Projets et références",
+        projectsTitle: "Références professionnelles",
         projectsIntro:
-          "Publications LinkedIn et notes de terrain : thèmes de préparation, financement et exécution des infrastructures en RDC.",
+          "Mandats validés pour publication : secteur, localisation, client, rôle d'OPEN, livrables et résultats. D'autres fiches seront ajoutées progressivement.",
+        projectsEmpty:
+          "Les références détaillées sont en cours de validation. Consultez les analyses et perspectives LinkedIn ci-dessous en attendant.",
+        projectsEmptyPortfolioLink: "Voir les analyses",
         projectRole: "Rôle d'OPEN",
         projectSector: "Secteur",
         projectLocation: "Localisation",
@@ -285,11 +288,28 @@ const dictionaries = {
     portfolio: {
       title: "Portfolio",
       intro:
-        "Publications LinkedIn et perspectives sectorielles : préparation, financement et exécution en RDC.",
-      viewAllCta: "Voir toutes les références",
-      pageTitle: "Portfolio & références",
+        "Références professionnelles et analyses sectorielles : deux volets distincts pour la crédibilité du mandat et le dialogue public.",
+      viewAllCta: "Ouvrir le portfolio",
+      pageTitle: "Portfolio",
       pageIntro:
-        "Références issues des publications LinkedIn d'OPEN : texte, visuels et liens source.",
+        "Références sélectionnées (mandats) et analyses & perspectives (publications LinkedIn). Les fiches projet seront enrichies après validation client.",
+      experiencesTitle: "Références sélectionnées",
+      experiencesIntro:
+        "Projets et mandats où OPEN a un rôle vérifiable : projet, secteur, localisation, client, expertise, rôle, livrables et résultats.",
+      experiencesEmpty:
+        "Aucune fiche publiée pour l'instant. L'architecture est prête : les références validées s'ajouteront ici sans refonte du site.",
+      insightsTitle: "Analyses et perspectives",
+      insightsIntro:
+        "Articles LinkedIn et notes de terrain sur la préparation, le financement et l'exécution. Ce ne sont pas des projets livrés par OPEN.",
+      viewInsightCta: "Lire l'analyse",
+      viewExperienceCta: "Voir la référence",
+      viewOnLinkedIn: "Voir sur LinkedIn",
+      backToPortfolio: "Retour au portfolio",
+      moreInsights: "Autres analyses",
+      insightKicker: "Analyse & perspective",
+      referenceKicker: "Référence professionnelle",
+      referenceSnapshotTitle: "Fiche référence",
+      publicationTitle: "Publication",
       categories: [
         "Water & Urban Infrastructure",
         "Energy & Power Systems",
@@ -297,15 +317,12 @@ const dictionaries = {
         "Donor-funded Infrastructure Programmes",
         "Project Preparation & Institutional Support",
       ],
-      note: "Chaque référence pourra détailler projet, secteur, localisation, client, rôle d'OPEN, livrables et résultats clés.",
-      featuredSlugs: [
-        "ref-01-faic-2026-fidic-engineering-leadership",
-        "ref-02-drc-bankability-finance-ready-infrastructure",
-        "ref-03-regional-corridors-lobito-trade-infrastructure",
-        "ref-05-digital-maturity-ai-bim-gis-infrastructure",
-        "ref-06-kinshasa-drc-urban-infrastructure-delivery",
-        "ref-07-peace-corridors-and-infrastructure-resilience",
-      ],
+      note: "Les analyses renvoient vers LinkedIn lorsque la source est publique. Les références détaillées suivront le modèle Projet · Localisation · Client · Expertise · Rôle.",
+      mpamotProject: "Projet",
+      mpamotLocation: "Localisation",
+      mpamotClient: "Client",
+      mpamotExpertise: "Expertise",
+      mpamotRole: "Rôle d'OPEN",
     },
     hero: {
       imageAlt: "Programmes d'infrastructures stratégiques en RDC",
@@ -979,9 +996,12 @@ const dictionaries = {
     polePages: {
       shared: {
         capabilitiesTitle: "Scope of services",
-        projectsTitle: "Projects and references",
+        projectsTitle: "Selected experience",
         projectsIntro:
-          "LinkedIn publications and field notes : project preparation, finance, and delivery themes across the DRC.",
+          "Mandates approved for publication: sector, location, client, OPEN role, deliverables, and results. More case sheets will follow.",
+        projectsEmpty:
+          "Detailed references are being validated. Read our LinkedIn insights and sector perspectives in the meantime.",
+        projectsEmptyPortfolioLink: "View insights",
         projectRole: "OPEN role",
         projectSector: "Sector",
         projectLocation: "Location",
@@ -1041,10 +1061,29 @@ const dictionaries = {
     projectDetails: {},
     portfolio: {
       title: "Portfolio",
-      intro: "LinkedIn publications and sector perspectives : preparation, finance, and delivery in the DRC.",
-      viewAllCta: "View all projects",
-      pageTitle: "Portfolio & references",
-      pageIntro: "References drawn from OPEN LinkedIn publications : text, visuals, and source links.",
+      intro:
+        "Selected professional experience and sector insights: two distinct tracks for mandate credibility and public dialogue.",
+      viewAllCta: "Open portfolio",
+      pageTitle: "Portfolio",
+      pageIntro:
+        "Selected experience (mandates) and insights & perspectives (LinkedIn). Project sheets will be enriched after client validation.",
+      experiencesTitle: "Selected experience",
+      experiencesIntro:
+        "Projects and mandates with a verifiable OPEN role: project, sector, location, client, expertise, role, deliverables, and results.",
+      experiencesEmpty:
+        "No published case sheet yet. The structure is ready; validated references will be added here without refactoring the site.",
+      insightsTitle: "Insights & perspectives",
+      insightsIntro:
+        "LinkedIn articles and field notes on preparation, finance, and delivery. These are not delivered OPEN projects.",
+      viewInsightCta: "Read insight",
+      viewExperienceCta: "View reference",
+      viewOnLinkedIn: "View on LinkedIn",
+      backToPortfolio: "Back to portfolio",
+      moreInsights: "More insights",
+      insightKicker: "Insight & perspective",
+      referenceKicker: "Professional reference",
+      referenceSnapshotTitle: "Reference sheet",
+      publicationTitle: "Publication",
       categories: [
         "Water & Urban Infrastructure",
         "Energy & Power Systems",
@@ -1052,15 +1091,12 @@ const dictionaries = {
         "Donor-funded Infrastructure Programmes",
         "Project Preparation & Institutional Support",
       ],
-      note: "Each reference will cover project, sector, location, client, OPEN's role, deliverables, and key results where available.",
-      featuredSlugs: [
-        "ref-01-faic-2026-fidic-engineering-leadership",
-        "ref-02-drc-bankability-finance-ready-infrastructure",
-        "ref-03-regional-corridors-lobito-trade-infrastructure",
-        "ref-05-digital-maturity-ai-bim-gis-infrastructure",
-        "ref-06-kinshasa-drc-urban-infrastructure-delivery",
-        "ref-07-peace-corridors-and-infrastructure-resilience",
-      ],
+      note: "Insights link to LinkedIn when the source is public. Detailed references follow Project · Location · Client · Expertise · Role.",
+      mpamotProject: "Project",
+      mpamotLocation: "Location",
+      mpamotClient: "Client",
+      mpamotExpertise: "Expertise",
+      mpamotRole: "OPEN role",
     },
     hero: {
       imageAlt: "Strategic infrastructure programs in the DRC",

@@ -5,8 +5,11 @@ import type { PoleSlug } from "@/lib/poles";
 export type LocalizedString = { en: string; fr: string };
 export type LocalizedList = { en: string[]; fr: string[] };
 
+export type PortfolioEntryKind = "insight" | "experience";
+
 export type ProjectReferenceRecord = {
   slug: string;
+  kind: PortfolioEntryKind;
   post: number;
   pole: PoleSlug;
   linkedinUrl: string | null;
@@ -32,6 +35,9 @@ export type ProjectReferenceRecord = {
 export type ProjectReferenceCatalog = {
   source: string;
   builtAt: string;
+  featuredInsightSlugs?: string[];
+  featuredExperienceSlugs?: string[];
+  /** @deprecated use featuredInsightSlugs */
   featuredSlugs: string[];
   items: ProjectReferenceRecord[];
 };
@@ -105,10 +111,44 @@ export function getAllProjectReferenceSlugs() {
   return projectReferenceCatalog.items.map((item) => item.slug);
 }
 
-export function getFeaturedReferenceSlugs() {
-  return projectReferenceCatalog.featuredSlugs;
+function entryKind(record: ProjectReferenceRecord): PortfolioEntryKind {
+  return record.kind ?? "insight";
 }
 
+export function catalogInsights() {
+  return projectReferenceCatalog.items.filter((item) => entryKind(item) === "insight");
+}
+
+export function catalogExperiences() {
+  return projectReferenceCatalog.items.filter((item) => entryKind(item) === "experience");
+}
+
+export function getFeaturedInsightSlugs() {
+  return (
+    projectReferenceCatalog.featuredInsightSlugs ??
+    projectReferenceCatalog.featuredSlugs ??
+    []
+  );
+}
+
+export function getFeaturedExperienceSlugs() {
+  return projectReferenceCatalog.featuredExperienceSlugs ?? [];
+}
+
+/** @deprecated use getFeaturedInsightSlugs */
+export function getFeaturedReferenceSlugs() {
+  return getFeaturedInsightSlugs();
+}
+
+export function insightsForPole(pole: PoleSlug) {
+  return catalogInsights().filter((item) => item.pole === pole);
+}
+
+export function experiencesForPole(pole: PoleSlug) {
+  return catalogExperiences().filter((item) => item.pole === pole);
+}
+
+/** @deprecated insights are no longer listed as pole projects */
 export function referencesForPole(pole: PoleSlug) {
-  return projectReferenceCatalog.items.filter((item) => item.pole === pole);
+  return experiencesForPole(pole);
 }

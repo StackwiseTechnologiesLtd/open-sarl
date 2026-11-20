@@ -1,6 +1,14 @@
 {
   "source": "linkedin-articles-enriched.json",
-  "builtAt": "2026-11-16T14:23:07.150Z",
+  "builtAt": "2026-11-20T22:10:00.377Z",
+  "featuredInsightSlugs": [
+    "ref-01-faic-2026-fidic-engineering-leadership",
+    "ref-02-drc-bankability-finance-ready-infrastructure",
+    "ref-03-regional-corridors-lobito-trade-infrastructure",
+    "ref-05-digital-maturity-ai-bim-gis-infrastructure",
+    "ref-06-kinshasa-drc-urban-infrastructure-delivery",
+    "ref-07-peace-corridors-and-infrastructure-resilience"
+  ],
   "featuredSlugs": [
     "ref-01-faic-2026-fidic-engineering-leadership",
     "ref-02-drc-bankability-finance-ready-infrastructure",
@@ -9,9 +17,11 @@
     "ref-06-kinshasa-drc-urban-infrastructure-delivery",
     "ref-07-peace-corridors-and-infrastructure-resilience"
   ],
+  "featuredExperienceSlugs": [],
   "items": [
     {
       "slug": "ref-01-faic-2026-fidic-engineering-leadership",
+      "kind": "insight",
       "post": 1,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:share:7482893510317371393/",
@@ -116,6 +126,7 @@
     },
     {
       "slug": "ref-02-drc-bankability-finance-ready-infrastructure",
+      "kind": "insight",
       "post": 2,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_bankability-infrastructurefinance-drc-share-7483875980193849344-0cQW/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -220,6 +231,7 @@
     },
     {
       "slug": "ref-03-regional-corridors-lobito-trade-infrastructure",
+      "kind": "insight",
       "post": 3,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_corridors-regionalintegration-infrastructure-share-7487845519965356032-xnw2/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -324,6 +336,7 @@
     },
     {
       "slug": "ref-05-digital-maturity-ai-bim-gis-infrastructure",
+      "kind": "insight",
       "post": 5,
       "pole": "engineering",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_digitalinfrastructure-infrastructure-engineering-activity-7490376727597219840-TqIn?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -428,6 +441,7 @@
     },
     {
       "slug": "ref-06-kinshasa-drc-urban-infrastructure-delivery",
+      "kind": "insight",
       "post": 6,
       "pole": "engineering",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_kinshasa-drc-urbaninfrastructure-activity-7491166373046337536-g357?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -532,6 +546,7 @@
     },
     {
       "slug": "ref-07-peace-corridors-and-infrastructure-resilience",
+      "kind": "insight",
       "post": 7,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_infrastructure-resilience-corridors-activity-7492935903737188352-Ipe_/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -636,6 +651,7 @@
     },
     {
       "slug": "ref-08-mentoring-young-african-engineers-professional-pipeline",
+      "kind": "insight",
       "post": 8,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_youngprofessionals-engineeringleadership-share-7495998525244309504-Otxt/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -740,6 +756,7 @@
     },
     {
       "slug": "ref-09-global-gateway-drc-from-commitments-to-delivery-platforms",
+      "kind": "insight",
       "post": 9,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_globalgateway-drc-infrastructure-share-7498319026721509376-KNSi/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -844,6 +861,7 @@
     },
     {
       "slug": "ref-10-water-security-climate-resilient-urban-services",
+      "kind": "insight",
       "post": 10,
       "pole": "engineering",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_watersecurity-urbaninfrastructure-climateresilience-share-7500863102629060608-gkpg/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -948,6 +966,7 @@
     },
     {
       "slug": "ref-11-energy-inga-transmission-and-offtake-bankability",
+      "kind": "insight",
       "post": 11,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_energy-hydropower-inga-activity-7504166201275604992-mvBF?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -1052,6 +1071,7 @@
     },
     {
       "slug": "ref-12-procurement-readiness-terms-of-reference-as-risk-management",
+      "kind": "insight",
       "post": 12,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_procurement-projectpreparation-infrastructure-share-7508594913681309697-rloB/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -1156,6 +1176,7 @@
     },
     {
       "slug": "ref-13-o-m-and-lifecycle-costing-as-a-bankability-lever",
+      "kind": "insight",
       "post": 13,
       "pole": "engineering",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_infrastructure-operationsandmaintenance-bankability-share-7512990158242238465-AGRP/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7512990160553160704&highlightedUpdateType=SOCIAL_SHARE&origin=SOCIAL_SHARE&utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -1260,6 +1281,7 @@
     },
     {
       "slug": "ref-14-climate-resilience-risk-registers-before-design-finalization",
+      "kind": "insight",
       "post": 14,
       "pole": "engineering",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_climateresilience-infrastructure-riskmanagement-share-7515529709871611904-qdoD/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7515529712971063296&highlightedUpdateType=SOCIAL_SHARE&origin=SOCIAL_SHARE&utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -1364,6 +1386,7 @@
     },
     {
       "slug": "ref-15-local-private-sector-participation-compliance-and-delivery-capacity",
+      "kind": "insight",
       "post": 15,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_localcontent-infrastructure-drc-share-7520480945083412481-zC5y/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7520480948174606336&highlightedUpdateType=SOCIAL_SHARE&origin=SOCIAL_SHARE&utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",
@@ -1468,6 +1491,7 @@
     },
     {
       "slug": "ref-16-donor-grade-pmu-routines-dashboards-and-decision-gates",
+      "kind": "insight",
       "post": 16,
       "pole": "advisory",
       "linkedinUrl": "https://www.linkedin.com/posts/dean-eric-mulimbi_pmu-projectdelivery-infrastructure-share-7521235844800679936-EWLo/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7521235847346774016&highlightedUpdateType=SOCIAL_SHARE&origin=SOCIAL_SHARE&utm_source=share&utm_medium=member_desktop&rcm=ACoAAFkdedMB27KVEbh_AJCcw5qR7IzYF5tKwZA",

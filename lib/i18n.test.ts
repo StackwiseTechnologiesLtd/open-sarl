@@ -52,7 +52,7 @@ describe("bilingual content", () => {
       expect(copy.livrables.items).toHaveLength(4);
       expect(copy.missions.steps).toHaveLength(4);
       expect(copy.polesSection.valueChain.steps).toHaveLength(4);
-      expect(copy.portfolio.featuredSlugs.length).toBeGreaterThan(0);
+      expect(copy.portfolio.viewInsightCta.length).toBeGreaterThan(0);
       expect(copy.sectors.items).toHaveLength(4);
     }
     expect(getDictionary("fr").hero.platform).toContain("finançables");
