@@ -6,6 +6,7 @@ import { Container } from "@/components/container";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
+import { MarketsSection } from "@/components/markets-section";
 import { PolesSection } from "@/components/poles-section";
 import { PortfolioSection } from "@/components/portfolio-section";
 import { SectionIntro } from "@/components/section-intro";
@@ -34,6 +35,8 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
       <HeroCarousel home={home} dict={dict} />
 
       <PolesSection locale={locale} dict={dict} />
+
+      <MarketsSection locale={locale} dict={dict} />
 
       <section id="expertise" className="section-shell py-section-gap">
         <Container>

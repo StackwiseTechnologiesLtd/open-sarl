@@ -64,17 +64,27 @@ export function isPolesNavHash(hash: string) {
   return polesHashes.includes(hash as (typeof polesHashes)[number]);
 }
 
-type MailKind = "project" | "partner" | "newsletter" | "recruitment";
+type MailKind =
+  | "project"
+  | "publicProgram"
+  | "privateInvestment"
+  | "partner"
+  | "newsletter"
+  | "recruitment";
 
 const subjects: Record<Locale, Record<MailKind, string>> = {
   fr: {
     project: "Discuter d'un projet",
+    publicProgram: "Programme d'infrastructures publiques",
+    privateInvestment: "Investissement privé en infrastructures",
     partner: "Devenir partenaire d'OPEN",
     newsletter: "Inscription newsletter",
     recruitment: "Recrutement",
   },
   en: {
     project: "Discuss a project",
+    publicProgram: "Discuss a Public Infrastructure Programme",
+    privateInvestment: "Assess a Private Infrastructure Investment",
     partner: "Partner with OPEN",
     newsletter: "Newsletter",
     recruitment: "Careers",
@@ -330,13 +340,13 @@ const dictionaries = {
       platform:
         "Priorités d'infrastructure, dossiers finançables, exécution suivie : une même équipe pour les trois.",
       scope:
-        "Ministères, gouvernorats, agences publiques, UGP/PIU, régies et bailleurs. Conseil, ingénierie et supervision en RDC et Afrique centrale.",
+        "Secteur public, bailleurs et investisseurs privés : préparation, ingénierie et supervision en RDC et Afrique centrale.",
       clients: [
-        "Ministères",
-        "Gouvernorats",
-        "Agences publiques",
-        "UGP / PIU",
+        "Ministères & agences",
+        "Investisseurs",
         "Bailleurs & IFI",
+        "Promoteurs privés",
+        "Développeurs de projets",
       ],
       departments: [
         {
@@ -361,10 +371,40 @@ const dictionaries = {
         },
       ],
     },
+    markets: {
+      title: "Public et privé",
+      intro:
+        "Deux marchés, une même exigence de bancabilité et d'exécution : OPEN intervient auprès des autorités, des bailleurs et des investisseurs privés.",
+      needsLabel: "Besoins couverts",
+      public: {
+        title: "Secteur public & partenaires de développement",
+        audience:
+          "Gouvernements, administrations, agences publiques, régies, bailleurs et institutions de financement du développement.",
+        cta: "Discuter d'un programme public",
+        needs: [
+          "Stratégie, priorisation et préparation de programmes",
+          "Bancabilité, structuration bailleurs et gestion de portefeuille",
+          "Assistance institutionnelle, UGP/PIU et gouvernance",
+          "Ingénierie, supervision et reporting au maître d'ouvrage",
+        ],
+      },
+      private: {
+        title: "Secteur privé & investisseurs",
+        audience:
+          "Investisseurs, développeurs de projets, entreprises, industriels, promoteurs privés et propriétaires d'actifs.",
+        cta: "Évaluer un investissement privé",
+        needs: [
+          "Préparation des investissements et revue de viabilité commerciale et technique",
+          "PPA, concessions et structuration contractuelle",
+          "Analyses CAPEX/OPEX et scénarios de risque",
+          "Assistance au maître d'ouvrage, ingénierie, préparation des marchés et suivi d'exécution",
+        ],
+      },
+    },
     method: {
       title: "Expertise",
       intro:
-        "Quatre domaines d'intervention pour structurer des programmes avec les autorités et les bailleurs.",
+        "Quatre domaines pour structurer des programmes publics et des investissements privés, avec les exigences de financement et d'exécution qui s'appliquent.",
       items: [
         {
           icon: "construction" as IconName,
@@ -1104,13 +1144,13 @@ const dictionaries = {
       platform:
         "Infrastructure priorities, financeable dossiers, tracked delivery: one team for all three.",
       scope:
-        "Ministries, provincial governments, public agencies, PIUs, utilities, and donors. Advisory, engineering, and supervision in the DRC and Central Africa.",
+        "Public authorities, development partners, and private investors : preparation, engineering, and supervision in the DRC and Central Africa.",
       clients: [
-        "Ministries",
-        "Provincial governments",
-        "Public agencies",
-        "PIUs",
+        "Ministries & agencies",
+        "Investors",
         "DFIs & donors",
+        "Private developers",
+        "Project sponsors",
       ],
       departments: [
         {
@@ -1135,10 +1175,40 @@ const dictionaries = {
         },
       ],
     },
+    markets: {
+      title: "Public and private",
+      intro:
+        "Two markets, one standard for bankability and delivery : OPEN works with authorities, financiers, and private investors.",
+      needsLabel: "Typical needs",
+      public: {
+        title: "Public sector & development partners",
+        audience:
+          "Governments, public administrations and agencies, utilities, development finance institutions, and multilateral partners.",
+        cta: "Discuss a public programme",
+        needs: [
+          "Strategy, prioritisation, and programme preparation",
+          "Bankability, donor structuring, and portfolio management",
+          "Institutional support, PIUs, and governance",
+          "Engineering, supervision, and owner reporting",
+        ],
+      },
+      private: {
+        title: "Private sector & investors",
+        audience:
+          "Investors, project developers, corporates, industrials, private sponsors, and asset owners.",
+        cta: "Assess a private investment",
+        needs: [
+          "Investment preparation and commercial & technical viability reviews",
+          "PPAs, concessions, and contractual structuring",
+          "CAPEX/OPEX analysis and risk scenarios",
+          "Owner assistance, engineering, market preparation, and execution monitoring",
+        ],
+      },
+    },
     method: {
       title: "Expertise",
       intro:
-        "Four areas of practice to structure programs with public authorities and development partners.",
+        "Four areas to structure public programmes and private investments against finance and delivery requirements.",
       items: [
         {
           icon: "construction" as IconName,

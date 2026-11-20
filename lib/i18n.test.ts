@@ -54,6 +54,8 @@ describe("bilingual content", () => {
       expect(copy.polesSection.valueChain.steps).toHaveLength(4);
       expect(copy.portfolio.viewInsightCta.length).toBeGreaterThan(0);
       expect(copy.sectors.items).toHaveLength(4);
+      expect(copy.markets.public.needs.length).toBeGreaterThan(2);
+      expect(copy.markets.private.needs.length).toBeGreaterThan(2);
     }
     expect(getDictionary("fr").hero.platform).toContain("finançables");
     expect(getDictionary("en").hero.platform).toContain("financeable");
@@ -68,5 +70,7 @@ describe("bilingual content", () => {
   it("routes project and newsletter actions to the published address", () => {
     expect(mailHref("en", "project")).toContain(contactEmail);
     expect(mailHref("fr", "newsletter", "ministre@example.gov")).toContain("ministre%40example.gov");
+    expect(mailHref("en", "publicProgram")).toContain("Public%20Infrastructure%20Programme");
+    expect(mailHref("en", "privateInvestment")).toContain("Private%20Infrastructure%20Investment");
   });
 });
