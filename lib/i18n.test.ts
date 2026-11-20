@@ -5,6 +5,7 @@ import {
   isNavActive,
   localePath,
   NAV_HOME_HREF,
+  pageAlternates,
   resolveNavItemHref,
   locales,
   mailHref,
@@ -15,6 +16,15 @@ describe("locale routing", () => {
     expect(localePath("/fr/brochure", "en")).toBe("/en/brochure");
     expect(localePath("/en", "fr")).toBe("/fr");
     expect(localePath("/fr#expertise", "en")).toBe("/en#expertise");
+    expect(localePath("/fr/portfolio#insights", "en")).toBe("/en/portfolio#insights");
+    expect(localePath("/fr/insights/ref-01-faic-2026-fidic-engineering-leadership", "en")).toBe(
+      "/en/insights/ref-01-faic-2026-fidic-engineering-leadership",
+    );
+  });
+
+  it("builds matching hreflang paths for localized routes", () => {
+    expect(pageAlternates("/portfolio")).toEqual({ fr: "/fr/portfolio", en: "/en/portfolio" });
+    expect(pageAlternates("insights/foo")).toEqual({ fr: "/fr/insights/foo", en: "/en/insights/foo" });
   });
 
   it("highlights a section only on the homepage, and only after one is chosen", () => {
@@ -42,6 +52,13 @@ describe("bilingual content", () => {
     const targets = locales.map((locale) => getDictionary(locale).nav.map((item) => item.href));
     expect(targets[0]).toEqual(targets[1]);
     expect(targets[0]).toEqual([NAV_HOME_HREF, "#missions", "#poles", "#expertise", "#secteurs", "#portfolio"]);
+  });
+
+  it("mirrors dictionary structure across locales", () => {
+    const frKeys = Object.keys(getDictionary("fr")).sort();
+    const enKeys = Object.keys(getDictionary("en")).sort();
+    expect(frKeys).toEqual(enKeys);
+    expect(getDictionary("fr").ui.brandName).toBe(getDictionary("en").ui.brandName);
   });
 
   it("matches the original homepage structure from code.html", () => {

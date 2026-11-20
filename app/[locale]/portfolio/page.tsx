@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PortfolioView } from "@/components/portfolio-view";
-import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { getDictionary, isLocale, locales, pageAlternates } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: portfolio.pageTitle,
     description: portfolio.pageIntro,
+    alternates: { languages: pageAlternates("/portfolio") },
   };
 }
 

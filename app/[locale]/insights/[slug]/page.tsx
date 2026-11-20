@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InsightDetailView } from "@/components/insight-detail-view";
 import { buildInsightStaticParams, getInsight } from "@/lib/projects";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, pageAlternates } from "@/lib/i18n";
 import { catalogInsights } from "@/lib/project-references";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -16,7 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const insight = getInsight(locale, slug);
   if (!insight) return {};
-  return { title: insight.title, description: insight.metaDescription };
+  return {
+    title: insight.title,
+    description: insight.metaDescription,
+    alternates: { languages: pageAlternates(`/insights/${slug}`) },
+  };
 }
 
 export default async function InsightPage({ params }: Props) {

@@ -16,6 +16,10 @@ export function getDictionary(locale: Locale) {
   return dictionaries[locale];
 }
 
+export function capabilityStatementPath(locale: Locale) {
+  return `/${locale}/brochure`;
+}
+
 export function localePath(pathname: string, locale: Locale) {
   const hashIndex = pathname.indexOf("#");
   const path = hashIndex === -1 ? pathname : pathname.slice(0, hashIndex);
@@ -23,6 +27,12 @@ export function localePath(pathname: string, locale: Locale) {
   const stripped = path.replace(/^\/(fr|en)(?=\/|$)/, "") || "/";
   const normalized = stripped === "/" ? "" : stripped;
   return `/${locale}${normalized}${hash}`;
+}
+
+/** hreflang targets for a page that uses the same path suffix in both locales (hash omitted). */
+export function pageAlternates(pathSuffix: string) {
+  const suffix = pathSuffix.startsWith("/") ? pathSuffix : `/${pathSuffix}`;
+  return { fr: `/fr${suffix}`, en: `/en${suffix}` } as const;
 }
 
 const polesHashes = ["#poles", "#poles-advisory", "#poles-engineering"] as const;
@@ -102,9 +112,10 @@ const dictionaries = {
     meta: {
       title: "OPEN | Conseil et ingénierie d'infrastructures",
       description:
-        "OPEN SARL, Kinshasa : préparation, ingénierie et supervision de programmes pour autorités publiques, UGP/PIU et bailleurs en RDC et Afrique centrale.",
+        "OPEN SARL, Kinshasa : conseil et ingénierie pour secteurs public et privé, préparation à la bancabilité et supervision en RDC et Afrique centrale.",
     },
     ui: {
+      brandName: "OPEN",
       skip: "Aller au contenu",
       menuOpen: "Ouvrir le menu",
       menuClose: "Fermer le menu",
@@ -140,9 +151,9 @@ const dictionaries = {
       { href: NAV_HOME_HREF, label: "Accueil" },
       { href: "#missions", label: "Missions" },
       { href: "#poles", label: "Pôles" },
-      { href: "#expertise", label: "Expertise" },
+      { href: "#expertise", label: "Expertises" },
       { href: "#secteurs", label: "Secteurs" },
-      { href: "#portfolio", label: "Portfolio" },
+      { href: "#portfolio", label: "Références & analyses" },
     ],
     polesMenu: {
       ariaLabel: "Pôles OPEN : Infrastructure Advisory et Engineering & Delivery",
@@ -314,7 +325,7 @@ const dictionaries = {
       viewInsightCta: "Lire l'analyse",
       viewExperienceCta: "Voir la référence",
       viewOnLinkedIn: "Voir sur LinkedIn",
-      backToPortfolio: "Retour au portfolio",
+      backToPortfolio: "Retour aux références & analyses",
       moreInsights: "Autres analyses",
       insightKicker: "Analyse & perspective",
       referenceKicker: "Référence professionnelle",
@@ -331,7 +342,7 @@ const dictionaries = {
       mpamotProject: "Projet",
       mpamotLocation: "Localisation",
       mpamotClient: "Client",
-      mpamotExpertise: "Expertise",
+      mpamotExpertise: "Domaine d'expertise",
       mpamotRole: "Rôle d'OPEN",
     },
     hero: {
@@ -440,9 +451,9 @@ const dictionaries = {
       imageAlt: "Planification et structuration de programmes d'infrastructure",
     },
     compare: {
-      title: "Principes de travail et valeur pour les partenaires publics",
+      title: "Principes de travail et valeur pour nos clients",
       standardTitle: "Principes opérationnels",
-      openTitle: "Valeur pour les partenaires publics",
+      openTitle: "Valeur pour les clients OPEN SARL",
       openBadge: "OPEN SARL",
       standardItems: [
         {
@@ -593,14 +604,18 @@ const dictionaries = {
       ],
     },
     cta: {
-      title: "Structurer votre pipeline d'investissements",
-      text: "Ministères nationaux, gouvernorats, agences publiques, UGP/PIU, régies et autorités de corridors : discutons de vos programmes prioritaires.",
-      primary: "Prendre contact",
-      secondary: "Télécharger la note de capacités",
+      title: "Modalités de collaboration",
+      text:
+        "Autorités publiques, bailleurs, investisseurs et partenaires techniques : indiquez votre profil et le programme ou l'actif à préparer.",
+      publicProgram: "Discuter d'un programme d'infrastructures publiques",
+      privateInvestment: "Évaluer un investissement privé en infrastructures",
+      partner: "Devenir partenaire d'OPEN",
+      capabilityStatement: "Télécharger la note de capacités",
+      generalContact: "Contact général",
     },
     footer: {
       about:
-        "Branche conseil en infrastructures de OPEN SARL, basée à Kinshasa. Préparation, structuration et appui à la mise en œuvre de programmes stratégiques pour les autorités publiques.",
+        "OPEN SARL, Kinshasa : conseil et ingénierie pour le secteur public, les bailleurs et les investisseurs privés en RDC et Afrique centrale.",
       sectorLinks: [
         "Transport & logistique",
         "Énergie",
@@ -609,11 +624,12 @@ const dictionaries = {
       ],
       companyLinks: [
         { href: NAV_HOME_HREF, label: "Accueil" },
+        { href: "#marches", label: "Public & privé" },
         { href: "/about", label: "À propos" },
         { href: "#missions", label: "Missions" },
         { href: "#poles", label: "Pôles" },
-        { href: "#expertise", label: "Expertise" },
-        { href: "#portfolio", label: "Portfolio" },
+        { href: "#expertise", label: "Expertises" },
+        { href: "#portfolio", label: "Références & analyses" },
       ],
       sectors: "Secteurs",
       company: "Entreprise",
@@ -906,9 +922,10 @@ const dictionaries = {
     meta: {
       title: "OPEN | Infrastructure advisory & engineering",
       description:
-        "OPEN SARL, Kinshasa: project preparation, engineering, and supervision for public authorities, PIUs, and development partners in the DRC and Central Africa.",
+        "OPEN SARL, Kinshasa: advisory and engineering for public and private sectors, bankability preparation, and supervision in the DRC and Central Africa.",
     },
     ui: {
+      brandName: "OPEN",
       skip: "Skip to content",
       menuOpen: "Open menu",
       menuClose: "Close menu",
@@ -1397,14 +1414,18 @@ const dictionaries = {
       ],
     },
     cta: {
-      title: "Structure your investment pipeline",
-      text: "National ministries, provincial governments, public agencies, PIUs, utilities, and corridor authorities: tell us which programmes you want to move forward.",
-      primary: "Get in touch",
-      secondary: "Download the capability statement",
+      title: "How to work with OPEN",
+      text:
+        "Public authorities, financiers, investors, and technical partners: tell us your profile and the programme or asset you need to prepare.",
+      publicProgram: "Discuss a Public Infrastructure Programme",
+      privateInvestment: "Assess a Private Infrastructure Investment",
+      partner: "Partner with OPEN",
+      capabilityStatement: "Download Our Capability Statement",
+      generalContact: "General contact",
     },
     footer: {
       about:
-        "Infrastructure advisory branch of OPEN SARL, based in Kinshasa. Preparation, structuring, and delivery support for strategic programs serving public authorities.",
+        "OPEN SARL, Kinshasa: advisory and engineering for public authorities, development partners, and private investors in the DRC and Central Africa.",
       sectorLinks: [
         "Transport & logistics",
         "Energy",
@@ -1413,6 +1434,7 @@ const dictionaries = {
       ],
       companyLinks: [
         { href: NAV_HOME_HREF, label: "Home" },
+        { href: "#marches", label: "Public & private" },
         { href: "/about", label: "About" },
         { href: "#missions", label: "Missions" },
         { href: "#poles", label: "Practices" },

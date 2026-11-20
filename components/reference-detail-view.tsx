@@ -24,6 +24,8 @@ export function ReferenceDetailView({
   const portfolio = dict.portfolio;
   const shared = dict.polePages.shared;
   const poleContent = dict.polePages[pole];
+  const portfolioNav =
+    dict.nav.find((item) => item.href === "#portfolio")?.label ?? dict.portfolio.title;
 
   return (
     <main className="page-main page-main--cinema pb-section-gap">
@@ -34,8 +36,8 @@ export function ReferenceDetailView({
         title={reference.title}
         lead={reference.summary}
         crumbs={[
-          { href: home, label: "OPEN" },
-          { href: `${portfolioPath(locale)}#references`, label: portfolio.title },
+          { href: home, label: dict.ui.brandName },
+          { href: `${portfolioPath(locale)}#references`, label: portfolioNav },
           { href: `${portfolioPath(locale)}#references`, label: portfolio.experiencesTitle },
           { href: "#", label: reference.title },
         ]}

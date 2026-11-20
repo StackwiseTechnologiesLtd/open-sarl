@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ButtonLink, PillLink } from "@/components/button";
+import { ButtonLink } from "@/components/button";
 import { Container } from "@/components/container";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { Icon } from "@/components/icon";
@@ -11,7 +11,8 @@ import { PolesSection } from "@/components/poles-section";
 import { PortfolioSection } from "@/components/portfolio-section";
 import { SectionIntro } from "@/components/section-intro";
 import { missionImages, positioningImage, sectorImages } from "@/lib/images";
-import { mailHref, type Dictionary, type Locale } from "@/lib/i18n";
+import { HomeCtaSection } from "@/components/home-cta-section";
+import type { Dictionary, Locale } from "@/lib/i18n";
 
 const sectorImageList = [sectorImages.transport, sectorImages.energy, sectorImages.water, sectorImages.urban] as const;
 
@@ -235,21 +236,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
 
       <PortfolioSection locale={locale} dict={dict} />
 
-      <section id="contact" className="cta-section relative overflow-hidden py-section-gap">
-        <div className="cta-pattern absolute inset-0" />
-        <Container className="relative z-10 max-w-3xl text-left text-on-primary md:mx-auto md:text-center">
-          <Reveal>
-            <h2 className="section-display mb-4 sm:mb-5">{dict.cta.title}</h2>
-            <p className="section-lead text-primary-fixed mb-8 max-w-[65ch] sm:mb-10 md:mx-auto">{dict.cta.text}</p>
-            <div className="flex w-full flex-col gap-4 sm:flex-row sm:w-auto md:justify-center">
-              <PillLink href={mailHref(locale, "project")}>{dict.cta.primary}</PillLink>
-              <ButtonLink href={`${home}/admin/branding#documents-brochure`} variant="outline-light" size="lg">
-                {dict.cta.secondary}
-              </ButtonLink>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <HomeCtaSection locale={locale} dict={dict} />
     </main>
   );
 }

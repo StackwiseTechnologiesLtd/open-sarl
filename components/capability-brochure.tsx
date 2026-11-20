@@ -13,15 +13,28 @@ function BrochureToolbarLinks({
   locale,
   dict,
   embedded = false,
+  publicView = false,
 }: {
   locale: Locale;
   dict: Dictionary;
   embedded?: boolean;
+  publicView?: boolean;
 }) {
   const b = dict.brochure;
   const v = dict.documentViewer;
   const home = `/${locale}`;
   const branding = adminBrandingPath(locale);
+
+  if (publicView) {
+    return (
+      <div className="brochure-toolbar flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <nav className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link href={home}>{b.back}</Link>
+          <a href={mailHref(locale, "partner")}>{dict.cta.partner}</a>
+        </nav>
+      </div>
+    );
+  }
 
   const links = embedded ? (
     <>
@@ -61,10 +74,12 @@ export function CapabilityBrochure({
   locale,
   dict,
   embedded = false,
+  publicView = false,
 }: {
   locale: Locale;
   dict: Dictionary;
   embedded?: boolean;
+  publicView?: boolean;
 }) {
   const b = dict.brochure;
   const v = dict.documentViewer;
@@ -78,7 +93,7 @@ export function CapabilityBrochure({
       downloadFileName={downloadName}
       printLabel={b.print}
       pageCountHint={`${b.coverSubtitle} · ${v.a4PagesHint}`}
-      toolbarExtra={<BrochureToolbarLinks locale={locale} dict={dict} embedded={embedded} />}
+      toolbarExtra={<BrochureToolbarLinks locale={locale} dict={dict} embedded={embedded} publicView={publicView} />}
     >
       <OpenDocumentSheet variant="cover" website={WEBSITE}>
         <p className="doc-cover-kicker">{b.kicker}</p>
@@ -148,7 +163,7 @@ export function CapabilityBrochure({
           </a>
           {" · "}
           <a href={mailHref(locale, "project")} className="text-primary">
-            {dict.cta.primary}
+            {dict.cta.generalContact}
           </a>
         </p>
         <p className="doc-disclaimer">{dict.footer.mandateDisclaimer}</p>

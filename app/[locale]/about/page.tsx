@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
-import { contactEmail, getDictionary, isLocale, mailHref } from "@/lib/i18n";
+import { contactEmail, getDictionary, isLocale, mailHref, pageAlternates } from "@/lib/i18n";
 import { siteHost, siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -10,7 +10,11 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getDictionary(locale).aboutPage.metaTitle };
+  const about = getDictionary(locale).aboutPage;
+  return {
+    title: about.metaTitle,
+    alternates: { languages: pageAlternates("/about") },
+  };
 }
 
 export default async function AboutPage({ params }: Props) {

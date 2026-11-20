@@ -2,9 +2,19 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
+import { useSyncExternalStore } from "react";
 import { localePath, type Locale } from "@/lib/i18n";
 
 const codes: Locale[] = ["en", "fr"];
+
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function readHash() {
+  return window.location.hash;
+}
 
 export function LanguageSwitch({
   locale,
@@ -19,7 +29,8 @@ export function LanguageSwitch({
   label: string;
   tone?: "default" | "light";
 }) {
-  const path = pathname + hash;
+  const liveHash = useSyncExternalStore(subscribeToHash, readHash, () => hash);
+  const path = pathname + (liveHash || hash);
   const light = tone === "light";
 
   return (

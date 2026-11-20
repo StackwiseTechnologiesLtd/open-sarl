@@ -24,6 +24,8 @@ export function InsightDetailView({
   const home = `/${locale}`;
   const portfolio = dict.portfolio;
   const shared = dict.polePages.shared;
+  const portfolioNav =
+    dict.nav.find((item) => item.href === "#portfolio")?.label ?? dict.portfolio.title;
 
   return (
     <main className="page-main page-main--cinema pb-section-gap">
@@ -34,8 +36,8 @@ export function InsightDetailView({
         title={insight.title}
         lead={insight.summary}
         crumbs={[
-          { href: home, label: "OPEN" },
-          { href: `${portfolioPath(locale)}#insights`, label: portfolio.title },
+          { href: home, label: dict.ui.brandName },
+          { href: `${portfolioPath(locale)}#insights`, label: portfolioNav },
           { href: `${portfolioPath(locale)}#insights`, label: portfolio.insightsTitle },
           { href: "#", label: insight.title },
         ]}
