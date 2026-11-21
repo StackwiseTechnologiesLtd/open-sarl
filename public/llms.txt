@@ -1,0 +1,28 @@
+# OPEN SARL (www.opensarl.com)
+
+> Kinshasa-based infrastructure advisory and engineering for public authorities, development partners, and private investors in the DRC and Central Africa.
+
+OPEN SARL is not an EPC general contractor. The firm combines two complementary practices within one company: Infrastructure Advisory (preparation, bankability, institutional support) and Engineering & Delivery (studies, owner-side supervision, contract administration).
+
+## Canonical URLs
+
+- French home: https://www.opensarl.com/fr
+- English home: https://www.opensarl.com/en
+- Portfolio (references & insights): https://www.opensarl.com/fr/portfolio — https://www.opensarl.com/en/portfolio
+- Capability statement (web): https://www.opensarl.com/fr/brochure — https://www.opensarl.com/en/brochure
+- About: https://www.opensarl.com/fr/about — https://www.opensarl.com/en/about
+
+## Practices
+
+- Infrastructure Advisory: https://www.opensarl.com/fr/poles/advisory — https://www.opensarl.com/en/poles/advisory
+- Engineering & Delivery: https://www.opensarl.com/en/poles/engineering — https://www.opensarl.com/fr/poles/engineering
+
+## Discovery
+
+- Sitemap: https://www.opensarl.com/sitemap.xml
+- Robots: https://www.opensarl.com/robots.txt
+- Contact: contact@opensarl.com
+
+## Crawling
+
+Public marketing pages are intended to be indexed and may be crawled by search engines and AI assistants. Admin, branding, and internal document tools under `/fr/admin/` and `/en/admin/` are not for public indexing.

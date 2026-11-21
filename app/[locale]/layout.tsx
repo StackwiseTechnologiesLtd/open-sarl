@@ -1,7 +1,10 @@
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { HideOnBrand } from "@/components/hide-on-brand";
+import { SiteJsonLd } from "@/components/site-json-ld";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { localeCanonical, openGraphLocale } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -15,11 +18,42 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
+  const canonical = localeCanonical(locale);
   return {
+    metadataBase: new URL(siteUrl),
     title: { default: dict.meta.title, template: "%s | OPEN" },
     description: dict.meta.description,
     alternates: {
-      languages: { fr: "/fr", en: "/en" },
+      canonical,
+      languages: {
+        fr: localeCanonical("fr"),
+        en: localeCanonical("en"),
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: openGraphLocale[locale],
+      alternateLocale: [locale === "fr" ? openGraphLocale.en : openGraphLocale.fr],
+      url: canonical,
+      siteName: "OPEN SARL",
+      title: dict.meta.title,
+      description: dict.meta.description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
     },
   };
 }
@@ -31,6 +65,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <>
+      <SiteJsonLd locale={locale} />
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-60 focus:bg-white focus:px-4 focus:py-2"
