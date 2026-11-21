@@ -75,7 +75,10 @@ describe("bilingual content", () => {
       expect(copy.markets.public.needs.length).toBeGreaterThan(2);
       expect(copy.markets.private.needs.length).toBeGreaterThan(2);
       expect(copy.financiers.categories).toHaveLength(6);
+      expect(copy.polesSection.practices).toHaveLength(2);
     }
+    expect(getDictionary("fr").polesSection.intro).toMatch(/EPC|entrepreneur/i);
+    expect(getDictionary("en").polesSection.intro).toMatch(/EPC|general contractor/i);
     expect(getDictionary("fr").hero.platform).toContain("finançables");
     expect(getDictionary("en").hero.platform).toContain("financeable");
     expect(getDictionary("fr").method.items.map((item) => item.title)).toEqual([

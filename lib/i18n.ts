@@ -176,7 +176,7 @@ const dictionaries = {
           kicker: "Pôle 2",
           title: "OPEN Engineering & Delivery",
           summary:
-            "Études techniques, ingénierie, conception, maîtrise d'œuvre, contrôle et supervision, assistance à la réalisation et appui à l'exécution des infrastructures.",
+            "Études, ingénierie, conception et supervision au service du maître d'ouvrage — pas d'entrepreneur général ni de construction en propre.",
           highlights: "Ingénierie • Conception • Supervision • Appui à la mise en œuvre",
         },
       ],
@@ -184,7 +184,9 @@ const dictionaries = {
     polesSection: {
       title: "Nos pôles",
       intro:
-        "OPEN sarl structure son offre autour de deux branches complémentaires : de la préparation et la bancabilité jusqu'à l'ingénierie et l'appui à l'exécution.",
+        "Deux métiers internes d'une même société : préparation et bancabilité d'un côté, ingénierie et supervision de l'autre — complémentaires, sans rôle d'entrepreneur général EPC.",
+      disclaimer:
+        "Les prestations sont calibrées mandat par mandat selon les capacités, agréments et exigences d'indépendance applicables. Il ne s'agit pas de deux entités juridiques séparées.",
       practices: [
         {
           id: "advisory",
@@ -201,7 +203,7 @@ const dictionaries = {
           kicker: "Engineering & Delivery",
           title: "OPEN Engineering & Delivery",
           summary:
-            "Études techniques, ingénierie, conception, maîtrise d'œuvre, contrôle et supervision, assistance à la réalisation et appui à l'exécution. Pas de rôle d'entreprise de construction générale.",
+            "Études, ingénierie, conception, supervision et administration contractuelle au bénéfice du maître d'ouvrage. Pas d'entrepreneur général ni de travaux en propre.",
           highlights: "Ingénierie • Conception • Supervision • Appui à la mise en œuvre",
         },
       ],
@@ -209,7 +211,7 @@ const dictionaries = {
       valueChain: {
         title: "De la décision à l'exécution",
         intro:
-          "Les deux pôles couvrent la chaîne de valeur du projet public : préparation finançable d'un côté, ingénierie et supervision de l'autre.",
+          "Les deux pôles couvrent la chaîne de valeur des projets publics et privés : préparation finançable d'un côté, ingénierie et supervision de l'autre.",
         advisoryTag: "Pôle 1 · Advisory",
         engineeringTag: "Pôle 2 · Delivery",
         steps: [
@@ -269,6 +271,8 @@ const dictionaries = {
         outcomesTitle: "Résultats et effets recherchés",
         projectSnapshotTitle: "Informations clés du mandat",
         mandateType: "Type de mandat",
+        mandateScopeNote:
+          "Périmètre défini par mandat : capacités disponibles, qualifications applicables et indépendance requise. OPEN n'est pas un entrepreneur général (EPC).",
       },
       advisory: {
         metaTitle: "Infrastructure Advisory",
@@ -277,7 +281,7 @@ const dictionaries = {
         kicker: "Pôle 1",
         title: "OPEN Infrastructure Advisory",
         lead: "Préparer, structurer et piloter des programmes d'infrastructure pour des décisions finançables et exécutables.",
-        body: "De la définition des priorités à la structuration bailleurs, OPEN accompagne ministères, UGP/PIU et partenaires techniques avec des livrables orientés décision.",
+        body: "De la priorisation à la structuration financière, OPEN accompagne ministères, UGP/PIU, investisseurs et maîtres d'ouvrage privés avec des livrables orientés décision, dans le respect des règles d'indépendance du mandat.",
         capabilities: [
           "Préparation et faisabilité de projets",
           "Bancabilité, financement et allocation des risques",
@@ -294,13 +298,13 @@ const dictionaries = {
         kicker: "Pôle 2",
         title: "OPEN Engineering & Delivery",
         lead: "Relier la préparation des projets aux réalités techniques : études, ingénierie, supervision et appui à la mise en œuvre.",
-        body: "OPEN intervient sur la chaîne technique et d'exécution, en respectant les agréments applicables et en s'appuyant sur des partenaires qualifiés lorsque requis.",
+        body: "OPEN intervient en ingénierie, supervision et appui au maître d'ouvrage — jamais en tant qu'entrepreneur général. Les missions respectent les agréments applicables ; des partenaires d'exécution qualifiés sont mobilisés lorsque le mandat l'exige.",
         capabilities: [
           "Études techniques et ingénierie de conception",
-          "Maîtrise d'œuvre et contrôle de conception",
-          "Supervision de travaux et contrôle qualité",
-          "Assistance à la réalisation et appui chantier",
-          "Livrables d'exécution et reporting de supervision",
+          "Ingénierie de maître d'ouvrage et contrôle de conception",
+          "Supervision de travaux et contrôle qualité côté maître d'ouvrage",
+          "Administration contractuelle et reporting d'exécution",
+          "Livrables de supervision et tableaux de bord pour le maître d'ouvrage",
         ],
         projects: [],
       },
@@ -474,12 +478,12 @@ const dictionaries = {
     },
     positioning: {
       title: "Présentation",
-      text: "Branche conseil en infrastructures de OPEN SARL, basée à Kinshasa (RDC). Nous articulons les réalités institutionnelles locales et les standards attendus par les financeurs publics, privés et mixtes.",
+      text: "OPEN SARL, Kinshasa : conseil et ingénierie d'infrastructures via deux pôles complémentaires au sein d'une même société. Nous ne sommes pas un entrepreneur général EPC.",
       standards: [
-        "Appui aux ministères, autorités provinciales et agences d'exécution.",
+        "Appui aux ministères, autorités, investisseurs privés et agences d'exécution.",
         "Production de livrables prêts pour décision : options, coûts, plans et risques.",
-        "Réalisme d'exécution local et alignement sur les standards reconnus des bailleurs multilatéraux, bilatéraux, commerciaux et investisseurs.",
-        "Posture d'appui indépendant centrée sur la valeur publique, la gouvernance et les résultats.",
+        "Réalisme d'exécution local et alignement sur les standards des financeurs concernés.",
+        "Périmètre de mission défini par mandat : conseil, ingénierie et supervision au service du maître d'ouvrage.",
       ],
       imageAlt: "Planification et structuration de programmes d'infrastructure",
     },
@@ -513,7 +517,7 @@ const dictionaries = {
         },
         {
           title: "Appui indépendant",
-          text: "Valeur publique, gouvernance et résultats avant le volume de pages.",
+          text: "Conseil et ingénierie au service du maître d'ouvrage — pas de construction en propre ni de risque d'entrepreneur général.",
         },
       ],
     },
@@ -736,10 +740,10 @@ const dictionaries = {
       metaTitle: "À propos",
       title: "OPEN SARL",
       intro:
-        "OPEN SARL est une société de conseil et d'ingénierie basée à Kinshasa. Nous aidons les autorités publiques et leurs partenaires à préparer, structurer et mettre en œuvre des programmes d'infrastructures stratégiques en RDC et en Afrique centrale.",
+        "OPEN SARL est une société de conseil et d'ingénierie basée à Kinshasa. Nous aidons autorités publiques, investisseurs privés et leurs partenaires à préparer, structurer et piloter des programmes d'infrastructures en RDC et en Afrique centrale.",
       roleTitle: "Ce que nous faisons",
       roleBody:
-        "Deux pôles complémentaires : conseil amont (préparation, faisabilité, structuration, appui institutionnel) et ingénierie de delivery (études, supervision, coordination) : au sein d'une même équipe, avec une charte documentaire et des livrables alignés sur les standards des bailleurs.",
+        "Deux pôles complémentaires au sein d'une même société — pas deux entités juridiques distinctes : conseil amont (préparation, faisabilité, structuration, appui institutionnel) et ingénierie de delivery (études, supervision, coordination). OPEN n'est pas un entrepreneur général EPC.",
       officeTitle: "Siège",
       officeBody: officeAddress,
       webLabel: "Site",
@@ -1029,7 +1033,7 @@ const dictionaries = {
           kicker: "Practice 2",
           title: "OPEN Engineering & Delivery",
           summary:
-            "Technical studies, engineering, design, supervision, construction oversight, implementation assistance, and infrastructure delivery support.",
+            "Technical studies, design, and owner-side supervision — not a general contractor and not construction in our own name.",
           highlights: "Engineering • Design • Supervision • Implementation support",
         },
       ],
@@ -1037,7 +1041,9 @@ const dictionaries = {
     polesSection: {
       title: "Our practices",
       intro:
-        "OPEN sarl is structured around two complementary branches : from preparation and bankability through engineering and delivery support.",
+        "Two complementary practices within one firm : preparation and bankability on one side, engineering and supervision on the other — without an EPC or general-contractor role.",
+      disclaimer:
+        "Scope is defined mandate by mandate according to available capabilities, qualifications, and independence requirements. These are not separate legal entities.",
       practices: [
         {
           id: "advisory",
@@ -1054,7 +1060,7 @@ const dictionaries = {
           kicker: "Engineering & Delivery",
           title: "OPEN Engineering & Delivery",
           summary:
-            "Technical studies, engineering, design, supervision, construction oversight, and implementation support. Not a general contractor role.",
+            "Studies, engineering, design, supervision, and contract administration for the project owner. Not a general contractor and not works in our own name.",
           highlights: "Engineering • Design • Supervision • Implementation support",
         },
       ],
@@ -1062,7 +1068,7 @@ const dictionaries = {
       valueChain: {
         title: "From decision to delivery",
         intro:
-          "Both practices span the project lifecycle : bankable preparation on one side, engineering and supervision on the other.",
+          "Both practices span public and private project lifecycles : bankable preparation on one side, engineering and supervision on the other.",
         advisoryTag: "Practice 1 · Advisory",
         engineeringTag: "Practice 2 · Delivery",
         steps: [
@@ -1122,6 +1128,8 @@ const dictionaries = {
         outcomesTitle: "Results and intended effects",
         projectSnapshotTitle: "Key mandate information",
         mandateType: "Mandate type",
+        mandateScopeNote:
+          "Scope is set per mandate : available capabilities, applicable qualifications, and required independence. OPEN is not a general contractor (EPC).",
       },
       advisory: {
         metaTitle: "Infrastructure Advisory",
@@ -1130,7 +1138,7 @@ const dictionaries = {
         kicker: "Practice 1",
         title: "OPEN Infrastructure Advisory",
         lead: "Prepare, structure, and steer infrastructure programmes toward bankable, implementable decisions.",
-        body: "From investment prioritisation to donor-ready packaging, OPEN supports ministries, PIUs, and technical partners with decision-oriented deliverables.",
+        body: "From prioritisation to finance-ready packaging, OPEN supports ministries, PIUs, private investors, and owners with decision-oriented deliverables, respecting each mandate's independence rules.",
         capabilities: [
           "Project preparation and feasibility",
           "Bankability, finance, and risk allocation",
@@ -1147,13 +1155,13 @@ const dictionaries = {
         kicker: "Practice 2",
         title: "OPEN Engineering & Delivery",
         lead: "Connect project preparation to technical reality : studies, engineering, supervision, and delivery support.",
-        body: "OPEN supports the technical and delivery chain in line with applicable licences, working with qualified partners where required.",
+        body: "OPEN delivers engineering, supervision, and owner support — never as a general contractor. Missions follow applicable licences; qualified execution partners are mobilised when the mandate requires.",
         capabilities: [
           "Technical studies and design engineering",
-          "Design review and owner's engineering",
-          "Works supervision and quality control",
-          "Implementation assistance and site support",
-          "Delivery reporting and supervision outputs",
+          "Owner's engineering and design control",
+          "Works supervision and owner-side quality control",
+          "Contract administration and execution reporting",
+          "Supervision deliverables and owner dashboards",
         ],
         projects: [],
       },
@@ -1327,12 +1335,12 @@ const dictionaries = {
     },
     positioning: {
       title: "Firm overview",
-      text: "Infrastructure advisory branch of OPEN SARL based in Kinshasa, DRC. We bridge local institutional realities with standards expected by public, private, and blended financiers.",
+      text: "OPEN SARL, Kinshasa : infrastructure advisory and engineering through two complementary practices within one firm. We are not an EPC general contractor.",
       standards: [
-        "Support to ministries, provincial authorities, and implementing agencies.",
+        "Support to ministries, authorities, private investors, and implementing agencies.",
         "Decision-ready outputs : options, costs, delivery plans, and risk-managed structures.",
-        "Local delivery realism aligned with multilateral, bilateral, commercial, and private investor standards.",
-        "Independent advisory posture focused on public value, governance, and results.",
+        "Local delivery realism aligned with applicable financier standards.",
+        "Mandate-scoped services : advisory, engineering, and supervision in support of the project owner.",
       ],
       imageAlt: "Planning and structuring infrastructure programs",
     },
@@ -1366,7 +1374,7 @@ const dictionaries = {
         },
         {
           title: "Independent advisory",
-          text: "Public value, governance, and results before page count.",
+          text: "Advisory and engineering in support of the owner — not construction in our own name and not a general-contractor role.",
         },
       ],
     },
@@ -1589,10 +1597,10 @@ const dictionaries = {
       metaTitle: "About",
       title: "OPEN SARL",
       intro:
-        "OPEN SARL is an advisory and engineering firm based in Kinshasa. We help public authorities and their partners prepare, structure, and deliver strategic infrastructure programmes in the DRC and Central Africa.",
+        "OPEN SARL is an advisory and engineering firm based in Kinshasa. We help public authorities, private investors, and their partners prepare, structure, and steer strategic infrastructure programmes in the DRC and Central Africa.",
       roleTitle: "What we do",
       roleBody:
-        "Two complementary practices : upstream advisory (preparation, feasibility, structuring, institutional support) and delivery engineering (design support, supervision, coordination) : within one team, with document standards and deliverables aligned to donor requirements.",
+        "Two complementary practices within one firm — not separate legal entities : upstream advisory (preparation, feasibility, structuring, institutional support) and delivery engineering (studies, supervision, coordination). OPEN is not an EPC general contractor.",
       officeTitle: "Office",
       officeBody: officeAddress,
       webLabel: "Website",

@@ -115,6 +115,7 @@ export function CapabilityBrochure({
       <OpenDocumentSheet variant="letter" website={WEBSITE}>
         <h2 className="doc-section-title">{dict.polesSection.title}</h2>
         <p className="doc-prose">{dict.polesSection.intro}</p>
+        <p className="doc-prose">{dict.polesSection.disclaimer}</p>
         <div className="doc-two-col">
           {dict.polesSection.practices.map((practice) => (
             <section key={practice.id} className="doc-card">

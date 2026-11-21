@@ -60,8 +60,11 @@ export function PoleDetailView({
       <section className="section-shell py-section-gap">
         <Container>
           <Reveal>
-            <p className="mx-auto mb-10 max-w-prose text-sm leading-relaxed text-on-surface-variant sm:mb-12 sm:text-body-md">
+            <p className="mx-auto mb-6 max-w-prose text-sm leading-relaxed text-on-surface-variant sm:mb-8 sm:text-body-md">
               {content.body}
+            </p>
+            <p className="mx-auto mb-10 max-w-prose border-l-2 border-primary/30 pl-4 text-sm leading-relaxed text-on-surface-variant sm:mb-12 sm:text-body-md">
+              {shared.mandateScopeNote}
             </p>
             <h2 className="section-heading mb-6 sm:mb-8">{shared.capabilitiesTitle}</h2>
           </Reveal>
