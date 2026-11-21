@@ -283,7 +283,7 @@ const dictionaries = {
           "Bancabilité, financement et allocation des risques",
           "Pipelines, priorisation et notes de décision",
           "Appui institutionnel, gouvernance et passation",
-          "Programmes financés par les bailleurs (UE, BM, BAD, bilatéraux)",
+          "Programmes financés par bailleurs multilatéraux, bilatéraux et financeurs privés",
         ],
         projects: [],
       },
@@ -412,6 +412,39 @@ const dictionaries = {
         ],
       },
     },
+    financiers: {
+      title: "Financeurs et parties prenantes",
+      intro:
+        "OPEN prépare et structure des dossiers pour une diversité de financeurs publics et privés, en dehors de toute liste fermée d'institutions.",
+      disclaimer:
+        "Ces catégories décrivent des profils de financeurs et d'investisseurs. Elles n'impliquent ni partenariat ni relation contractuelle avec une institution nommée, sauf mention explicite dans un mandat publié.",
+      categories: [
+        {
+          title: "Institutions multilatérales & bailleurs",
+          text: "Préparation et alignement pour programmes financés par des institutions de développement et des banques multilatérales.",
+        },
+        {
+          title: "Agences bilatérales de coopération",
+          text: "Structuration de projets en phase avec les procédures et exigences des coopérations techniques bilatérales.",
+        },
+        {
+          title: "Banques commerciales & institutionnelles",
+          text: "Analyses de bancabilité, garanties, covenants et documentation pour financements bancaires.",
+        },
+        {
+          title: "Fonds d'investissement",
+          text: "Revue de viabilité, structuration de risques et préparation des actifs pour des véhicules d'investissement.",
+        },
+        {
+          title: "Assureurs & garanties",
+          text: "Montages avec couverture de risques politiques, construction et dette lorsque requis par le modèle financier.",
+        },
+        {
+          title: "Acteurs émergents & partenaires privés",
+          text: "PPP, concessions et co-financements avec investisseurs stratégiques et nouvelles sources de capitaux en Afrique.",
+        },
+      ],
+    },
     method: {
       title: "Expertise",
       intro:
@@ -425,7 +458,7 @@ const dictionaries = {
         {
           icon: "account_balance" as IconName,
           title: "Structuration pour financement bailleurs",
-          text: "Notes conceptuelles, développement de pipelines, packaging en tranches finançables et alignement UE / IFI.",
+          text: "Notes conceptuelles, pipelines, tranches finançables et alignement sur les exigences des financeurs concernés.",
         },
         {
           icon: "rule" as IconName,
@@ -441,11 +474,11 @@ const dictionaries = {
     },
     positioning: {
       title: "Présentation",
-      text: "Branche conseil en infrastructures de OPEN SARL, basée à Kinshasa (RDC). Nous articulons les réalités institutionnelles locales et les standards attendus par les bailleurs et financiers.",
+      text: "Branche conseil en infrastructures de OPEN SARL, basée à Kinshasa (RDC). Nous articulons les réalités institutionnelles locales et les standards attendus par les financeurs publics, privés et mixtes.",
       standards: [
         "Appui aux ministères, autorités provinciales et agences d'exécution.",
         "Production de livrables prêts pour décision : options, coûts, plans et risques.",
-        "Réalisme d'exécution local combiné aux standards internationaux (UE, Banque mondiale, BAD, KfW, AFD, USAID).",
+        "Réalisme d'exécution local et alignement sur les standards reconnus des bailleurs multilatéraux, bilatéraux, commerciaux et investisseurs.",
         "Posture d'appui indépendant centrée sur la valeur publique, la gouvernance et les résultats.",
       ],
       imageAlt: "Planification et structuration de programmes d'infrastructure",
@@ -471,8 +504,8 @@ const dictionaries = {
       ],
       openItems: [
         {
-          title: "Standards internationaux",
-          text: "Réalisme d'exécution local, combiné aux exigences UE, Banque mondiale, BAD, KfW, AFD et USAID.",
+          title: "Standards reconnus",
+          text: "Réalisme d'exécution local, combiné aux exigences des financeurs multilatéraux, bilatéraux, bancaires et privés concernés.",
         },
         {
           title: "Livrables prêts pour décision",
@@ -487,24 +520,34 @@ const dictionaries = {
     livrables: {
       title: "Livrables typiques",
       intro:
-        "Des outputs concrets pour alimenter les décisions, les études et les dossiers bailleurs.",
-      catalog: "Consulter la note de capacités",
+        "Des livrables concrets pour les décideurs publics comme pour investisseurs et maîtres d'ouvrage privés — diagnostic, études, dossiers finançables et suivi d'exécution.",
+      visualNote:
+        "Visuels indicatifs pour l'instant : photographies, cartes et extraits de mission remplaceront ces illustrations après validation.",
+      catalog: "Télécharger la note de capacités",
       items: [
         {
-          title: "Pipelines et priorisation",
-          text: "Pipelines d'investissement et notes de priorisation aux niveaux national et provincial.",
+          title: "Diagnostics et notes go/no-go",
+          text: "Diagnostic rapide, screening de maturité et notes go/no-go pour comités de pilotage, investisseurs et autorités contractantes.",
         },
         {
           title: "Notes de décision",
-          text: "Briefings pour Ministre, Gouverneur ou Comité de pilotage : options, coûts, risques et recommandations.",
+          text: "Briefings pour Ministre, Gouverneur ou comité de pilotage : options, coûts, risques et recommandations.",
         },
         {
-          title: "TdR et maturité",
-          text: "Termes de Référence pour faisabilité, études E&S, conception et supervision ; évaluations de maturité et registres de risques.",
+          title: "Études et revues techniques",
+          text: "Faisabilité, études E&S, revues de conception et audits indépendants pour programmes publics et projets privés.",
         },
         {
-          title: "Supervision et reporting",
-          text: "Rapports de supervision, contrôle de livrables entreprise et tableaux de bord pour le maître d'ouvrage.",
+          title: "Risques et analyses de coûts",
+          text: "Registres de risques, analyses CAPEX/OPEX et scénarios pour sécuriser investissement et financement.",
+        },
+        {
+          title: "Dossiers de consultation",
+          text: "Termes de référence, dossiers bailleurs ou investisseurs, structuration PPA/concessions et feuilles de route de consultation.",
+        },
+        {
+          title: "Supervision et tableaux de bord",
+          text: "Plans de supervision, rapports de chantier, contrôle des livrables entreprise et tableaux de bord pour le maître d'ouvrage.",
         },
       ],
     },
@@ -1093,7 +1136,7 @@ const dictionaries = {
           "Bankability, finance, and risk allocation",
           "Pipelines, prioritisation, and decision briefs",
           "Institutional support, governance, and procurement readiness",
-          "Donor-funded programmes (EU, World Bank, AfDB, bilaterals)",
+          "Multilateral, bilateral, and private-financier programmes",
         ],
         projects: [],
       },
@@ -1222,6 +1265,39 @@ const dictionaries = {
         ],
       },
     },
+    financiers: {
+      title: "Financiers and stakeholders",
+      intro:
+        "OPEN prepares and structures dossiers for a range of public and private financiers, not a closed list of institutions.",
+      disclaimer:
+        "These categories describe types of financiers and investors. They do not imply partnership or a contractual relationship with any named institution unless explicitly stated in a published mandate.",
+      categories: [
+        {
+          title: "Multilateral institutions & development finance",
+          text: "Preparation and alignment for programmes funded by development institutions and multilateral banks.",
+        },
+        {
+          title: "Bilateral cooperation agencies",
+          text: "Project structuring aligned with bilateral technical cooperation procedures and requirements.",
+        },
+        {
+          title: "Commercial & institutional banks",
+          text: "Bankability analysis, covenants, guarantees, and documentation for bank financing.",
+        },
+        {
+          title: "Investment funds",
+          text: "Viability review, risk structuring, and asset preparation for investment vehicles.",
+        },
+        {
+          title: "Insurers & guarantee providers",
+          text: "Structures with political, construction, and credit risk cover when the financial model requires it.",
+        },
+        {
+          title: "Emerging players & private partners",
+          text: "PPPs, concessions, and co-financing with strategic investors and new capital sources in Africa.",
+        },
+      ],
+    },
     method: {
       title: "Expertise",
       intro:
@@ -1235,7 +1311,7 @@ const dictionaries = {
         {
           icon: "account_balance" as IconName,
           title: "Donor-funded project structuring",
-          text: "Concept notes, pipeline development, financeable tranches, and EU / IFI alignment.",
+          text: "Concept notes, pipelines, financeable tranches, and alignment with the relevant financiers' requirements.",
         },
         {
           icon: "rule" as IconName,
@@ -1251,19 +1327,19 @@ const dictionaries = {
     },
     positioning: {
       title: "Firm overview",
-      text: "Infrastructure advisory branch of OPEN SARL based in Kinshasa, DRC. We bridge local institutional realities with international standards expected by development partners and financiers.",
+      text: "Infrastructure advisory branch of OPEN SARL based in Kinshasa, DRC. We bridge local institutional realities with standards expected by public, private, and blended financiers.",
       standards: [
         "Support to ministries, provincial authorities, and implementing agencies.",
         "Decision-ready outputs : options, costs, delivery plans, and risk-managed structures.",
-        "Local delivery realism plus international standards (EU, World Bank, AfDB, KfW, AFD, USAID).",
+        "Local delivery realism aligned with multilateral, bilateral, commercial, and private investor standards.",
         "Independent advisory posture focused on public value, governance, and results.",
       ],
       imageAlt: "Planning and structuring infrastructure programs",
     },
     compare: {
-      title: "How we work and value for government partners",
+      title: "How we work and value for our clients",
       standardTitle: "Operating principles",
-      openTitle: "Value for government partners",
+      openTitle: "Value for OPEN SARL clients",
       openBadge: "OPEN SARL",
       standardItems: [
         {
@@ -1281,8 +1357,8 @@ const dictionaries = {
       ],
       openItems: [
         {
-          title: "International standards",
-          text: "Local delivery realism combined with EU, World Bank, AfDB, KfW, AFD, and USAID requirements.",
+          title: "Recognised standards",
+          text: "Local delivery realism combined with requirements from multilateral, bilateral, banking, and private financiers as applicable.",
         },
         {
           title: "Decision-ready materials",
@@ -1297,24 +1373,34 @@ const dictionaries = {
     livrables: {
       title: "Typical outputs delivered",
       intro:
-        "Concrete deliverables to support decisions, studies, and donor-facing dossiers.",
-      catalog: "View the capability statement",
+        "Concrete deliverables for public decision-makers and private investors alike — from diagnostics and studies to finance-ready dossiers and execution tracking.",
+      visualNote:
+        "Placeholder visuals for now : mission photos, maps, and technical excerpts will replace these images once cleared for publication.",
+      catalog: "Download our capability statement",
       items: [
         {
-          title: "Pipelines and prioritization",
-          text: "Investment pipeline and prioritization notes at national and provincial levels.",
+          title: "Diagnostics and go/no-go notes",
+          text: "Rapid diagnostics, readiness screening, and go/no-go memoranda for steering committees, investors, and contracting authorities.",
         },
         {
           title: "Decision briefs",
-          text: "Briefings for Ministers, Governors, or Steering Committees : options, costs, risks, and recommendations.",
+          text: "Briefings for Ministers, Governors, or steering committees : options, costs, risks, and recommendations.",
         },
         {
-          title: "ToR and readiness",
-          text: "Terms of Reference for feasibility, E&S studies, design, and supervision; readiness assessments and risk registers.",
+          title: "Studies and technical reviews",
+          text: "Feasibility, E&S studies, design reviews, and independent audits for public programmes and private projects.",
         },
         {
-          title: "Supervision and reporting",
-          text: "Supervision reports, contractor deliverable reviews, and owner dashboards.",
+          title: "Risk registers and cost analysis",
+          text: "Risk registers, CAPEX/OPEX analysis, and scenarios to secure investment and financing decisions.",
+        },
+        {
+          title: "Consultation dossiers",
+          text: "Terms of reference, financier or investor packs, PPA/concession structuring, and consultation roadmaps.",
+        },
+        {
+          title: "Supervision plans and dashboards",
+          text: "Supervision plans, site reporting, contractor deliverable reviews, and owner dashboards.",
         },
       ],
     },

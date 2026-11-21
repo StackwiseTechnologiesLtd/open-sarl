@@ -6,13 +6,14 @@ import { Container } from "@/components/container";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
+import { FinanciersSection } from "@/components/financiers-section";
 import { MarketsSection } from "@/components/markets-section";
 import { PolesSection } from "@/components/poles-section";
 import { PortfolioSection } from "@/components/portfolio-section";
 import { SectionIntro } from "@/components/section-intro";
-import { missionImages, positioningImage, sectorImages } from "@/lib/images";
+import { livrableImages, positioningImage, sectorImages } from "@/lib/images";
 import { HomeCtaSection } from "@/components/home-cta-section";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import { capabilityStatementPath, type Dictionary, type Locale } from "@/lib/i18n";
 
 const sectorImageList = [sectorImages.transport, sectorImages.energy, sectorImages.water, sectorImages.urban] as const;
 
@@ -38,6 +39,8 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
       <PolesSection locale={locale} dict={dict} />
 
       <MarketsSection locale={locale} dict={dict} />
+
+      <FinanciersSection dict={dict} />
 
       <section id="expertise" className="section-shell py-section-gap">
         <Container>
@@ -169,7 +172,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
             <Reveal>
               <SectionIntro title={dict.livrables.title} intro={dict.livrables.intro} />
             </Reveal>
-            <ButtonLink href={`${home}/admin/branding#documents-brochure`} variant="ghost" className="hidden shrink-0 md:inline-flex">
+            <ButtonLink href={capabilityStatementPath(locale)} variant="ghost" className="hidden shrink-0 md:inline-flex">
               {dict.livrables.catalog}
               <Icon name="chevron_right" className="h-5 w-5" />
             </ButtonLink>
@@ -180,7 +183,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
                 <article className="mission-card group flex h-full flex-col">
                   <div className="mission-media relative mb-4 aspect-[16/10]">
                     <Image
-                      src={missionImages[index]}
+                      src={livrableImages[index] ?? livrableImages[0]}
                       alt={item.title}
                       fill
                       quality={85}
@@ -194,8 +197,13 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <p className="text-on-surface-variant mt-8 max-w-3xl text-center text-sm leading-relaxed md:mx-auto">
+              {dict.livrables.visualNote}
+            </p>
+          </Reveal>
           <div className="mt-8 md:hidden">
-            <ButtonLink href={`${home}/admin/branding#documents-brochure`} variant="ghost" full className="w-full sm:w-auto">
+            <ButtonLink href={capabilityStatementPath(locale)} variant="ghost" full className="w-full sm:w-auto">
               {dict.livrables.catalog}
               <Icon name="chevron_right" className="h-5 w-5" />
             </ButtonLink>

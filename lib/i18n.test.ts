@@ -66,13 +66,15 @@ describe("bilingual content", () => {
       const copy = getDictionary(locale);
       expect(copy.hero.departments).toHaveLength(2);
       expect(copy.method.items).toHaveLength(4);
-      expect(copy.livrables.items).toHaveLength(4);
+      expect(copy.livrables.items).toHaveLength(6);
+      expect(copy.livrables.visualNote.length).toBeGreaterThan(20);
       expect(copy.missions.steps).toHaveLength(4);
       expect(copy.polesSection.valueChain.steps).toHaveLength(4);
       expect(copy.portfolio.viewInsightCta.length).toBeGreaterThan(0);
       expect(copy.sectors.items).toHaveLength(4);
       expect(copy.markets.public.needs.length).toBeGreaterThan(2);
       expect(copy.markets.private.needs.length).toBeGreaterThan(2);
+      expect(copy.financiers.categories).toHaveLength(6);
     }
     expect(getDictionary("fr").hero.platform).toContain("finançables");
     expect(getDictionary("en").hero.platform).toContain("financeable");
