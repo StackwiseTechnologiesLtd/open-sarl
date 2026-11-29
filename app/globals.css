@@ -1742,6 +1742,108 @@ section[id] {
   line-height: 1.35;
 }
 
+.contact-page-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .contact-page-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+  }
+}
+
+.contact-form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.site-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.site-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .site-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.site-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.site-form-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-on-surface);
+}
+
+.site-form-control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-outline-variant) 80%, transparent);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-on-surface);
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-form-control--area {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.site-form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.site-form-control--error {
+  border-color: var(--color-error, #b3261e);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-error, #b3261e) 22%, transparent);
+}
+
+.site-form-actions {
+  padding-top: 0.25rem;
+}
+
+.site-form-error {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-error, #8c1d18);
+}
+
+.site-form-footnote {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 .stat-badge {
   box-shadow: var(--shadow-premium-lg);
 }

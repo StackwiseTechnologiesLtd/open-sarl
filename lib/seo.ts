@@ -44,6 +44,7 @@ export function disallowForCrawlers(): string[] {
 const marketingRoutes = [
   "",
   "/about",
+  "/contact",
   "/portfolio",
   "/brochure",
   "/confidentialite",

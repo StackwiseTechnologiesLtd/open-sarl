@@ -11,6 +11,7 @@ OPEN SARL is not an EPC general contractor. The firm combines two complementary 
 - Portfolio (references & insights): https://www.opensarl.com/fr/portfolio — https://www.opensarl.com/en/portfolio
 - Capability statement (web): https://www.opensarl.com/fr/brochure — https://www.opensarl.com/en/brochure
 - About: https://www.opensarl.com/fr/about — https://www.opensarl.com/en/about
+- Contact: https://www.opensarl.com/fr/contact — https://www.opensarl.com/en/contact
 
 ## Practices
 

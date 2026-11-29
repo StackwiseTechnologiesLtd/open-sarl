@@ -101,6 +101,10 @@ const subjects: Record<Locale, Record<MailKind, string>> = {
   },
 };
 
+export function mailSubject(locale: Locale, kind: MailKind) {
+  return subjects[locale][kind];
+}
+
 export function mailHref(locale: Locale, kind: MailKind, body?: string) {
   const subject = encodeURIComponent(subjects[locale][kind]);
   const encodedBody = body ? `&body=${encodeURIComponent(body)}` : "";
@@ -674,6 +678,7 @@ const dictionaries = {
         { href: NAV_HOME_HREF, label: "Accueil" },
         { href: "#marches", label: "Public & privé" },
         { href: "/about", label: "À propos" },
+        { href: "/contact", label: "Contact" },
         { href: "#missions", label: "Missions" },
         { href: "#poles", label: "Pôles" },
         { href: "#expertise", label: "Expertises" },
@@ -750,6 +755,43 @@ const dictionaries = {
       webLabel: "Site",
       contactCta: "Prendre contact",
       back: "Retour à l'accueil",
+    },
+    contactPage: {
+      metaTitle: "Contact",
+      metaDescription:
+        "Contactez OPEN SARL à Kinshasa : programmes publics, investissements privés, partenariats et recrutement en RDC et Afrique centrale.",
+      title: "Contact",
+      intro:
+        "Décrivez votre mandat, programme ou investissement. Nous revenons vers vous par e-mail pour préciser le périmètre et les prochaines étapes.",
+      officeTitle: "Siège",
+      directTitle: "E-mail direct",
+      directHint: "Vous pouvez aussi écrire directement à",
+      inquiryLabel: "Objet de la demande",
+      nameLabel: "Nom et prénom",
+      organizationLabel: "Organisation (facultatif)",
+      emailLabel: "E-mail",
+      phoneLabel: "Téléphone (facultatif)",
+      messageLabel: "Message",
+      messagePlaceholder:
+        "Précisez le contexte, l'échéance, la localisation et le type d'appui attendu (conseil, ingénierie, supervision, etc.).",
+      submit: "Envoyer le message",
+      sending: "Envoi en cours…",
+      successTitle: "Message envoyé",
+      successBody: "Merci — nous avons bien reçu votre demande et reviendrons vers vous par e-mail.",
+      errorValidation: "Vérifiez les champs en surbrillance.",
+      errorGeneric: "Envoi impossible pour le moment. Réessayez ou utilisez le lien e-mail ci-dessous.",
+      errorUnavailable: "Le formulaire en ligne n'est pas disponible ici : utilisez le bouton e-mail pour ouvrir votre messagerie.",
+      privacyNote: "En envoyant ce formulaire, vous acceptez que OPEN traite ces informations pour répondre à votre demande (voir",
+      privacyLink: "confidentialité",
+      honeypotLabel: "Ne pas remplir",
+      back: "Retour à l'accueil",
+      inquiryOptions: {
+        publicProgram: "Programme d'infrastructures publiques",
+        privateInvestment: "Investissement privé en infrastructures",
+        partner: "Partenariat avec OPEN",
+        project: "Autre demande / mandat",
+        recruitment: "Recrutement",
+      },
     },
     notFound: {
       title: "Page introuvable",
@@ -1532,6 +1574,7 @@ const dictionaries = {
         { href: NAV_HOME_HREF, label: "Home" },
         { href: "#marches", label: "Public & private" },
         { href: "/about", label: "About" },
+        { href: "/contact", label: "Contact" },
         { href: "#missions", label: "Missions" },
         { href: "#poles", label: "Practices" },
         { href: "#expertise", label: "Expertise" },
@@ -1608,6 +1651,44 @@ const dictionaries = {
       webLabel: "Website",
       contactCta: "Get in touch",
       back: "Back to home",
+    },
+    contactPage: {
+      metaTitle: "Contact",
+      metaDescription:
+        "Contact OPEN SARL in Kinshasa : public programmes, private investment, partnerships, and careers in the DRC and Central Africa.",
+      title: "Contact",
+      intro:
+        "Tell us about your mandate, programme, or investment. We reply by email to clarify scope and next steps.",
+      officeTitle: "Office",
+      directTitle: "Direct email",
+      directHint: "You can also write directly to",
+      inquiryLabel: "Reason for contact",
+      nameLabel: "Full name",
+      organizationLabel: "Organisation (optional)",
+      emailLabel: "Email",
+      phoneLabel: "Phone (optional)",
+      messageLabel: "Message",
+      messagePlaceholder:
+        "Share context, timing, location, and the type of support you need (advisory, engineering, supervision, etc.).",
+      submit: "Send message",
+      sending: "Sending…",
+      successTitle: "Message sent",
+      successBody: "Thank you — we received your request and will reply by email.",
+      errorValidation: "Please check the highlighted fields.",
+      errorGeneric: "We could not send your message right now. Try again or use the email link below.",
+      errorUnavailable:
+        "Online delivery is not available in this environment : use the email button to open your mail app.",
+      privacyNote: "By sending this form, you agree that OPEN may process this information to respond (see",
+      privacyLink: "privacy",
+      honeypotLabel: "Leave blank",
+      back: "Back to home",
+      inquiryOptions: {
+        publicProgram: "Public infrastructure programme",
+        privateInvestment: "Private infrastructure investment",
+        partner: "Partner with OPEN",
+        project: "Other enquiry / mandate",
+        recruitment: "Careers",
+      },
     },
     notFound: {
       title: "Page not found",

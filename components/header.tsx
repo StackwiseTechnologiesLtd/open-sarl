@@ -310,8 +310,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <div className="relative hidden lg:block">
               <div className="header-fade-layer" style={{ opacity: headerLight, pointerEvents: headerLight > 0.4 ? "auto" : "none" }}>
                 <ButtonLink
-                  href={`${home}#contact`}
-                  onClick={(event) => follow(event, `${home}#contact`, "#contact")}
+                  href={`${home}/contact`}
                   variant="outline-light"
                 >
                   {dict.ui.contact}
@@ -322,8 +321,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 style={{ opacity: headerSolid, pointerEvents: headerSolid > 0.4 ? "auto" : "none" }}
               >
                 <ButtonLink
-                  href={`${home}#contact`}
-                  onClick={(event) => follow(event, `${home}#contact`, "#contact")}
+                  href={`${home}/contact`}
                   variant="primary"
                 >
                   {dict.ui.contact}

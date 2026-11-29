@@ -1,6 +1,7 @@
 import { ButtonLink, PillLink } from "@/components/button";
 import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";
+import Link from "next/link";
 import { capabilityStatementPath, mailHref, type Dictionary, type Locale } from "@/lib/i18n";
 
 export function HomeCtaSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -34,9 +35,9 @@ export function HomeCtaSection({ locale, dict }: { locale: Locale; dict: Diction
             </ButtonLink>
           </div>
           <p className="mt-8 text-sm text-primary-fixed/80 sm:text-body-md">
-            <a href={mailHref(locale, "project")} className="font-medium text-white underline-offset-4 hover:underline">
+            <Link href={`/${locale}/contact`} className="font-medium text-white underline-offset-4 hover:underline">
               {cta.generalContact}
-            </a>
+            </Link>
           </p>
         </Reveal>
       </Container>
