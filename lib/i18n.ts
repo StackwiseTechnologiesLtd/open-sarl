@@ -45,6 +45,7 @@ export function resolveNavItemHref(locale: Locale, itemHref: string) {
   const home = `/${locale}`;
   if (itemHref === NAV_HOME_HREF) return home;
   if (itemHref === "#portfolio") return `${home}/portfolio`;
+  if (itemHref === "#contact") return `${home}/contact`;
   return `${home}${itemHref}`;
 }
 
@@ -595,6 +596,7 @@ const dictionaries = {
       title: "Secteurs clés",
       items: [
         {
+          id: "transport",
           title: "Transport & logistique",
           text: "Corridors transport et logistique.",
           gradient: "from-primary",
@@ -603,6 +605,7 @@ const dictionaries = {
           layout: "sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2",
         },
         {
+          id: "energy",
           title: "Énergie",
           text: "Systèmes énergétiques et réseaux de production et de distribution.",
           gradient: "from-tertiary",
@@ -611,6 +614,7 @@ const dictionaries = {
           layout: "sm:col-span-2 lg:col-span-2",
         },
         {
+          id: "water",
           title: "Eau & assainissement",
           text: "Infrastructures hydrauliques et services essentiels.",
           gradient: "from-secondary",
@@ -619,6 +623,7 @@ const dictionaries = {
           layout: "",
         },
         {
+          id: "urban",
           title: "Infrastructures urbaines",
           text: "Infrastructures urbaines et territoriales.",
           gradient: "from-primary-container",
@@ -668,12 +673,6 @@ const dictionaries = {
     footer: {
       about:
         "OPEN SARL, Kinshasa : conseil et ingénierie pour le secteur public, les bailleurs et les investisseurs privés en RDC et Afrique centrale.",
-      sectorLinks: [
-        "Transport & logistique",
-        "Énergie",
-        "Eau & assainissement",
-        "Infrastructures urbaines",
-      ],
       companyLinks: [
         { href: NAV_HOME_HREF, label: "Accueil" },
         { href: "#marches", label: "Public & privé" },
@@ -1491,6 +1490,7 @@ const dictionaries = {
       title: "Core sectors",
       items: [
         {
+          id: "transport",
           title: "Transport & logistics",
           text: "Transport and logistics corridors.",
           gradient: "from-primary",
@@ -1499,6 +1499,7 @@ const dictionaries = {
           layout: "sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2",
         },
         {
+          id: "energy",
           title: "Energy",
           text: "Energy and power systems.",
           gradient: "from-tertiary",
@@ -1507,6 +1508,7 @@ const dictionaries = {
           layout: "sm:col-span-2 lg:col-span-2",
         },
         {
+          id: "water",
           title: "Water & sanitation",
           text: "Water and sanitation infrastructure.",
           gradient: "from-secondary",
@@ -1515,6 +1517,7 @@ const dictionaries = {
           layout: "",
         },
         {
+          id: "urban",
           title: "Urban infrastructure",
           text: "Urban and regional infrastructure.",
           gradient: "from-primary-container",
@@ -1564,12 +1567,6 @@ const dictionaries = {
     footer: {
       about:
         "OPEN SARL, Kinshasa: advisory and engineering for public authorities, development partners, and private investors in the DRC and Central Africa.",
-      sectorLinks: [
-        "Transport & logistics",
-        "Energy",
-        "Water & sanitation",
-        "Urban infrastructure",
-      ],
       companyLinks: [
         { href: NAV_HOME_HREF, label: "Home" },
         { href: "#marches", label: "Public & private" },

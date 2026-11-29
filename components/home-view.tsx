@@ -219,7 +219,10 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
           <div className="grid auto-rows-[minmax(200px,auto)] grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2 lg:auto-rows-[minmax(220px,1fr)]">
             {dict.sectors.items.map((sector, index) => (
               <Reveal key={sector.title} delay={index * 0.04} className={`h-full min-h-[200px] ${sector.layout}`}>
-                <article className="sector-tile group relative h-full min-h-[inherit] overflow-hidden rounded-xl">
+                <article
+                  id={`secteur-${sector.id}`}
+                  className="sector-tile group relative h-full min-h-[inherit] overflow-hidden rounded-xl scroll-mt-[calc(var(--header-offset,7.25rem)+0.5rem)]"
+                >
                   <Image
                     src={sectorImageList[index]}
                     alt={sector.title}

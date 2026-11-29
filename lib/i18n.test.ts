@@ -43,6 +43,7 @@ describe("locale routing", () => {
   it("resolves portfolio nav to the portfolio page", () => {
     expect(resolveNavItemHref("fr", NAV_HOME_HREF)).toBe("/fr");
     expect(resolveNavItemHref("fr", "#portfolio")).toBe("/fr/portfolio");
+    expect(resolveNavItemHref("fr", "#contact")).toBe("/fr/contact");
     expect(resolveNavItemHref("en", "#missions")).toBe("/en#missions");
   });
 });

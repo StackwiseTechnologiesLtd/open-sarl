@@ -22,11 +22,14 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <div>
               <h2 className="mb-6 text-sm font-semibold text-white/90">{dict.footer.sectors}</h2>
               <ul className="space-y-4 text-label-md text-white/50">
-                {dict.footer.sectorLinks.map((item) => (
-                  <li key={item}>
-                    <a href={`${home}#secteurs`} className="transition-colors hover:text-white">
-                      {item}
-                    </a>
+                {dict.sectors.items.map((sector) => (
+                  <li key={sector.id}>
+                    <Link
+                      href={resolveNavItemHref(locale, `#secteur-${sector.id}`)}
+                      className="transition-colors hover:text-white"
+                    >
+                      {sector.title}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -36,9 +39,9 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <ul className="space-y-4 text-label-md text-white/50">
                 {company.map((item) => (
                   <li key={item.label}>
-                    <a href={item.href} className="transition-colors hover:text-white">
+                    <Link href={item.href} className="transition-colors hover:text-white">
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -49,6 +52,11 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 {offices.map((office) => (
                   <li key={office}>{office}</li>
                 ))}
+                <li>
+                  <Link href={`/${locale}/contact`} className="font-medium text-white transition-colors hover:text-white/90 hover:underline">
+                    {dict.ui.contact}
+                  </Link>
+                </li>
                 <li>
                   <a className="break-all font-medium text-white hover:underline" href={`mailto:${contactEmail}`}>
                     {contactEmail}

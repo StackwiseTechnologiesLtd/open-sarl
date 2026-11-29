@@ -425,8 +425,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 );
               })}
               <ButtonLink
-                href={`${home}#contact`}
-                onClick={(event) => follow(event, `${home}#contact`, "#contact")}
+                href={`${home}/contact`}
                 full
                 variant={headerSolid < 0.5 ? "secondary" : "primary"}
                 className="mt-4"
