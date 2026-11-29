@@ -9,15 +9,15 @@ export function HomeCtaSection({ locale, dict }: { locale: Locale; dict: Diction
   return (
     <section id="contact" className="cta-section relative overflow-hidden py-section-gap">
       <div className="cta-pattern absolute inset-0" />
-      <Container className="relative z-10 max-w-4xl text-left text-on-primary md:mx-auto md:text-center">
+      <Container className="relative z-10 max-w-4xl text-left text-on-primary md:mx-auto">
         <Reveal>
           <h2 className="section-display mb-4 sm:mb-5">{cta.title}</h2>
-          <p className="section-lead text-primary-fixed mb-8 max-w-[65ch] sm:mb-10 md:mx-auto">{cta.text}</p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-            <PillLink href={mailHref(locale, "publicProgram")} className="w-full justify-center sm:min-h-[3.25rem]">
+          <p className="section-lead text-primary-fixed mb-8 max-w-[65ch] sm:mb-10">{cta.text}</p>
+          <div className="cta-section-actions grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+            <PillLink href={mailHref(locale, "publicProgram")} className="w-full sm:min-h-[3.25rem]">
               {cta.publicProgram}
             </PillLink>
-            <PillLink href={mailHref(locale, "privateInvestment")} className="w-full justify-center sm:min-h-[3.25rem]">
+            <PillLink href={mailHref(locale, "privateInvestment")} className="w-full sm:min-h-[3.25rem]">
               {cta.privateInvestment}
             </PillLink>
             <ButtonLink href={mailHref(locale, "partner")} variant="outline-light" size="lg" full className="sm:min-h-[3.25rem]">

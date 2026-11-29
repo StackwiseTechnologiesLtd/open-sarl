@@ -1734,6 +1734,14 @@ section[id] {
   background: linear-gradient(165deg, #00004d 0%, #000068 50%, #000030 100%);
 }
 
+.cta-section-actions .btn-pill,
+.cta-section-actions .btn-full {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.35;
+}
+
 .stat-badge {
   box-shadow: var(--shadow-premium-lg);
 }
