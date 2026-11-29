@@ -764,7 +764,7 @@ section[id] {
   gap: 0.875rem;
   align-items: flex-start;
   width: 100%;
-  margin: 0 0 2.5rem;
+  margin: 1.5rem 0 2.5rem;
   padding: 1.125rem 1.25rem;
   border-radius: 0.75rem;
   border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
@@ -780,6 +780,7 @@ section[id] {
   .poles-scope-note {
     gap: 1rem;
     padding: 1.25rem 1.5rem;
+    margin-top: 2rem;
     margin-bottom: 3rem;
   }
 }
