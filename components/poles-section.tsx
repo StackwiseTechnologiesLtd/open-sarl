@@ -1,4 +1,5 @@
 import { Container } from "@/components/container";
+import { Icon } from "@/components/icon";
 import { PolePromoCard } from "@/components/pole-promo-card";
 import { PolesValueChain } from "@/components/poles-value-chain";
 import { Reveal } from "@/components/reveal";
@@ -25,8 +26,8 @@ export function PolesSection({ locale, dict }: { locale: Locale; dict: Dictionar
           {poles.practices.map((practice, index) => {
             const slug = practice.id as PoleSlug;
             return (
-              <li key={practice.id}>
-                <Reveal delay={index * 0.05}>
+              <li key={practice.id} className="pole-promo-grid-item">
+                <Reveal delay={index * 0.05} className="pole-promo-grid-reveal">
                   <PolePromoCard
                     id={`poles-${slug}`}
                     href={`${home}${slug === "advisory" ? "/poles/advisory" : "/poles/engineering"}`}
@@ -42,9 +43,12 @@ export function PolesSection({ locale, dict }: { locale: Locale; dict: Dictionar
           })}
         </ul>
         <Reveal>
-          <p className="text-on-surface-variant mx-auto mb-10 max-w-prose text-sm leading-relaxed sm:mb-12">
-            {poles.disclaimer}
-          </p>
+          <aside className="poles-scope-note" aria-label={poles.scopeNoteAria}>
+            <span className="poles-scope-note-icon" aria-hidden="true">
+              <Icon name="verified" className="h-5 w-5" />
+            </span>
+            <p className="poles-scope-note-text">{poles.disclaimer}</p>
+          </aside>
         </Reveal>
         <PolesValueChain chain={poles.valueChain} />
       </Container>

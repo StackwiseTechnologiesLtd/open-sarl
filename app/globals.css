@@ -538,6 +538,23 @@ section[id] {
   padding: 0;
 }
 
+.pole-promo-grid {
+  align-items: stretch;
+}
+
+.pole-promo-grid-item {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+}
+
+.pole-promo-grid-reveal {
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+  flex: 1;
+}
+
 @media (min-width: 640px) {
   .nav-poles-panel-list,
   .pole-promo-grid {
@@ -617,8 +634,15 @@ section[id] {
   }
 
   .pole-promo-grid .pole-promo-card {
-    min-height: 13.5rem;
+    min-height: 14.5rem;
+    height: 100%;
   }
+}
+
+.pole-promo-grid .pole-promo-card {
+  height: 100%;
+  width: 100%;
+  align-self: stretch;
 }
 
 .pole-promo-card:focus-visible {
@@ -632,6 +656,8 @@ section[id] {
   justify-content: flex-start;
   gap: 0.5rem;
   padding: 1.25rem 1.125rem 1.125rem;
+  flex: 1;
+  min-height: 0;
 }
 
 @media (min-width: 640px) {
@@ -677,10 +703,18 @@ section[id] {
 }
 
 .pole-promo-grid .pole-promo-card-description {
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 5;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  flex: 1 1 auto;
+  min-height: 4.5rem;
+}
+
+@media (min-width: 640px) {
+  .pole-promo-grid .pole-promo-card-description {
+    min-height: 5.25rem;
+  }
 }
 
 .pole-promo-card-cta {
@@ -688,12 +722,18 @@ section[id] {
   align-items: center;
   gap: 0.125rem;
   width: fit-content;
-  margin-top: 0.375rem;
+  margin-top: auto;
+  padding-top: 0.625rem;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-primary);
+}
+
+.pole-promo-card--compact .pole-promo-card-cta {
+  margin-top: 0.375rem;
+  padding-top: 0;
 }
 
 .pole-promo-card-media {
@@ -717,6 +757,59 @@ section[id] {
 .pole-promo-card:hover .pole-promo-card-image,
 .pole-promo-card:focus-visible .pole-promo-card-image {
   transform: scale(1.03);
+}
+
+.poles-scope-note {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+  width: 100%;
+  margin: 0 0 2.5rem;
+  padding: 1.125rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary) 6%, var(--color-surface-container-low)),
+    var(--color-surface-container-low)
+  );
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-on-surface) 4%, transparent);
+}
+
+@media (min-width: 640px) {
+  .poles-scope-note {
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 3rem;
+  }
+}
+
+.poles-scope-note-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-primary) 12%, white);
+  color: var(--color-primary);
+}
+
+.poles-scope-note-text {
+  margin: 0;
+  max-width: none;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .poles-scope-note-text {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
 }
 
 /* Homepage #poles — lifecycle value chain */

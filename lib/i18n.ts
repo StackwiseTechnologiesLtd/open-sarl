@@ -187,6 +187,7 @@ const dictionaries = {
         "Deux métiers internes d'une même société : préparation et bancabilité d'un côté, ingénierie et supervision de l'autre — complémentaires, sans rôle d'entrepreneur général EPC.",
       disclaimer:
         "Les prestations sont calibrées mandat par mandat selon les capacités, agréments et exigences d'indépendance applicables. Il ne s'agit pas de deux entités juridiques séparées.",
+      scopeNoteAria: "Périmètre des deux pôles au sein d'OPEN SARL",
       practices: [
         {
           id: "advisory",
@@ -1044,6 +1045,7 @@ const dictionaries = {
         "Two complementary practices within one firm : preparation and bankability on one side, engineering and supervision on the other — without an EPC or general-contractor role.",
       disclaimer:
         "Scope is defined mandate by mandate according to available capabilities, qualifications, and independence requirements. These are not separate legal entities.",
+      scopeNoteAria: "Scope of OPEN SARL's two practices",
       practices: [
         {
           id: "advisory",
