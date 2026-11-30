@@ -34,6 +34,27 @@ Set on the `open-sarl` script (Dashboard → Workers → open-sarl → Settings 
 
 Never commit real values; copy from `.env.example`.
 
+### Sync from a local `.env` file
+
+Wrangler is already a dev dependency. With `wrangler login` or `CLOUDFLARE_API_TOKEN` set:
+
+```bash
+cp .env.example .env   # fill in secrets locally (.env is gitignored)
+npm run secrets:push   # uploads all production keys in one bulk request
+npm run secrets:list   # verify names (values are hidden)
+```
+
+Options:
+
+```bash
+npm run secrets:push -- --dry-run
+node scripts/push-worker-secrets.mjs --env-file .env.production
+```
+
+Override worker name: `CLOUDFLARE_WORKER_NAME=open-sarl npm run secrets:push`.
+
+Dev-only variables (`CONTACT_DEV_LOG`, `ADMIN_EMAIL_DEV_LOG`, `ADMIN_AUTH_DISABLED`) in `.env` are never pushed.
+
 ## Routes and DNS (already applied)
 
 - Zone routes: `opensarl.com/*` and `www.opensarl.com/*` → **`open-sarl`**
