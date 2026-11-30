@@ -1,15 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { contactEmail, getDictionary, isLocale, offices } from "@/lib/i18n";
+import { createPageMetadata } from "@/lib/page-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getDictionary(locale).legal.metaTitle };
+  const legal = getDictionary(locale).legal;
+  return createPageMetadata({
+    locale,
+    pathSuffix: "/mentions-legales",
+    title: legal.metaTitle,
+    description: legal.intro,
+  });
 }
 
 export default async function LegalPage({ params }: Props) {

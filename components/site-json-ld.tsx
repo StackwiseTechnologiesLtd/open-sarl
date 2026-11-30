@@ -16,6 +16,15 @@ export function SiteJsonLd({ locale }: { locale: Locale }) {
         legalName: "Optimum Engineering Service SARL",
         url: siteUrl,
         email: contactEmail,
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            email: contactEmail,
+            availableLanguage: ["French", "English"],
+            areaServed: "CD",
+          },
+        ],
         address: {
           "@type": "PostalAddress",
           streetAddress: officeAddress,
@@ -32,6 +41,11 @@ export function SiteJsonLd({ locale }: { locale: Locale }) {
         description: dict.meta.description,
         inLanguage: locale === "fr" ? "fr-FR" : "en-US",
         publisher: { "@id": `${siteUrl}/#organization` },
+        potentialAction: {
+          "@type": "CommunicateAction",
+          target: `${siteUrl}/${locale}/contact`,
+          name: locale === "fr" ? "Contact" : "Contact",
+        },
       },
       {
         "@type": "ProfessionalService",

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { discoverabilityUserAgents, disallowForCrawlers, marketingSitemapUrls } from "./seo";
+import {
+  absoluteHreflangAlternates,
+  discoverabilityUserAgents,
+  disallowForCrawlers,
+  hreflangAlternates,
+  marketingSitemapUrls,
+} from "./seo";
 import { siteUrl } from "./site";
 
 describe("seo discovery", () => {
@@ -21,6 +27,12 @@ describe("seo discovery", () => {
     expect(urls.length).toBeGreaterThan(10);
     expect(urls).toContain(`${siteUrl}/fr`);
     expect(urls).toContain(`${siteUrl}/en/portfolio`);
+    expect(urls).toContain(`${siteUrl}/fr/contact`);
     expect(urls.some((url) => url.includes("/insights/"))).toBe(true);
+  });
+
+  it("includes x-default hreflang on key pages", () => {
+    expect(hreflangAlternates("/contact")["x-default"]).toBe("/fr/contact");
+    expect(absoluteHreflangAlternates("/portfolio").fr).toBe(`${siteUrl}/fr/portfolio`);
   });
 });

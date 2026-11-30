@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InsightDetailView } from "@/components/insight-detail-view";
 import { buildInsightStaticParams, getInsight } from "@/lib/projects";
-import { getDictionary, isLocale, pageAlternates } from "@/lib/i18n";
+import { getDictionary, isLocale } from "@/lib/i18n";
+import { createPageMetadata } from "@/lib/page-metadata";
 import { catalogInsights } from "@/lib/project-references";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -11,16 +11,18 @@ export function generateStaticParams() {
   return buildInsightStaticParams();
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
   const insight = getInsight(locale, slug);
   if (!insight) return {};
-  return {
+  return createPageMetadata({
+    locale,
+    pathSuffix: `/insights/${slug}`,
     title: insight.title,
     description: insight.metaDescription,
-    alternates: { languages: pageAlternates(`/insights/${slug}`) },
-  };
+    type: "article",
+  });
 }
 
 export default async function InsightPage({ params }: Props) {

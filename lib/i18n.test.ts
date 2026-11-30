@@ -23,8 +23,16 @@ describe("locale routing", () => {
   });
 
   it("builds matching hreflang paths for localized routes", () => {
-    expect(pageAlternates("/portfolio")).toEqual({ fr: "/fr/portfolio", en: "/en/portfolio" });
-    expect(pageAlternates("insights/foo")).toEqual({ fr: "/fr/insights/foo", en: "/en/insights/foo" });
+    expect(pageAlternates("/portfolio")).toEqual({
+      fr: "/fr/portfolio",
+      en: "/en/portfolio",
+      "x-default": "/fr/portfolio",
+    });
+    expect(pageAlternates("insights/foo")).toEqual({
+      fr: "/fr/insights/foo",
+      en: "/en/insights/foo",
+      "x-default": "/fr/insights/foo",
+    });
   });
 
   it("highlights a section only on the homepage, and only after one is chosen", () => {

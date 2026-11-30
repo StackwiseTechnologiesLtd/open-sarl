@@ -22,6 +22,8 @@ OPEN SARL is not an EPC general contractor. The firm combines two complementary 
 
 - Sitemap: https://www.opensarl.com/sitemap.xml
 - Robots: https://www.opensarl.com/robots.txt
+- Web app manifest: https://www.opensarl.com/manifest.webmanifest
+- Default share image: https://www.opensarl.com/opengraph-image
 - Contact: contact@opensarl.com
 
 ## Crawling

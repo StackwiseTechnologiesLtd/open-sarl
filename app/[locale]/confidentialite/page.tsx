@@ -1,15 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { contactEmail, getDictionary, isLocale } from "@/lib/i18n";
+import { createPageMetadata } from "@/lib/page-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getDictionary(locale).privacy.metaTitle };
+  const privacy = getDictionary(locale).privacy;
+  return createPageMetadata({
+    locale,
+    pathSuffix: "/confidentialite",
+    title: privacy.metaTitle,
+    description: privacy.intro,
+  });
 }
 
 export default async function PrivacyPage({ params }: Props) {

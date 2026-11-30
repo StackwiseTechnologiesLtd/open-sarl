@@ -1,19 +1,20 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CapabilityBrochure } from "@/components/capability-brochure";
-import { getDictionary, isLocale, pageAlternates } from "@/lib/i18n";
+import { getDictionary, isLocale } from "@/lib/i18n";
+import { createPageMetadata } from "@/lib/page-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const b = getDictionary(locale).brochure;
-  return {
+  return createPageMetadata({
+    locale,
+    pathSuffix: "/brochure",
     title: b.metaTitle,
     description: b.metaDescription,
-    alternates: { languages: pageAlternates("/brochure") },
-  };
+  });
 }
 
 export default async function BrochurePage({ params }: Props) {

@@ -1,22 +1,23 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { ContactForm } from "@/components/contact-form";
-import { contactEmail, getDictionary, isLocale, pageAlternates } from "@/lib/i18n";
+import { contactEmail, getDictionary, isLocale } from "@/lib/i18n";
+import { createPageMetadata } from "@/lib/page-metadata";
 import { officeAddress, siteHost, siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const contact = getDictionary(locale).contactPage;
-  return {
+  return createPageMetadata({
+    locale,
+    pathSuffix: "/contact",
     title: contact.metaTitle,
     description: contact.metaDescription,
-    alternates: { languages: pageAlternates("/contact") },
-  };
+  });
 }
 
 export default async function ContactPage({ params }: Props) {

@@ -1,20 +1,42 @@
 import type { MetadataRoute } from "next";
-import { marketingSitemapUrls } from "@/lib/seo";
+import { locales } from "@/lib/i18n";
+import {
+  absoluteHreflangAlternates,
+  experienceSitemapEntries,
+  insightSitemapEntries,
+  marketingSitemapEntries,
+  normalizePathSuffix,
+  poleSitemapEntries,
+} from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 import { projectReferenceCatalog } from "@/lib/project-references";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const builtAt = projectReferenceCatalog.builtAt;
   const lastModified = builtAt ? new Date(builtAt) : new Date();
 
-  return marketingSitemapUrls().map((url) => {
-    const isHome = /\/(fr|en)$/.test(url);
-    const isInsight = url.includes("/insights/");
-    const isReference = url.includes("/references/");
-    return {
-      url,
-      lastModified,
-      changeFrequency: isHome ? "weekly" : isInsight || isReference ? "monthly" : "monthly",
-      priority: isHome ? 1 : isReference ? 0.75 : isInsight ? 0.65 : 0.7,
-    };
-  });
+  const groups = [
+    ...marketingSitemapEntries(),
+    ...poleSitemapEntries(),
+    ...insightSitemapEntries(),
+    ...experienceSitemapEntries(),
+  ];
+
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const group of groups) {
+    const pathSuffix = normalizePathSuffix(group.pathSuffix);
+    const languages = absoluteHreflangAlternates(group.pathSuffix);
+    for (const locale of locales) {
+      entries.push({
+        url: `${siteUrl}/${locale}${pathSuffix}`,
+        lastModified,
+        changeFrequency: group.changeFrequency,
+        priority: group.priority,
+        alternates: { languages },
+      });
+    }
+  }
+
+  return entries;
 }

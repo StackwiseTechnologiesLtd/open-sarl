@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PortfolioView } from "@/components/portfolio-view";
-import { getDictionary, isLocale, locales, pageAlternates } from "@/lib/i18n";
+import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { createPageMetadata } from "@/lib/page-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -9,15 +9,16 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const portfolio = getDictionary(locale).portfolio;
-  return {
+  return createPageMetadata({
+    locale,
+    pathSuffix: "/portfolio",
     title: portfolio.pageTitle,
     description: portfolio.pageIntro,
-    alternates: { languages: pageAlternates("/portfolio") },
-  };
+  });
 }
 
 export default async function PortfolioPage({ params }: Props) {

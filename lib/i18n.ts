@@ -31,8 +31,8 @@ export function localePath(pathname: string, locale: Locale) {
 
 /** hreflang targets for a page that uses the same path suffix in both locales (hash omitted). */
 export function pageAlternates(pathSuffix: string) {
-  const suffix = pathSuffix.startsWith("/") ? pathSuffix : `/${pathSuffix}`;
-  return { fr: `/fr${suffix}`, en: `/en${suffix}` } as const;
+  const suffix = pathSuffix.startsWith("/") ? pathSuffix : pathSuffix ? `/${pathSuffix}` : "";
+  return { fr: `/fr${suffix}`, en: `/en${suffix}`, "x-default": `/fr${suffix}` } as const;
 }
 
 const polesHashes = ["#poles", "#poles-advisory", "#poles-engineering"] as const;
@@ -743,6 +743,8 @@ const dictionaries = {
     },
     aboutPage: {
       metaTitle: "À propos",
+      metaDescription:
+        "OPEN SARL à Kinshasa : conseil et ingénierie d'infrastructures pour autorités publiques et investisseurs privés en RDC et Afrique centrale.",
       title: "OPEN SARL",
       intro:
         "OPEN SARL est une société de conseil et d'ingénierie basée à Kinshasa. Nous aidons autorités publiques, investisseurs privés et leurs partenaires à préparer, structurer et piloter des programmes d'infrastructures en RDC et en Afrique centrale.",
@@ -1637,6 +1639,8 @@ const dictionaries = {
     },
     aboutPage: {
       metaTitle: "About",
+      metaDescription:
+        "OPEN SARL in Kinshasa: infrastructure advisory and engineering for public authorities and private investors in the DRC and Central Africa.",
       title: "OPEN SARL",
       intro:
         "OPEN SARL is an advisory and engineering firm based in Kinshasa. We help public authorities, private investors, and their partners prepare, structure, and steer strategic infrastructure programmes in the DRC and Central Africa.",

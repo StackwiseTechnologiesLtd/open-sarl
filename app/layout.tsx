@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, IBM_Plex_Sans, Inter } from "next/font/google";
 import { headers } from "next/headers";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const hanken = Hanken_Grotesk({
@@ -22,7 +23,9 @@ const plex = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "OPEN",
+  metadataBase: new URL(siteUrl),
+  title: "OPEN SARL",
+  applicationName: "OPEN SARL",
 };
 
 export const viewport = {
