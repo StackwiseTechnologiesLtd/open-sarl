@@ -6,7 +6,7 @@ export const cardExportRaster = {
   height: Math.round((2200 * cardBoard.height) / cardBoard.width),
 } as const;
 
-function waitForImages(root: ParentNode) {
+function waitForImages(root: Element) {
   const images = [...root.querySelectorAll("img")];
   return Promise.all(
     images.map(

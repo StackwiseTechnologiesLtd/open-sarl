@@ -44,7 +44,8 @@
     "@vitejs/plugin-react": "latest",
     "@vitejs/plugin-rsc": "latest",
     "@cloudflare/vite-plugin": "^2.0.0-rc.0",
-    "cf": "latest"
+    "cf": "latest",
+    "wrangler": "^4.51.0"
   },
   "type": "module"
 }

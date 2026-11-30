@@ -5,7 +5,13 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: ["code.html", "DESIGN.md"],
+    ignores: [
+      "code.html",
+      "DESIGN.md",
+      ".cloudflare/**",
+      ".vinext/**",
+      "dist/**",
+    ],
   },
 ];
 
