@@ -11,15 +11,22 @@
     "linkedin:login": "node scripts/linkedin-scrape-playwright.mjs --login",
     "linkedin:scrape": "node scripts/linkedin-scrape-playwright.mjs",
     "projects:build": "node scripts/build-project-references.mjs",
-    "linkedin:sync": "npm run linkedin:scrape && npm run projects:build"
+    "linkedin:sync": "npm run linkedin:scrape && npm run projects:build",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
     "html2canvas": "^1.4.1",
     "html2pdf.js": "^0.14.0",
     "motion": "^13.4.4",
     "next": "^16.3.6",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react": "latest",
+    "react-dom": "latest",
+    "vinext": "latest",
+    "react-server-dom-webpack": "latest",
+    "@vinext/cloudflare": "latest"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
@@ -32,6 +39,12 @@
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.2"
-  }
+    "vitest": "^5.0.2",
+    "vite": "8.3.0",
+    "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-rsc": "latest",
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
+    "cf": "latest"
+  },
+  "type": "module"
 }
