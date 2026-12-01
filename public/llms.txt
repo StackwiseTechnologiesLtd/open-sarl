@@ -6,24 +6,24 @@ OPEN SARL is not an EPC general contractor. The firm combines two complementary 
 
 ## Canonical URLs
 
-- French home: https://www.opensarl.com/fr
-- English home: https://www.opensarl.com/en
-- Portfolio (references & insights): https://www.opensarl.com/fr/portfolio — https://www.opensarl.com/en/portfolio
-- Capability statement (web): https://www.opensarl.com/fr/brochure — https://www.opensarl.com/en/brochure
-- About: https://www.opensarl.com/fr/about — https://www.opensarl.com/en/about
-- Contact: https://www.opensarl.com/fr/contact — https://www.opensarl.com/en/contact
+- [French home](https://www.opensarl.com/fr)
+- [English home](https://www.opensarl.com/en)
+- [Portfolio (FR)](https://www.opensarl.com/fr/portfolio) · [Portfolio (EN)](https://www.opensarl.com/en/portfolio)
+- [Capability statement (FR)](https://www.opensarl.com/fr/brochure) · [Capability statement (EN)](https://www.opensarl.com/en/brochure)
+- [About (FR)](https://www.opensarl.com/fr/about) · [About (EN)](https://www.opensarl.com/en/about)
+- [Contact (FR)](https://www.opensarl.com/fr/contact) · [Contact (EN)](https://www.opensarl.com/en/contact)
 
 ## Practices
 
-- Infrastructure Advisory: https://www.opensarl.com/fr/poles/advisory — https://www.opensarl.com/en/poles/advisory
-- Engineering & Delivery: https://www.opensarl.com/en/poles/engineering — https://www.opensarl.com/fr/poles/engineering
+- [Infrastructure Advisory (FR)](https://www.opensarl.com/fr/poles/advisory) · [Infrastructure Advisory (EN)](https://www.opensarl.com/en/poles/advisory)
+- [Engineering & Delivery (EN)](https://www.opensarl.com/en/poles/engineering) · [Engineering & Delivery (FR)](https://www.opensarl.com/fr/poles/engineering)
 
 ## Discovery
 
-- Sitemap: https://www.opensarl.com/sitemap.xml
-- Robots: https://www.opensarl.com/robots.txt
-- Web app manifest: https://www.opensarl.com/manifest.webmanifest
-- Default share image: https://www.opensarl.com/opengraph-image
+- [Sitemap](https://www.opensarl.com/sitemap.xml)
+- [Robots](https://www.opensarl.com/robots.txt)
+- [Web app manifest](https://www.opensarl.com/manifest.webmanifest)
+- [Default share image](https://www.opensarl.com/opengraph-image)
 - Contact: contact@opensarl.com
 
 ## Crawling

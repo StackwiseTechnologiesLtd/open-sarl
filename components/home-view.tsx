@@ -157,7 +157,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
               <Reveal key={step.title} delay={index * 0.05} className="h-full">
                 <article className={`step-card flex h-full flex-col p-6 sm:p-8 ${stepBorderClass(step.border)} border-t-4`}>
                   <div className={`step-card-index mb-3 sm:mb-4 ${stepTextClass(step.border)}`}>{step.range}</div>
-                  <h4 className="font-headline-md mb-2 text-lg font-semibold">{step.title}</h4>
+                  <h3 className="font-headline-md mb-2 text-lg font-semibold">{step.title}</h3>
                   <p className="text-on-surface-variant text-sm leading-relaxed">{step.text}</p>
                 </article>
               </Reveal>
@@ -191,7 +191,7 @@ export function HomeView({ locale, dict }: { locale: Locale; dict: Dictionary })
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     />
                   </div>
-                  <h4 className="font-headline-md text-primary mb-2 text-lg font-semibold sm:text-headline-md">{item.title}</h4>
+                  <h3 className="font-headline-md text-primary mb-2 text-lg font-semibold sm:text-headline-md">{item.title}</h3>
                   <p className="text-on-surface-variant text-sm leading-relaxed">{item.text}</p>
                 </article>
               </Reveal>

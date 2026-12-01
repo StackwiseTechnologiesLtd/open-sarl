@@ -42,8 +42,8 @@ export function Logo({
     <img
       src={src}
       alt="OPEN"
-      width={unbounded ? undefined : width}
-      height={unbounded ? undefined : height}
+      width={width}
+      height={height}
       className={`block h-auto w-auto object-contain object-left ${unbounded ? "max-w-full" : "max-w-none"} ${className}`.trim()}
       style={
         unbounded
