@@ -12,6 +12,10 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      MAIL_DB: bindings.d1({
+        name: "open-sarl-mail",
+        id: "36fd7df3-3a67-48cd-8eb5-eb46371df5e9",
+      }),
     },
   }),
 });

@@ -6,7 +6,7 @@
     {
       "binding": "MAIL_DB",
       "database_name": "open-sarl-mail",
-      "database_id": "REPLACE_AFTER_wrangler_d1_create"
+      "database_id": "36fd7df3-3a67-48cd-8eb5-eb46371df5e9"
     }
   ],
   "send_email": [

@@ -1,9 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "open-sarl-mail",
-  "main": "workers/open-sarl-mail.ts",
+  "main": "open-sarl-mail.ts",
   "compatibility_date": "2026-11-30",
-  "addresses": ["contact@opensarl.com"],
+  "workers_dev": false,
+  "preview_urls": false,
   "vars": {
     "MAIL_INGEST_URL": "https://www.opensarl.com/api/mail/ingest"
   }
