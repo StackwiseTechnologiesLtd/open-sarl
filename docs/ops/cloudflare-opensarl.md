@@ -97,6 +97,18 @@ npx wrangler email routing rules create \
 
 If you add more admin emails later, mirror each in Cloudflare routing (and in `ADMIN_ALLOWED_EMAILS`).
 
+### Shared webmail (`/[locale]/admin/mail`)
+
+Production mail is stored on-domain (not in personal Gmail):
+
+1. Create D1: `wrangler d1 create open-sarl-mail` → set `database_id` in `wrangler.jsonc`, run `npm run d1:migrate:local` (and `wrangler d1 execute open-sarl-mail --remote --file=migrations/0001_mail.sql`).
+2. Set `MAIL_INGEST_SECRET` on **`open-sarl`** (`npm run secrets:push`) and the same secret on **`open-sarl-mail`** (`wrangler secret put MAIL_INGEST_SECRET -c workers/wrangler.mail.jsonc`).
+3. Route **`contact@opensarl.com`** to Worker **`open-sarl-mail`** (not Gmail forward) — Dashboard → Email Routing → Send to a Worker, or `addresses` in `workers/wrangler.mail.jsonc`.
+4. Deploy web app + mail worker: `npm run deploy:vinext` and `npm run deploy:mail-worker`.
+5. Open **`/fr/admin/mail`** after admin sign-in. Local dev uses `.data/mail/store.json` when D1 is not bound.
+
+Outbound compose uses **Resend** until Cloudflare Email Sending replaces it (`send_email` in `wrangler.jsonc`).
+
 ## Smoke test after deploy
 
 1. https://opensarl.com/fr and https://www.opensarl.com/fr

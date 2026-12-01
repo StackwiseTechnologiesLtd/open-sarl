@@ -14,3 +14,4 @@ lib/data/linkedin-articles-enriched.json
 /dist/
 .vinext/
 .cloudflare/
+.data/

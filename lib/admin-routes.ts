@@ -19,3 +19,7 @@ export function adminDocumentsPath(locale: Locale, segment = "") {
   const normalized = segment.replace(/^\//, "");
   return normalized ? `/${locale}/admin/documents/${normalized}` : `/${locale}/admin/documents`;
 }
+
+export function adminMailPath(locale: Locale) {
+  return `/${locale}/admin/mail`;
+}

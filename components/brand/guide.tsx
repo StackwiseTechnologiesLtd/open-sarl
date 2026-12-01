@@ -28,6 +28,8 @@ import {
 } from "@/lib/brand-guide";
 import { AdminSignOutButton } from "@/components/admin-sign-out-button";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { adminMailPath } from "@/lib/admin-routes";
+import { mailUiCopy } from "@/lib/mail/ui-copy";
 
 export function BrandGuide({ locale }: { locale: Locale }) {
   const copy = brandGuide[locale];
@@ -121,6 +123,9 @@ export function BrandGuide({ locale }: { locale: Locale }) {
           />
           <a className="brand-home" href={`/${locale}`}>
             {copy.home}
+          </a>
+          <a className="brand-home" href={adminMailPath(locale)}>
+            {mailUiCopy[locale].navMail}
           </a>
           <AdminSignOutButton dict={dict} locale={locale} className="brand-home brand-home--signout" />
         </div>
