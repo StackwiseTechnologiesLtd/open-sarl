@@ -3,7 +3,8 @@ import { Header } from "@/components/header";
 import { HideOnBrand } from "@/components/hide-on-brand";
 import { SiteJsonLd } from "@/components/site-json-ld";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { hreflangAlternates, localeCanonical, openGraphImages, openGraphLocale } from "@/lib/seo";
+import { defaultLocaleOpenGraphImage } from "@/lib/opengraph-meta";
+import { hreflangAlternates, localeCanonical, openGraphLocale } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
   const canonical = localeCanonical(locale);
+  const ogImage = defaultLocaleOpenGraphImage(locale);
   return {
     metadataBase: new URL(siteUrl),
     title: { default: dict.meta.title, template: "%s | OPEN" },
@@ -35,13 +37,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "OPEN SARL",
       title: dict.meta.title,
       description: dict.meta.description,
-      images: [...openGraphImages],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: dict.meta.title,
       description: dict.meta.description,
-      images: openGraphImages.map((image) => image.url),
+      images: [ogImage.url],
     },
     robots: {
       index: true,

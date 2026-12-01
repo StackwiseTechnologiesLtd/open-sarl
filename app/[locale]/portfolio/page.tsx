@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: Props) {
   return createPageMetadata({
     locale,
     pathSuffix: "/portfolio",
-    title: portfolio.pageTitle,
-    description: portfolio.pageIntro,
+    title: portfolio.metaTitle,
+    description: portfolio.metaDescription,
   });
 }
 

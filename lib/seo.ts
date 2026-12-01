@@ -51,15 +51,6 @@ export const openGraphLocale: Record<Locale, string> = {
   en: "en_US",
 };
 
-export const openGraphImages = [
-  {
-    url: "/opengraph-image",
-    width: 1200,
-    height: 630,
-    alt: "OPEN SARL — infrastructure advisory and engineering, Kinshasa",
-  },
-] as const;
-
 export function normalizePathSuffix(pathSuffix: string) {
   if (!pathSuffix) return "";
   return pathSuffix.startsWith("/") ? pathSuffix : `/${pathSuffix}`;

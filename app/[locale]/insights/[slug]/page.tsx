@@ -3,7 +3,7 @@ import { InsightDetailView } from "@/components/insight-detail-view";
 import { buildInsightStaticParams, getInsight } from "@/lib/projects";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { createPageMetadata } from "@/lib/page-metadata";
-import { catalogInsights } from "@/lib/project-references";
+import { catalogInsights, getProjectReferenceImage } from "@/lib/project-references";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -16,12 +16,15 @@ export async function generateMetadata({ params }: Props) {
   if (!isLocale(locale)) return {};
   const insight = getInsight(locale, slug);
   if (!insight) return {};
+  const shareImagePath = getProjectReferenceImage(slug);
   return createPageMetadata({
     locale,
     pathSuffix: `/insights/${slug}`,
     title: insight.title,
     description: insight.metaDescription,
     type: "article",
+    shareImagePath,
+    generatedCardPathSuffix: shareImagePath ? undefined : `/insights/${slug}`,
   });
 }
 

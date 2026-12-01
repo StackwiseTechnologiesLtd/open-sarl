@@ -118,6 +118,13 @@ const dictionaries = {
       title: "OPEN | Conseil et ingénierie d'infrastructures",
       description:
         "OPEN SARL, Kinshasa : conseil et ingénierie pour secteurs public et privé, préparation à la bancabilité et supervision en RDC et Afrique centrale.",
+      og: {
+        imageAlt: "OPEN SARL — conseil et ingénierie d'infrastructures, Kinshasa",
+        eyebrow: "OPEN SARL",
+        headline: "Conseil et ingénierie d'infrastructures",
+        subline:
+          "Kinshasa · RDC et Afrique centrale · secteurs public et privé, de la préparation à la supervision",
+      },
     },
     ui: {
       brandName: "OPEN",
@@ -322,6 +329,9 @@ const dictionaries = {
         "Références professionnelles et analyses sectorielles : deux volets distincts pour la crédibilité du mandat et le dialogue public.",
       viewAllCta: "Ouvrir le portfolio",
       pageTitle: "Portfolio",
+      metaTitle: "Références & analyses | OPEN",
+      metaDescription:
+        "Références professionnelles OPEN SARL et analyses sur les infrastructures en RDC : mandats, perspectives LinkedIn et fiches projet.",
       pageIntro:
         "Références sélectionnées (mandats) et analyses & perspectives (publications LinkedIn). Les fiches projet seront enrichies après validation client.",
       experiencesTitle: "Références sélectionnées",
@@ -1014,6 +1024,12 @@ const dictionaries = {
       title: "OPEN | Infrastructure advisory & engineering",
       description:
         "OPEN SARL, Kinshasa: advisory and engineering for public and private sectors, bankability preparation, and supervision in the DRC and Central Africa.",
+      og: {
+        imageAlt: "OPEN SARL — infrastructure advisory and engineering, Kinshasa",
+        eyebrow: "OPEN SARL",
+        headline: "Infrastructure advisory & engineering",
+        subline: "Kinshasa · DRC & Central Africa · public and private sectors, from preparation to supervision",
+      },
     },
     ui: {
       brandName: "OPEN",
@@ -1218,6 +1234,9 @@ const dictionaries = {
         "Selected professional experience and sector insights: two distinct tracks for mandate credibility and public dialogue.",
       viewAllCta: "Open portfolio",
       pageTitle: "Portfolio",
+      metaTitle: "Experience & insights | OPEN",
+      metaDescription:
+        "OPEN SARL professional references and infrastructure insights for the DRC: mandates, LinkedIn perspectives, and project sheets.",
       pageIntro:
         "Selected experience (mandates) and insights & perspectives (LinkedIn). Project sheets will be enriched after client validation.",
       experiencesTitle: "Selected experience",

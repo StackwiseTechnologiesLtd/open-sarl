@@ -3,7 +3,7 @@ import { ReferenceDetailView } from "@/components/reference-detail-view";
 import { buildExperienceStaticParams, getExperience } from "@/lib/projects";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { createPageMetadata } from "@/lib/page-metadata";
-import { catalogExperiences } from "@/lib/project-references";
+import { catalogExperiences, getProjectReferenceImage } from "@/lib/project-references";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -16,12 +16,15 @@ export async function generateMetadata({ params }: Props) {
   if (!isLocale(locale)) return {};
   const reference = getExperience(locale, slug);
   if (!reference) return {};
+  const shareImagePath = getProjectReferenceImage(slug);
   return createPageMetadata({
     locale,
     pathSuffix: `/references/${slug}`,
     title: reference.title,
     description: reference.metaDescription,
     type: "article",
+    shareImagePath,
+    generatedCardPathSuffix: shareImagePath ? undefined : `/references/${slug}`,
   });
 }
 
