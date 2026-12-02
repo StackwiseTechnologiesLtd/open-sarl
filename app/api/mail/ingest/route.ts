@@ -33,6 +33,11 @@ export async function POST(request: Request) {
   const text = typeof raw.text === "string" ? raw.text : undefined;
   const html = typeof raw.html === "string" ? raw.html : undefined;
 
-  const message = await ingestInboundMail({ from, to, cc, subject, text, html });
-  return NextResponse.json({ ok: true, id: message.id });
+  try {
+    const message = await ingestInboundMail({ from, to, cc, subject, text, html });
+    return NextResponse.json({ ok: true, id: message.id });
+  } catch (err) {
+    console.error("[mail/ingest] store failed", err);
+    return NextResponse.json({ error: "store_failed" }, { status: 503 });
+  }
 }

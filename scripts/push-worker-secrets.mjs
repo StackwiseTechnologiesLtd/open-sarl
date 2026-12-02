@@ -157,7 +157,26 @@ function main() {
     if (run.status !== 0) {
       process.exit(run.status ?? 1);
     }
-    console.log("Secrets updated.");
+    console.log(`Secrets updated on "${WORKER_NAME}".`);
+
+    const ingestSecret = payload.MAIL_INGEST_SECRET;
+    if (ingestSecret) {
+      const mailArgs = ["secret", "put", "MAIL_INGEST_SECRET", "--name", "open-sarl-mail"];
+      const mailRun = spawnSync(process.execPath, [wrangler, ...mailArgs], {
+        cwd: ROOT,
+        stdio: ["pipe", "inherit", "inherit"],
+        env: process.env,
+        input: ingestSecret,
+      });
+      if (mailRun.status !== 0) {
+        console.error(
+          "Failed to sync MAIL_INGEST_SECRET to open-sarl-mail — run:\n" +
+            '  npx wrangler secret put MAIL_INGEST_SECRET --name open-sarl-mail',
+        );
+        process.exit(mailRun.status ?? 1);
+      }
+      console.log('Synced MAIL_INGEST_SECRET to "open-sarl-mail".');
+    }
   } finally {
     try {
       unlinkSync(jsonPath);

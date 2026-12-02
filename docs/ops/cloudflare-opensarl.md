@@ -109,7 +109,7 @@ npm run deploy:mail-worker
 
 - Onboard **opensarl.com** in Dashboard → Email Service → **Email Sending** (SPF/DKIM on sending subdomain).
 - **`wrangler.jsonc`** already defines `send_email` → `EMAIL` with `remote: true` for local dev.
-- **`MAIL_INGEST_SECRET`** must match on **`open-sarl`** and **`open-sarl-mail`** (put the same value in `.env` before push, or `wrangler secret put` on each Worker).
+- **`MAIL_INGEST_SECRET`** must match on **`open-sarl`** and **`open-sarl-mail`**. `npm run secrets:push` (with `MAIL_INGEST_SECRET` in `.env`) updates **both** Workers.
 
 Local dev: `npm run mail:seed-dev` while `npm run dev:vinext` is running (uses `.data/mail/` or local D1).
 

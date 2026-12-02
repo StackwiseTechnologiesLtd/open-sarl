@@ -38,7 +38,8 @@ export default {
     });
 
     if (!res.ok) {
-      console.error("[open-sarl-mail] ingest failed", res.status);
+      const detail = await res.text().catch(() => "");
+      console.error("[open-sarl-mail] ingest failed", res.status, detail.slice(0, 200));
       await message.setReject("Temporary failure");
     }
   },
