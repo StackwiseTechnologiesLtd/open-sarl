@@ -28,7 +28,7 @@ Set on the `open-sarl` script (Dashboard → Workers → open-sarl → Settings 
 | --- | --- |
 | `ADMIN_ALLOWED_EMAILS` | Admin OTP allowlist (e.g. `contact@opensarl.com`) |
 | `ADMIN_SESSION_SECRET` | Long random string for session cookies |
-| `RESEND_API_KEY` | Outbound mail for contact form + admin OTP |
+| _(binding)_ | Outbound mail uses Worker `EMAIL` send binding (see `wrangler.jsonc`) |
 | `ADMIN_EMAIL_FROM` | e.g. `OPEN Admin <noreply@opensarl.com>` |
 | `CONTACT_EMAIL_FROM` | e.g. `OPEN SARL <noreply@opensarl.com>` |
 
@@ -107,17 +107,18 @@ npm run deploy:mail-worker
 
 ### 3. Secrets and outbound
 
-- Add **`RESEND_API_KEY`** to `.env` for contact form + admin OTP + webmail compose, then `npm run secrets:push` (optional keys can stay on the Worker if already set).
+- Onboard **opensarl.com** in Dashboard → Email Service → **Email Sending** (SPF/DKIM on sending subdomain).
+- **`wrangler.jsonc`** already defines `send_email` → `EMAIL` with `remote: true` for local dev.
 - **`MAIL_INGEST_SECRET`** must match on **`open-sarl`** and **`open-sarl-mail`** (put the same value in `.env` before push, or `wrangler secret put` on each Worker).
 
 Local dev: `npm run mail:seed-dev` while `npm run dev:vinext` is running (uses `.data/mail/` or local D1).
 
-Outbound compose uses **Resend** until Cloudflare Email Sending replaces it (`send_email` in `wrangler.jsonc`).
+Outbound compose, contact form, and admin OTP use **Cloudflare Email Sending** (`send_email` / `EMAIL` binding). Smoke send: `npm run mail:smoke-send`.
 
 ## Smoke test after deploy
 
 1. https://opensarl.com/fr and https://www.opensarl.com/fr
 2. Contact form → check Resend logs / inbox
-3. `/fr/admin/login` → OTP (requires **`RESEND_API_KEY`** on the Worker)
+3. `/fr/admin/login` → OTP (Cloudflare **`EMAIL`** binding)
 4. Send mail **to** `contact@opensarl.com` from an external inbox → appears in `/fr/admin/mail` within a minute
 5. Google Search Console: submit `https://opensarl.com/sitemap.xml`

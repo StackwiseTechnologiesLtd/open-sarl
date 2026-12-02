@@ -13,6 +13,7 @@
     "projects:build": "node scripts/build-project-references.mjs",
     "linkedin:sync": "npm run linkedin:scrape && npm run projects:build",
     "dev:vinext": "vite dev --port 3001",
+    "dev:mail": "vite dev --port 3001",
     "build:vinext": "vite build",
     "start:vinext": "vite preview",
     "deploy:vinext": "vinext-cloudflare deploy",
@@ -20,7 +21,8 @@
     "secrets:list": "wrangler secret list --name open-sarl",
     "deploy:mail-worker": "wrangler deploy -c workers/wrangler.mail.jsonc",
     "d1:migrate:local": "wrangler d1 execute open-sarl-mail --local --file=migrations/0001_mail.sql",
-    "mail:seed-dev": "node scripts/seed-mail-dev.mjs"
+    "mail:seed-dev": "node scripts/seed-mail-dev.mjs",
+    "mail:smoke-send": "node scripts/smoke-outbound-email.mjs"
   },
   "dependencies": {
     "@tiptap/extension-link": "^3.35.1",

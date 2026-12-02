@@ -1,4 +1,5 @@
 import { getAdminAllowedEmails } from "@/lib/admin-allowlist";
+import { isMailDevLogEnabled } from "@/lib/mail/cloudflare-email";
 
 const SESSION_COOKIE = "open_admin_session";
 const SESSION_MAX_AGE_SEC = 60 * 60 * 12; // 12 hours
@@ -34,9 +35,10 @@ export function isAdminEmailDevLogEnabled(): boolean {
   return process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test";
 }
 
+/** Production Worker ships with the Cloudflare `EMAIL` send binding (`wrangler.jsonc`). */
 export function isAdminEmailDeliveryConfigured(): boolean {
-  if (process.env.RESEND_API_KEY?.trim()) return true;
-  return isAdminEmailDevLogEnabled();
+  if (process.env.NODE_ENV === "production") return true;
+  return isAdminEmailDevLogEnabled() || isMailDevLogEnabled();
 }
 
 export function isAdminAuthConfigured(): boolean {

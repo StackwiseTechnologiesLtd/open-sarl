@@ -69,7 +69,8 @@ export function parseContactInquiry(body: unknown): { ok: true; data: ContactInq
 }
 
 export function isContactDeliveryConfigured() {
-  return Boolean(process.env.RESEND_API_KEY?.trim());
+  if (process.env.NODE_ENV === "production") return true;
+  return isContactDevLogEnabled();
 }
 
 export function isContactDevLogEnabled() {

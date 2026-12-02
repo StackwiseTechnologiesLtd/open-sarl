@@ -1,3 +1,4 @@
+import { sendViaCloudflareEmail, isMailDevLogEnabled } from "@/lib/mail/cloudflare-email";
 import { mailSubject } from "@/lib/i18n";
 import { contactEmail, siteUrl } from "@/lib/site";
 import type { ContactInquiryPayload } from "@/lib/contact-inquiry";
@@ -8,7 +9,6 @@ function contactEmailFrom(): string {
 }
 
 export async function sendContactInquiry(payload: ContactInquiryPayload): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
   const subjectLine = mailSubject(payload.locale, payload.kind);
   const emailSubject = `OPEN — ${subjectLine} · ${payload.name}`;
 
@@ -29,28 +29,18 @@ export async function sendContactInquiry(payload: ContactInquiryPayload): Promis
     `Source : ${siteUrl}/${payload.locale}/contact`,
   ].join("\n");
 
-  if (!apiKey) {
-    if (isContactDevLogEnabled()) {
-      console.info("[contact]", emailSubject, text);
-      return true;
-    }
-    return false;
-  }
-
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: contactEmailFrom(),
-      to: [contactEmail],
-      reply_to: [payload.email],
-      subject: emailSubject,
-      text,
-    }),
+  const sent = await sendViaCloudflareEmail({
+    from: contactEmailFrom(),
+    to: [contactEmail],
+    replyTo: payload.email,
+    subject: emailSubject,
+    text,
   });
 
-  return res.ok;
+  if (sent) return true;
+  if (isContactDevLogEnabled() || isMailDevLogEnabled()) {
+    console.info("[contact]", emailSubject, text);
+    return true;
+  }
+  return false;
 }

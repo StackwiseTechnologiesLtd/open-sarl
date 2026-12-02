@@ -28,7 +28,7 @@ const REQUIRED_SECRET_KEYS = [
 ];
 
 /** Pushed when set; skip silently when empty (may already exist on the Worker). */
-const OPTIONAL_SECRET_KEYS = ["RESEND_API_KEY", "MAIL_INGEST_SECRET"];
+const OPTIONAL_SECRET_KEYS = ["MAIL_INGEST_SECRET"];
 
 const SECRET_KEYS = [...REQUIRED_SECRET_KEYS, ...OPTIONAL_SECRET_KEYS];
 
