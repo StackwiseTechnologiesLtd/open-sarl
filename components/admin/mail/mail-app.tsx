@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminDashboardBar } from "@/components/admin/admin-dashboard-bar";
 import { MailComposeDialog } from "@/components/admin/mail/mail-compose-dialog";
-import { adminLoginPath } from "@/lib/admin-routes";
+import { useAdminMailAuth } from "@/lib/admin/use-admin-mail-auth";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { mailUiCopy, type MailUiCopy } from "@/lib/mail/ui-copy";
 import type { MailFolder, MailMessage, MailTemplate } from "@/lib/mail/types";
 import { mailFolders } from "@/lib/mail/types";
 import { contactEmail } from "@/lib/site";
+import { useMediaMinWidth } from "@/lib/mail/use-media-min-width";
 
 type MobilePane = "folders" | "list" | "read";
 
@@ -48,10 +48,9 @@ function displayNameFromEmail(address: string): string {
 
 export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const copy = mailUiCopy[locale];
-  const router = useRouter();
-
-  const [authReady, setAuthReady] = useState(false);
-  const [authed, setAuthed] = useState(false);
+  const returnPath = `/${locale}/admin/mail`;
+  const { authReady, authed } = useAdminMailAuth(locale, returnPath);
+  const isDesktop = useMediaMinWidth(1024);
 
   const [folder, setFolder] = useState<MailFolder>("inbox");
   const [counts, setCounts] = useState<FolderCounts | null>(null);
@@ -59,50 +58,55 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selected, setSelected] = useState<MailMessage | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [mobilePane, setMobilePane] = useState<MobilePane>("list");
   const [composeOpen, setComposeOpen] = useState(false);
   const [replyContext, setReplyContext] = useState<{ to?: string; subject?: string; html?: string }>({});
   const [templates, setTemplates] = useState<MailTemplate[]>([]);
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    void (async () => {
-      const res = await fetch("/api/admin/session");
-      const data = (await res.json()) as { authenticated?: boolean };
-      setAuthed(Boolean(data.authenticated));
-      setAuthReady(true);
-      if (!data.authenticated) router.replace(adminLoginPath(locale, `/${locale}/admin/mail`));
-    })();
-  }, [locale, router]);
+  const loadFolder = useCallback(async (targetFolder: MailFolder) => {
+    const res = await fetch(`/api/admin/mail/messages?folder=${targetFolder}`, { credentials: "include" });
+    if (!res.ok) {
+      setLoadError(true);
+      return null;
+    }
+    setLoadError(false);
+    const data = (await res.json()) as { items: MailMessage[]; counts?: FolderCounts };
+    setItems(data.items);
+    if (data.counts) setCounts(data.counts);
+    return data;
+  }, []);
+
+  const refreshList = useCallback(() => {
+    void loadFolder(folder);
+  }, [folder, loadFolder]);
 
   useEffect(() => {
     if (!authed) return;
     let cancelled = false;
-    (async () => {
-      const res = await fetch(`/api/admin/mail/messages?folder=${folder}`);
-      if (cancelled) return;
-      if (!res.ok) {
-        setLoadError(true);
-        return;
-      }
-      setLoadError(false);
-      const data = (await res.json()) as { items: MailMessage[]; counts?: FolderCounts };
-      setItems(data.items);
-      if (data.counts) setCounts(data.counts);
-      if (data.items.length && !selectedId) setSelectedId(data.items[0].id);
-      else if (selectedId && !data.items.some((m) => m.id === selectedId)) {
-        setSelectedId(data.items[0]?.id ?? null);
+    void (async () => {
+      const data = await loadFolder(folder);
+      if (cancelled || !data) return;
+      setSelectedId((prev) => {
+        if (prev && data.items.some((m) => m.id === prev)) return prev;
+        if (isDesktop && data.items[0]) return data.items[0].id;
+        return null;
+      });
+      if (!isDesktop) {
+        setSelected(null);
+        setMobilePane("list");
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [authed, folder, selectedId]);
+  }, [authed, folder, loadFolder, isDesktop]);
 
   useEffect(() => {
     if (!authed) return;
     let cancelled = false;
-    void fetch("/api/admin/mail/templates")
+    void fetch("/api/admin/mail/templates", { credentials: "include" })
       .then((r) => r.json())
       .then((d: { items: MailTemplate[] }) => {
         if (!cancelled) setTemplates(d.items ?? []);
@@ -113,10 +117,13 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   }, [authed]);
 
   useEffect(() => {
-    if (!authed || !selectedId) return;
+    if (!authed || !selectedId) {
+      setSelected(null);
+      return;
+    }
     let cancelled = false;
-    (async () => {
-      const res = await fetch(`/api/admin/mail/messages/${selectedId}`);
+    void (async () => {
+      const res = await fetch(`/api/admin/mail/messages/${selectedId}`, { credentials: "include" });
       if (cancelled || !res.ok) return;
       const data = (await res.json()) as { message: MailMessage };
       setSelected(data.message);
@@ -124,31 +131,25 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
         await fetch(`/api/admin/mail/messages/${selectedId}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
+          credentials: "include",
           body: JSON.stringify({ isRead: true }),
         });
-        if (!cancelled) {
-          const listRes = await fetch(`/api/admin/mail/messages?folder=${folder}`);
-          if (listRes.ok) {
-            const listData = (await listRes.json()) as { items: MailMessage[]; counts?: FolderCounts };
-            setItems(listData.items);
-            if (listData.counts) setCounts(listData.counts);
-          }
-        }
+        if (!cancelled) void loadFolder(folder);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [authed, selectedId, folder]);
+  }, [authed, selectedId, folder, loadFolder]);
 
-  const refreshList = () => {
-    void fetch(`/api/admin/mail/messages?folder=${folder}`)
-      .then((r) => r.json())
-      .then((data: { items: MailMessage[]; counts?: FolderCounts }) => {
-        setItems(data.items);
-        if (data.counts) setCounts(data.counts);
-      });
-  };
+  useEffect(() => {
+    if (!composeOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [composeOpen]);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -165,6 +166,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   const folderCount = counts?.[folder === "unread" ? "unread" : folder] ?? filteredItems.length;
 
   function openCompose(mode: "new" | "reply" | "forward", source?: MailMessage) {
+    setActionError(null);
     if (mode === "reply" && source) {
       setReplyContext({
         to: source.from,
@@ -184,20 +186,32 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
 
   async function archiveMessage() {
     if (!selectedId) return;
-    await fetch(`/api/admin/mail/messages/${selectedId}`, {
+    setActionError(null);
+    const res = await fetch(`/api/admin/mail/messages/${selectedId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
+      credentials: "include",
       body: JSON.stringify({ folder: "archive" }),
     });
+    if (!res.ok) {
+      setActionError(copy.loadError);
+      return;
+    }
     setSelectedId(null);
     setSelected(null);
     setMobilePane("list");
     refreshList();
   }
 
+  function onMailSent() {
+    setFolder("sent");
+    setMobilePane("list");
+    refreshList();
+  }
+
   if (!authReady) {
     return (
-      <div className="admin-mail-shell">
+      <div className="admin-mail-shell admin-dashboard">
         <p className="admin-mail-muted">{copy.authChecking}</p>
       </div>
     );
@@ -205,7 +219,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
 
   if (!authed) {
     return (
-      <div className="admin-mail-shell">
+      <div className="admin-mail-shell admin-dashboard">
         <p className="admin-mail-muted">{copy.unauthorized}</p>
       </div>
     );
@@ -226,6 +240,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             onSelect={(f) => {
               setFolder(f);
               setSelectedId(null);
+              setSelected(null);
               setMobilePane("list");
             }}
           />
@@ -240,9 +255,14 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                   {folderCount}
                 </span>
               </div>
-              <button type="button" className="admin-mail-back lg:hidden" onClick={() => setMobilePane("folders")}>
-                {copy.backFolders}
-              </button>
+              <div className="admin-mail-list-head-actions">
+                <button type="button" className="admin-mail-compose-btn admin-mail-compose-btn--inline" onClick={() => openCompose("new")}>
+                  {copy.compose}
+                </button>
+                <button type="button" className="admin-mail-back admin-mail-mobile-only" onClick={() => setMobilePane("folders")}>
+                  {copy.backFolders}
+                </button>
+              </div>
             </div>
             <label className="admin-mail-filter">
               <span className="sr-only">{copy.filter}</span>
@@ -251,6 +271,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 placeholder={copy.searchPlaceholder}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                enterKeyHint="search"
               />
             </label>
           </header>
@@ -292,11 +313,11 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
 
         <article className="admin-mail-read" aria-labelledby="admin-mail-read-heading">
           <header className="admin-mail-read-top">
-            <button type="button" className="admin-mail-back lg:hidden" onClick={() => setMobilePane("list")}>
+            <button type="button" className="admin-mail-back admin-mail-mobile-only" onClick={() => setMobilePane("list")}>
               {copy.backList}
             </button>
             {selected ? (
-              <div className="admin-mail-read-actions">
+              <div className="admin-mail-read-actions" role="toolbar" aria-label={copy.title}>
                 <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", selected)}>
                   {copy.forward}
                 </button>
@@ -311,6 +332,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               <p className="admin-mail-read-placeholder">{copy.selectMessage}</p>
             )}
           </header>
+          {actionError ? <p className="admin-mail-error admin-mail-action-error">{actionError}</p> : null}
           {selected ? (
             <>
               <div className="admin-mail-read-intro">
@@ -339,7 +361,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
           open
           templates={templates}
           onClose={() => setComposeOpen(false)}
-          onSent={refreshList}
+          onSent={onMailSent}
           replyTo={replyContext.to}
           replySubject={replyContext.subject}
           replyBody={replyContext.html}

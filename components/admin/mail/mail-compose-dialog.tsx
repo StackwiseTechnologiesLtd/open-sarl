@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MailChipInput } from "@/components/admin/mail/mail-chip-input";
 import { MailRichEditor } from "@/components/admin/mail/mail-rich-editor";
 import type { MailTemplate } from "@/lib/mail/types";
@@ -35,12 +35,21 @@ export function MailComposeDialog({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    function onKey(ev: KeyboardEvent) {
+      if (ev.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   async function send() {
     setSending(true);
     setError(null);
     const res = await fetch("/api/admin/mail/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      credentials: "include",
       body: JSON.stringify({ to, cc, bcc, subject, html }),
     });
     setSending(false);
