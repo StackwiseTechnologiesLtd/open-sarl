@@ -4,6 +4,7 @@ import { BrandGuide } from "@/components/brand/guide";
 import { brandGuide } from "@/lib/brand-guide";
 import { isLocale } from "@/lib/i18n";
 import "@/app/brand-guide.css";
+import "@/app/admin-mail.css";
 
 type Props = { params: Promise<{ locale: string }> };
 

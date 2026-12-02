@@ -2,8 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AdminTopBar } from "@/components/admin/admin-top-bar";
-import { AdminSignOutButton } from "@/components/admin-sign-out-button";
+import { AdminDashboardBar } from "@/components/admin/admin-dashboard-bar";
 import { MailComposeDialog } from "@/components/admin/mail/mail-compose-dialog";
 import { adminLoginPath } from "@/lib/admin-routes";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -213,10 +212,10 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   }
 
   return (
-    <div className="admin-mail-shell">
+    <div className="admin-mail-shell admin-dashboard">
+      <AdminDashboardBar locale={locale} dict={dict} copy={copy} active="mail" />
       <div className="admin-mail-app" data-mobile-pane={mobilePane}>
         <aside className="admin-mail-rail" aria-label={copy.title}>
-          <AdminTopBar locale={locale} dict={dict} mailCopy={copy} active="mail" layout="rail" />
           <button type="button" className="admin-mail-compose-btn" onClick={() => openCompose("new")}>
             {copy.compose}
           </button>
@@ -230,9 +229,6 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               setMobilePane("list");
             }}
           />
-          <div className="admin-mail-rail-foot">
-            <AdminSignOutButton locale={locale} dict={dict} className="admin-mail-rail-signout" />
-          </div>
         </aside>
 
         <section className="admin-mail-list" aria-labelledby="admin-mail-list-heading">
@@ -300,22 +296,22 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               {copy.backList}
             </button>
             {selected ? (
-              <>
+              <div className="admin-mail-read-toolbar">
                 <h2 id="admin-mail-read-heading" className="admin-mail-read-subject">
                   {selected.subject}
                 </h2>
                 <div className="admin-mail-read-actions">
-                  <button type="button" className="admin-mail-action" onClick={() => openCompose("forward", selected)}>
+                  <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", selected)}>
                     {copy.forward}
                   </button>
-                  <button type="button" className="admin-mail-action" onClick={() => openCompose("reply", selected)}>
+                  <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", selected)}>
                     {copy.reply}
                   </button>
                   <button type="button" className="admin-mail-action is-primary" onClick={() => void archiveMessage()}>
                     {copy.markDone}
                   </button>
                 </div>
-              </>
+              </div>
             ) : (
               <h2 id="admin-mail-read-heading" className="admin-mail-read-subject admin-mail-read-subject--empty">
                 {copy.selectMessage}

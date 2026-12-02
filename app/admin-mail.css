@@ -1,13 +1,25 @@
-.admin-mail-shell {
-  --admin-mail-bg: #f4f1ec;
+.admin-dashboard {
+  --admin-mail-bg: #f3f4f6;
   --admin-mail-panel: #ffffff;
-  --admin-mail-border: #e8e2d9;
-  --admin-mail-text: #14120f;
-  --admin-mail-muted: #6b645c;
-  --admin-mail-accent: #0d2138;
-  --admin-mail-warm: #faf6f1;
-  --admin-mail-warm-active: #f3ebe3;
-  --admin-mail-highlight: #e8dfd4;
+  --admin-mail-border: #d5d8e0;
+  --admin-mail-text: #14161c;
+  --admin-mail-muted: #4c5362;
+  --admin-mail-accent: #000068;
+  --admin-mail-well: #e6e7eb;
+  --admin-mail-r: 2px;
+  background: var(--admin-mail-bg);
+  color: var(--admin-mail-text);
+}
+
+.admin-mail-shell.admin-dashboard {
+  --admin-mail-bg: #f3f4f6;
+  --admin-mail-panel: #ffffff;
+  --admin-mail-border: #d5d8e0;
+  --admin-mail-text: #14161c;
+  --admin-mail-muted: #4c5362;
+  --admin-mail-accent: #000068;
+  --admin-mail-well: #e6e7eb;
+  --admin-mail-r: 2px;
   height: 100dvh;
   max-height: 100dvh;
   display: flex;
@@ -15,6 +27,126 @@
   background: var(--admin-mail-bg);
   color: var(--admin-mail-text);
   overflow: hidden;
+  font-family: var(--font-body-md);
+}
+
+/* —— Admin dashboard chrome (aligned with brand guide) —— */
+
+.admin-dashboard-bar {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 1rem;
+  background: color-mix(in srgb, var(--admin-mail-bg) 92%, transparent);
+  border-bottom: 1px solid var(--admin-mail-border);
+  backdrop-filter: blur(14px);
+  z-index: 5;
+}
+
+@media (min-width: 1024px) {
+  .admin-dashboard-bar {
+    padding-inline: 1.25rem;
+  }
+}
+
+.admin-dashboard-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.admin-dashboard-bar-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.admin-dashboard-bar-kicker {
+  font-family: var(--font-label-md);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--admin-mail-muted);
+}
+
+.admin-dashboard-bar-workspace {
+  font-family: var(--font-label-md);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-dashboard-bar-nav {
+  display: flex;
+  flex: 1 1 12rem;
+  gap: 0.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.admin-dashboard-bar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-dashboard-bar-nav a {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.55rem;
+  color: var(--admin-mail-muted);
+  font-family: var(--font-label-md);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.admin-dashboard-bar-nav a.is-active,
+.admin-dashboard-bar-nav a[aria-current="page"] {
+  color: var(--admin-mail-text);
+  box-shadow: inset 0 -2px 0 var(--admin-mail-accent);
+}
+
+.admin-dashboard-bar-nav a:hover {
+  color: var(--admin-mail-text);
+}
+
+.admin-dashboard-bar-tools {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.admin-dashboard-bar-signout {
+  color: var(--admin-mail-muted);
+  font-family: var(--font-label-md);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.35rem 0.1rem;
+}
+
+.admin-dashboard-bar-signout:hover {
+  color: var(--admin-mail-text);
+}
+
+.admin-mail-shell {
+  background: var(--admin-mail-bg);
+  color: var(--admin-mail-text);
 }
 
 /* —— App grid (rail · list · read) —— */
@@ -29,9 +161,12 @@
 
 @media (min-width: 1024px) {
   .admin-mail-app {
-    grid-template-columns: 15.5rem minmax(20rem, 26rem) minmax(0, 1fr);
+    grid-template-columns: 13.5rem minmax(18rem, 24rem) minmax(0, 1fr);
     gap: 0;
-    padding: 0.75rem 0.75rem 0.75rem 0;
+    margin: 0 1rem 1rem;
+    border: 1px solid var(--admin-mail-border);
+    background: var(--admin-mail-panel);
+    box-shadow: 0 1px 0 rgba(20, 22, 28, 0.04);
   }
 }
 
@@ -47,20 +182,16 @@
 
 @media (min-width: 1024px) {
   .admin-mail-rail {
-    margin-left: 0.75rem;
-    border-radius: 1rem;
-    box-shadow: 0 1px 2px rgba(20, 18, 15, 0.06);
+    border-right: 1px solid var(--admin-mail-border);
+    background: var(--admin-mail-well);
   }
 
   .admin-mail-list {
-    border-radius: 1rem 0 0 1rem;
-    box-shadow: 0 1px 2px rgba(20, 18, 15, 0.04);
+    border-right: 1px solid var(--admin-mail-border);
   }
 
   .admin-mail-read {
-    border-radius: 0 1rem 1rem 0;
-    border-left: 1px solid var(--admin-mail-border);
-    box-shadow: 0 1px 2px rgba(20, 18, 15, 0.04);
+    border-left: none;
   }
 }
 
@@ -85,80 +216,28 @@
 
 .admin-mail-rail {
   padding: 0.85rem 0.65rem;
-}
-
-.admin-mail-rail-head {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  flex-shrink: 0;
-}
-
-.admin-mail-rail-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  text-decoration: none;
-  color: inherit;
-  padding: 0.15rem 0.35rem;
-}
-
-.admin-mail-rail-workspace {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.admin-mail-rail-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.admin-mail-rail-nav a {
-  display: block;
-  padding: 0.55rem 0.65rem;
-  border-radius: 0.55rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-  color: var(--admin-mail-muted);
-}
-
-.admin-mail-rail-nav a.is-active {
-  background: var(--admin-mail-warm-active);
-  color: var(--admin-mail-text);
-  font-weight: 600;
-}
-
-.admin-mail-rail-foot {
-  margin-top: auto;
-  padding-top: 0.75rem;
-  flex-shrink: 0;
-}
-
-.admin-mail-rail-signout {
-  font-size: 0.8125rem;
-  text-align: left;
-  text-decoration: underline;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--admin-mail-muted);
-  padding: 0.35rem 0.65rem;
+  gap: 0.75rem;
 }
 
 .admin-mail-compose-btn {
   width: 100%;
-  margin: 0.5rem 0 0.75rem;
   background: var(--admin-mail-accent);
   color: #fff;
-  border: none;
-  border-radius: 0.65rem;
-  padding: 0.65rem 1rem;
+  border: 1px solid var(--admin-mail-accent);
+  border-radius: var(--admin-mail-r);
+  padding: 0.6rem 0.85rem;
+  font-family: var(--font-label-md);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
+}
+
+.admin-mail-compose-btn:hover {
+  filter: brightness(1.05);
 }
 
 .admin-mail-folder-nav {
@@ -182,14 +261,15 @@
   border: none;
   background: transparent;
   padding: 0.5rem 0.65rem;
-  border-radius: 0.55rem;
+  border-radius: var(--admin-mail-r);
   font-size: 0.8125rem;
   cursor: pointer;
   color: var(--admin-mail-text);
 }
 
 .admin-mail-folder-list button.is-active {
-  background: var(--admin-mail-warm);
+  background: var(--admin-mail-panel);
+  border: 1px solid var(--admin-mail-border);
   font-weight: 600;
 }
 
@@ -298,12 +378,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
-  padding: 0 0.4rem;
-  border-radius: 999px;
-  background: var(--admin-mail-warm-active);
-  font-size: 0.75rem;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: var(--admin-mail-r);
+  border: 1px solid var(--admin-mail-border);
+  background: var(--admin-mail-well);
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--admin-mail-muted);
 }
@@ -311,10 +392,10 @@
 .admin-mail-filter input {
   width: 100%;
   border: 1px solid var(--admin-mail-border);
-  border-radius: 0.55rem;
+  border-radius: var(--admin-mail-r);
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
-  background: var(--admin-mail-warm);
+  background: var(--admin-mail-panel);
 }
 
 .admin-mail-list-items {
@@ -339,7 +420,8 @@
 }
 
 .admin-mail-list-row.is-selected {
-  background: var(--admin-mail-warm-active);
+  background: var(--admin-mail-well);
+  box-shadow: inset 3px 0 0 var(--admin-mail-accent);
 }
 
 .admin-mail-list-row.is-unread .admin-mail-list-subject {
@@ -350,12 +432,13 @@
   flex-shrink: 0;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 999px;
-  background: var(--admin-mail-highlight);
+  border-radius: var(--admin-mail-r);
+  border: 1px solid var(--admin-mail-border);
+  background: var(--admin-mail-panel);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--admin-mail-accent);
 }
@@ -429,10 +512,10 @@
 .admin-mail-read-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1.25rem;
   border-bottom: 1px solid var(--admin-mail-border);
   position: sticky;
   top: 0;
@@ -448,21 +531,43 @@
 
 .admin-mail-back {
   font-size: 0.8125rem;
-  background: var(--admin-mail-warm);
+  background: var(--admin-mail-panel);
   border: 1px solid var(--admin-mail-border);
-  border-radius: 0.4rem;
+  border-radius: var(--admin-mail-r);
   padding: 0.35rem 0.6rem;
   cursor: pointer;
   width: 100%;
 }
 
+.admin-mail-read-toolbar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .admin-mail-read-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-mail-read-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
 .admin-mail-read-subject {
   margin: 0;
-  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   flex: 1;
-  min-width: min(100%, 12rem);
+  min-width: 0;
 }
 
 .admin-mail-read-subject--empty {
@@ -474,23 +579,38 @@
 .admin-mail-read-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.35rem;
   justify-content: flex-end;
+  flex-shrink: 0;
 }
 
 .admin-mail-action {
-  font-size: 0.8125rem;
+  font-family: var(--font-label-md);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   border: 1px solid var(--admin-mail-border);
-  background: #fff;
-  border-radius: 999px;
-  padding: 0.4rem 0.85rem;
+  background: var(--admin-mail-panel);
+  border-radius: var(--admin-mail-r);
+  padding: 0.5rem 0.75rem;
   cursor: pointer;
-  font-weight: 500;
+  line-height: 1.2;
+  color: var(--admin-mail-text);
+}
+
+.admin-mail-action.is-ghost:hover {
+  border-color: var(--admin-mail-muted);
 }
 
 .admin-mail-action.is-primary {
-  background: var(--admin-mail-warm-active);
-  border-color: transparent;
+  background: var(--admin-mail-accent);
+  border-color: var(--admin-mail-accent);
+  color: #fff;
+}
+
+.admin-mail-action.is-primary:hover {
+  filter: brightness(1.06);
 }
 
 .admin-mail-read-sender {
@@ -569,7 +689,8 @@
   max-width: 52rem;
   max-height: min(92dvh, 52rem);
   background: #fff;
-  border-radius: 0.75rem 0.75rem 0 0;
+  border-radius: var(--admin-mail-r) var(--admin-mail-r) 0 0;
+  border: 1px solid var(--admin-mail-border);
   display: flex;
   flex-direction: column;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
@@ -577,7 +698,7 @@
 
 @media (min-width: 768px) {
   .admin-mail-compose {
-    border-radius: 0.75rem;
+    border-radius: var(--admin-mail-r);
   }
 }
 
@@ -639,8 +760,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  background: var(--admin-mail-warm);
-  border-radius: 999px;
+  background: var(--admin-mail-well);
+  border-radius: var(--admin-mail-r);
   padding: 0.15rem 0.5rem;
   font-size: 0.75rem;
 }
@@ -714,7 +835,7 @@
 }
 
 .admin-mail-editor-toolbar button[aria-pressed="true"] {
-  background: var(--admin-mail-warm);
+  background: var(--admin-mail-well);
 }
 
 .admin-mail-editor-prose {
