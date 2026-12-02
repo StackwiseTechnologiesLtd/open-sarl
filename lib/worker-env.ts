@@ -9,3 +9,10 @@ export function workerEnvString(key: string): string | undefined {
   if (typeof fromProcess === "string" && fromProcess.trim()) return fromProcess.trim();
   return undefined;
 }
+
+export function workerEnvIsDevelopment(): boolean {
+  const nodeEnv = workerEnvString("NODE_ENV");
+  if (nodeEnv === "development" || nodeEnv === "test") return true;
+  if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") return true;
+  return false;
+}

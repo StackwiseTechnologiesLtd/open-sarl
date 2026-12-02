@@ -28,6 +28,10 @@ export async function getMailMessage(id: string): Promise<MailMessage | null> {
   return null;
 }
 
+function warnNoMailStore(action: string): void {
+  console.error(`[mail-store] ${action}: no D1 binding and file store unavailable`);
+}
+
 export async function upsertMailMessage(message: MailMessage): Promise<void> {
   const db = await resolveMailDb();
   if (db) {
@@ -35,7 +39,12 @@ export async function upsertMailMessage(message: MailMessage): Promise<void> {
     await d1.d1UpsertMessage(db, message);
     return;
   }
-  if (canUseFileStore()) await file.fileUpsertMessage(message);
+  if (canUseFileStore()) {
+    await file.fileUpsertMessage(message);
+    return;
+  }
+  warnNoMailStore("upsertMailMessage");
+  throw new Error("mail_store_unavailable");
 }
 
 export async function patchMailMessage(

@@ -6,6 +6,6 @@
   "workers_dev": false,
   "preview_urls": false,
   "vars": {
-    "MAIL_INGEST_URL": "https://www.opensarl.com/api/mail/ingest"
+    "MAIL_INGEST_URL": "https://opensarl.com/api/mail/ingest"
   }
 }

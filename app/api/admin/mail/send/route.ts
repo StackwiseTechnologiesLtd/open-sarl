@@ -58,8 +58,16 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
     sentByAdmin: contactEmail,
   };
-  await upsertMailMessage(message);
-  await recordMailAudit("message_sent", { messageId: id, detail: to.join(", ") });
+  try {
+    await upsertMailMessage(message);
+    await recordMailAudit("message_sent", { messageId: id, detail: to.join(", ") });
+  } catch (err) {
+    console.error("[admin/mail/send] store failed after delivery", err);
+    return NextResponse.json(
+      { error: "stored_after_send_failed", messageId: id, delivered: true },
+      { status: 500 },
+    );
+  }
 
   return NextResponse.json({ ok: true, message });
 }

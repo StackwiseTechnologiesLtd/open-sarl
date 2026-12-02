@@ -1,5 +1,6 @@
 import { sendViaCloudflareEmail } from "@/lib/mail/cloudflare-email";
 import { contactEmail } from "@/lib/site";
+import { workerEnvString } from "@/lib/worker-env";
 
 export type OutboundMail = {
   to: string[];
@@ -12,7 +13,11 @@ export type OutboundMail = {
 };
 
 function mailFrom(): string {
-  return process.env.MAIL_FROM?.trim() || process.env.CONTACT_EMAIL_FROM?.trim() || `OPEN SARL <${contactEmail}>`;
+  return (
+    workerEnvString("MAIL_FROM") ||
+    workerEnvString("CONTACT_EMAIL_FROM") ||
+    `OPEN SARL <${contactEmail}>`
+  );
 }
 
 export async function sendOutboundMail(payload: OutboundMail): Promise<boolean> {

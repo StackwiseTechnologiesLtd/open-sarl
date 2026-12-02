@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
 import { ingestInboundMail } from "@/lib/mail/ingest";
+import { workerEnvIsDevelopment, workerEnvString } from "@/lib/worker-env";
 
 function ingestAuthorized(request: Request): boolean {
-  const secret = process.env.MAIL_INGEST_SECRET?.trim();
-  if (!secret) return process.env.NODE_ENV === "development";
+  const secret = workerEnvString("MAIL_INGEST_SECRET");
+  if (!secret) return workerEnvIsDevelopment();
   const header = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim();
   return header === secret;
 }
 
 export async function POST(request: Request) {
   if (!ingestAuthorized(request)) {
+    const hasServerSecret = Boolean(workerEnvString("MAIL_INGEST_SECRET"));
+    console.error("[mail/ingest] unauthorized", { hasServerSecret });
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 

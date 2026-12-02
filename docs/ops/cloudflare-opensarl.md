@@ -115,6 +115,8 @@ Local dev: `npm run mail:seed-dev` while `npm run dev:vinext` is running (uses `
 
 Outbound compose, contact form, and admin OTP use **Cloudflare Email Sending** (`send_email` / `EMAIL` binding). Smoke send: `npm run mail:smoke-send`.
 
+**Troubleshooting empty inbox/sent:** production mail lives in remote D1 (`npm run mail:d1-count`). Inbound mail requires `open-sarl-mail` → `POST /api/mail/ingest` with matching `MAIL_INGEST_SECRET` on both Workers (the ingest route reads secrets via `workerEnvString`, not only `process.env`). After changing ingest or store code, `npm run deploy:vinext` and `npm run deploy:mail-worker`.
+
 ## Smoke test after deploy
 
 1. https://opensarl.com/fr and https://www.opensarl.com/fr
