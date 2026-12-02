@@ -16,7 +16,7 @@ export function MailChipInput({
   onChange: (next: string) => void;
   placeholder?: string;
   autoFocus?: boolean;
-  layout?: "stacked" | "inline";
+  layout?: "stacked" | "inline" | "icloud";
 }) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -76,9 +76,9 @@ export function MailChipInput({
     </div>
   );
 
-  if (layout === "inline") {
+  if (layout === "inline" || layout === "icloud") {
     return (
-      <div className="admin-mail-compose-row">
+      <div className={`admin-mail-compose-row${layout === "icloud" ? " admin-mail-compose-row--icloud" : ""}`}>
         <span className="admin-mail-compose-row-label" id={`${id}-label`}>
           {label}
         </span>
