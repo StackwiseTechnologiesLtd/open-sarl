@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AdminTopBar } from "@/components/admin/admin-top-bar";
+import { AdminSignOutButton } from "@/components/admin-sign-out-button";
 import { MailComposeDialog } from "@/components/admin/mail/mail-compose-dialog";
 import { adminLoginPath } from "@/lib/admin-routes";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -26,8 +27,24 @@ function formatWhen(iso: string, locale: Locale): string {
   }
 }
 
+function formatListTime(iso: string, locale: Locale): string {
+  try {
+    return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date(iso));
+  } catch {
+    return iso;
+  }
+}
+
 function senderLabel(m: MailMessage): string {
   return m.direction === "in" ? m.from : m.to[0] ?? contactEmail;
+}
+
+function displayNameFromEmail(address: string): string {
+  const local = address.split("@")[0] ?? address;
+  return local.replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -145,12 +162,20 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
     );
   }, [items, query]);
 
-  function openCompose(reply?: MailMessage) {
-    if (reply) {
+  const folderLabel = copy.folders[folder === "unread" ? "unread" : folder];
+  const folderCount = counts?.[folder === "unread" ? "unread" : folder] ?? filteredItems.length;
+
+  function openCompose(mode: "new" | "reply" | "forward", source?: MailMessage) {
+    if (mode === "reply" && source) {
       setReplyContext({
-        to: reply.from,
-        subject: reply.subject.startsWith("Re:") ? reply.subject : `Re: ${reply.subject}`,
-        html: `<p><br></p><blockquote>${reply.html || reply.text}</blockquote>`,
+        to: source.from,
+        subject: source.subject.startsWith("Re:") ? source.subject : `Re: ${source.subject}`,
+        html: `<p><br></p><blockquote>${source.html || source.text}</blockquote>`,
+      });
+    } else if (mode === "forward" && source) {
+      setReplyContext({
+        subject: source.subject.startsWith("Fwd:") ? source.subject : `Fwd: ${source.subject}`,
+        html: `<p><br></p><blockquote>${source.html || source.text}</blockquote>`,
       });
     } else {
       setReplyContext({});
@@ -189,23 +214,12 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
 
   return (
     <div className="admin-mail-shell">
-      <AdminTopBar locale={locale} dict={dict} mailCopy={copy} active="mail" />
-
-      <div className="admin-mail-toolbar">
-        <button type="button" className="admin-mail-primary-btn" onClick={() => openCompose()}>
-          {copy.compose}
-        </button>
-        <input
-          type="search"
-          className="admin-mail-search"
-          placeholder={copy.searchPlaceholder}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </div>
-
-      <div className="admin-mail-grid" data-mobile-pane={mobilePane}>
-        <aside className="admin-mail-folders" aria-label={copy.title}>
+      <div className="admin-mail-app" data-mobile-pane={mobilePane}>
+        <aside className="admin-mail-rail" aria-label={copy.title}>
+          <AdminTopBar locale={locale} dict={dict} mailCopy={copy} active="mail" layout="rail" />
+          <button type="button" className="admin-mail-compose-btn" onClick={() => openCompose("new")}>
+            {copy.compose}
+          </button>
           <FolderNav
             copy={copy}
             folder={folder}
@@ -216,15 +230,34 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               setMobilePane("list");
             }}
           />
+          <div className="admin-mail-rail-foot">
+            <AdminSignOutButton locale={locale} dict={dict} className="admin-mail-rail-signout" />
+          </div>
         </aside>
 
         <section className="admin-mail-list" aria-labelledby="admin-mail-list-heading">
-          <div className="admin-mail-list-head">
-            <h2 id="admin-mail-list-heading">{copy.folders[folder === "unread" ? "unread" : folder]}</h2>
-            <button type="button" className="admin-mail-back lg:hidden" onClick={() => setMobilePane("folders")}>
-              {copy.backFolders}
-            </button>
-          </div>
+          <header className="admin-mail-list-header">
+            <div className="admin-mail-list-title-row">
+              <div className="admin-mail-list-title-group">
+                <h2 id="admin-mail-list-heading">{folderLabel}</h2>
+                <span className="admin-mail-count-badge" aria-label={`${folderCount}`}>
+                  {folderCount}
+                </span>
+              </div>
+              <button type="button" className="admin-mail-back lg:hidden" onClick={() => setMobilePane("folders")}>
+                {copy.backFolders}
+              </button>
+            </div>
+            <label className="admin-mail-filter">
+              <span className="sr-only">{copy.filter}</span>
+              <input
+                type="search"
+                placeholder={copy.searchPlaceholder}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+          </header>
           {loadError ? <p className="admin-mail-error">{copy.loadError}</p> : null}
           <ul className="admin-mail-list-items">
             {filteredItems.length === 0 ? (
@@ -240,10 +273,20 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                       setMobilePane("read");
                     }}
                   >
-                    <span className="admin-mail-list-from">{senderLabel(m)}</span>
-                    <span className="admin-mail-list-subject">{m.subject}</span>
-                    <span className="admin-mail-list-snippet">{m.snippet}</span>
-                    <time dateTime={m.createdAt}>{formatWhen(m.createdAt, locale)}</time>
+                    <span className="admin-mail-list-avatar" aria-hidden="true">
+                      {displayNameFromEmail(senderLabel(m)).slice(0, 1)}
+                    </span>
+                    <span className="admin-mail-list-main">
+                      <span className="admin-mail-list-top">
+                        <span className="admin-mail-list-from">
+                          {!m.isRead ? <span className="admin-mail-unread-dot" aria-hidden="true" /> : null}
+                          {displayNameFromEmail(senderLabel(m))}
+                        </span>
+                        <time dateTime={m.createdAt}>{formatListTime(m.createdAt, locale)}</time>
+                      </span>
+                      <span className="admin-mail-list-subject">{m.subject}</span>
+                      <span className="admin-mail-list-snippet">{m.snippet}</span>
+                    </span>
                   </button>
                 </li>
               ))
@@ -252,41 +295,46 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
         </section>
 
         <article className="admin-mail-read" aria-labelledby="admin-mail-read-heading">
-          <div className="admin-mail-read-head">
+          <header className="admin-mail-read-top">
             <button type="button" className="admin-mail-back lg:hidden" onClick={() => setMobilePane("list")}>
               {copy.backList}
             </button>
-            {selectedId && selected ? (
-              <div className="admin-mail-read-actions">
-                <button type="button" onClick={() => openCompose(selected)}>
-                  {copy.reply}
-                </button>
-                <button type="button" onClick={() => void archiveMessage()}>
-                  {copy.archive}
-                </button>
-              </div>
-            ) : null}
-          </div>
+            {selected ? (
+              <>
+                <h2 id="admin-mail-read-heading" className="admin-mail-read-subject">
+                  {selected.subject}
+                </h2>
+                <div className="admin-mail-read-actions">
+                  <button type="button" className="admin-mail-action" onClick={() => openCompose("forward", selected)}>
+                    {copy.forward}
+                  </button>
+                  <button type="button" className="admin-mail-action" onClick={() => openCompose("reply", selected)}>
+                    {copy.reply}
+                  </button>
+                  <button type="button" className="admin-mail-action is-primary" onClick={() => void archiveMessage()}>
+                    {copy.markDone}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <h2 id="admin-mail-read-heading" className="admin-mail-read-subject admin-mail-read-subject--empty">
+                {copy.selectMessage}
+              </h2>
+            )}
+          </header>
           {selected ? (
             <>
-              <header className="admin-mail-read-meta">
-                <h2 id="admin-mail-read-heading">{selected.subject}</h2>
-                <p>
-                  <strong>{copy.from}</strong> {selected.from}
-                </p>
-                <p>
-                  <strong>{copy.to}</strong> {selected.to.join(", ")}
-                </p>
+              <div className="admin-mail-read-sender">
+                <strong>{displayNameFromEmail(selected.from)}</strong>
+                <span className="admin-mail-read-email">&lt;{selected.from}&gt;</span>
                 <time dateTime={selected.createdAt}>{formatWhen(selected.createdAt, locale)}</time>
-              </header>
+              </div>
               <div
                 className="admin-mail-read-body"
                 dangerouslySetInnerHTML={{ __html: selected.html || `<p>${selected.text}</p>` }}
               />
             </>
-          ) : (
-            <p className="admin-mail-empty">{copy.selectMessage}</p>
-          )}
+          ) : null}
         </article>
       </div>
 
@@ -319,7 +367,7 @@ function FolderNav({
   onSelect: (f: MailFolder) => void;
 }) {
   return (
-    <nav>
+    <nav className="admin-mail-folder-nav">
       <ul className="admin-mail-folder-list">
         {mailFolders.map((f) => (
           <li key={f}>
