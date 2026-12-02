@@ -113,7 +113,9 @@ npm run deploy:mail-worker
 
 Local dev: `npm run mail:seed-dev` while `npm run dev:vinext` is running (uses `.data/mail/` or local D1).
 
-Outbound compose, contact form, and admin OTP use **Cloudflare Email Sending** (`send_email` / `EMAIL` binding). Smoke send: `npm run mail:smoke-send`.
+Outbound compose, contact form, and admin OTP use **Cloudflare Email Sending** (`send_email` / `EMAIL` binding). Vinext deploy must declare `EMAIL: bindings.sendEmail()` in `cloudflare.config.ts` (not only `wrangler.jsonc`). Smoke send: `npm run mail:smoke-send`.
+
+**Workers Free / plan limits:** on accounts without arbitrary-recipient Email Sending, outbound only succeeds for [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#destination-addresses) (API error `recipient_plan_restricted` / Worker `E_RECIPIENT_PLAN_RESTRICTED`). Verify admin Gmail addresses under **Email Service → Email Routing → Destination addresses** before testing OTP to `deancin@gmail.com` or `tshikombadaniel@gmail.com`. Workers Paid allows sending to any recipient once `opensarl.com` is onboarded for Email Sending.
 
 **Troubleshooting empty inbox/sent:** production mail lives in remote D1 (`npm run mail:d1-count`). Inbound mail requires `open-sarl-mail` → `POST /api/mail/ingest` with matching `MAIL_INGEST_SECRET` on both Workers (the ingest route reads secrets via `workerEnvString`, not only `process.env`). After changing ingest or store code, `npm run deploy:vinext` and `npm run deploy:mail-worker`.
 
