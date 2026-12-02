@@ -1048,6 +1048,10 @@
   white-space: nowrap;
 }
 
+.admin-mail-compose-fields--icloud .admin-mail-chip-remove {
+  color: color-mix(in srgb, var(--compose-send) 55%, var(--admin-mail-muted));
+}
+
 .admin-mail-chip-remove {
   border: none;
   background: none;
