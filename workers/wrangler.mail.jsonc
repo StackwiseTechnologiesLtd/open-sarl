@@ -5,6 +5,13 @@
   "compatibility_date": "2026-11-30",
   "workers_dev": false,
   "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "MAIL_DB",
+      "database_name": "open-sarl-mail",
+      "database_id": "36fd7df3-3a67-48cd-8eb5-eb46371df5e9"
+    }
+  ],
   "vars": {
     "MAIL_INGEST_URL": "https://opensarl.com/api/mail/ingest"
   }
