@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { parseAddressList } from "@/lib/mail/addresses";
 
 export function MailChipInput({
@@ -8,15 +8,21 @@ export function MailChipInput({
   value,
   onChange,
   placeholder,
+  autoFocus,
+  layout = "stacked",
 }: {
   label: string;
   value: string;
   onChange: (next: string) => void;
   placeholder?: string;
+  autoFocus?: boolean;
+  layout?: "stacked" | "inline";
 }) {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState("");
   const chips = parseAddressList(value);
+  const pendingLooksInvalid = Boolean(draft.trim()) && parseAddressList(draft).length === 0;
 
   function commitDraft() {
     const extra = parseAddressList(draft);
@@ -29,34 +35,64 @@ export function MailChipInput({
   function removeChip(email: string) {
     const next = chips.filter((c) => c !== email).join(", ");
     onChange(next);
+    inputRef.current?.focus();
+  }
+
+  const field = (
+    <div
+      className={`admin-mail-chip-wrap${pendingLooksInvalid ? " is-invalid" : ""}`}
+      onClick={() => inputRef.current?.focus()}
+    >
+      {chips.map((email) => (
+        <span key={email} className="admin-mail-chip">
+          <span className="admin-mail-chip-label">{email}</span>
+          <button type="button" className="admin-mail-chip-remove" aria-label={`Remove ${email}`} onClick={() => removeChip(email)}>
+            ×
+          </button>
+        </span>
+      ))}
+      <input
+        ref={inputRef}
+        id={id}
+        autoFocus={autoFocus}
+        value={draft}
+        placeholder={chips.length ? "" : placeholder}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commitDraft}
+        onKeyDown={(e) => {
+          if (e.key === "Backspace" && !draft && chips.length) {
+            removeChip(chips[chips.length - 1]!);
+            return;
+          }
+          if (e.key === "Enter" || e.key === ",") {
+            e.preventDefault();
+            commitDraft();
+          }
+        }}
+        enterKeyHint="done"
+        autoComplete="email"
+        inputMode="email"
+      />
+    </div>
+  );
+
+  if (layout === "inline") {
+    return (
+      <div className="admin-mail-compose-row">
+        <span className="admin-mail-compose-row-label" id={`${id}-label`}>
+          {label}
+        </span>
+        <div className="admin-mail-compose-row-field" aria-labelledby={`${id}-label`}>
+          {field}
+        </div>
+      </div>
+    );
   }
 
   return (
     <div className="admin-mail-chip-field">
       <label htmlFor={id}>{label}</label>
-      <div className="admin-mail-chip-wrap">
-        {chips.map((email) => (
-          <span key={email} className="admin-mail-chip">
-            {email}
-            <button type="button" aria-label={`Remove ${email}`} onClick={() => removeChip(email)}>
-              ×
-            </button>
-          </span>
-        ))}
-        <input
-          id={id}
-          value={draft}
-          placeholder={chips.length ? "" : placeholder}
-          onChange={(e) => setDraft(e.target.value)}
-          onBlur={commitDraft}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === ",") {
-              e.preventDefault();
-              commitDraft();
-            }
-          }}
-        />
-      </div>
+      {field}
     </div>
   );
 }
