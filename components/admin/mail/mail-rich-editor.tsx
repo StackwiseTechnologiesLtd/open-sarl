@@ -1,89 +1,66 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { useEditor, EditorContent } from "@tiptap/react";
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from "react";
+import { useEditor, EditorContent, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Underline from "@tiptap/extension-underline";
 import Placeholder from "@tiptap/extension-placeholder";
 import type { MailUiCopy } from "@/lib/mail/ui-copy";
 
-export function MailRichEditor({
+const MailEditorContext = createContext<Editor | null>(null);
+
+function useMailEditor(): Editor | null {
+  return useContext(MailEditorContext);
+}
+
+function MailEditorToolbar({
   copy,
-  html,
-  onChange,
-  showToolbar = false,
-  toolbarClassName,
+  className,
+  onLinkOpenChange,
 }: {
   copy: MailUiCopy;
-  html: string;
-  onChange: (next: string) => void;
-  showToolbar?: boolean;
-  toolbarClassName?: string;
+  className?: string;
+  onLinkOpenChange?: (open: boolean) => void;
 }) {
+  const editor = useMailEditor();
   const linkFieldId = useId();
   const [linkOpen, setLinkOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState("https://");
 
-  const editor = useEditor({
-    immediatelyRender: false,
-    extensions: [
-      StarterKit.configure({ heading: { levels: [2, 3] } }),
-      Underline,
-      Link.configure({ openOnClick: false }),
-      Placeholder.configure({ placeholder: copy.composeBodyPlaceholder }),
-    ],
-    content: html,
-    editorProps: {
-      attributes: {
-        class: "admin-mail-editor-prose",
-      },
-    },
-    onUpdate: ({ editor: ed }) => {
-      onChange(ed.getHTML());
-    },
-  });
-
-  useEffect(() => {
-    if (!editor) return;
-    const current = editor.getHTML();
-    if (html !== current) {
-      editor.commands.setContent(html, { emitUpdate: false });
-    }
-  }, [editor, html]);
-
   if (!editor) return null;
 
+  function setLinkPanel(open: boolean) {
+    setLinkOpen(open);
+    onLinkOpenChange?.(open);
+  }
+
   function openLinkEditor() {
-    const prev = editor!.getAttributes("link").href as string | undefined;
+    const prev = editor.getAttributes("link").href as string | undefined;
     setLinkUrl(prev ?? "https://");
-    setLinkOpen(true);
+    setLinkPanel(true);
   }
 
   function applyLink() {
     const url = linkUrl.trim();
     if (!url) {
-      editor!.chain().focus().extendMarkRange("link").unsetLink().run();
+      editor.chain().focus().extendMarkRange("link").unsetLink().run();
     } else {
       const href = /^https?:\/\//i.test(url) ? url : `https://${url}`;
-      editor!.chain().focus().extendMarkRange("link").setLink({ href }).run();
+      editor.chain().focus().extendMarkRange("link").setLink({ href }).run();
     }
-    setLinkOpen(false);
-    editor!.chain().focus().run();
+    setLinkPanel(false);
+    editor.chain().focus().run();
   }
 
   function removeLink() {
-    editor!.chain().focus().extendMarkRange("link").unsetLink().run();
-    setLinkOpen(false);
+    editor.chain().focus().extendMarkRange("link").unsetLink().run();
+    setLinkPanel(false);
   }
 
-  const toolbar = (
+  return (
     <>
-      <div
-        className={toolbarClassName ?? "admin-mail-editor-toolbar"}
-        role="toolbar"
-        aria-label={copy.editorToolbar}
-      >
+      <div className={className ?? "admin-mail-editor-toolbar"} role="toolbar" aria-label={copy.editorToolbar}>
         <button
           type="button"
           className="admin-mail-editor-tool"
@@ -168,7 +145,7 @@ export function MailRichEditor({
               }
               if (e.key === "Escape") {
                 e.preventDefault();
-                setLinkOpen(false);
+                setLinkPanel(false);
               }
             }}
           />
@@ -182,11 +159,82 @@ export function MailRichEditor({
       ) : null}
     </>
   );
+}
+
+export function MailRichEditor({
+  copy,
+  html,
+  onChange,
+  showToolbar = false,
+  toolbarClassName,
+  composeFields,
+  onEditorReady,
+}: {
+  copy: MailUiCopy;
+  html: string;
+  onChange: (next: string) => void;
+  showToolbar?: boolean;
+  toolbarClassName?: string;
+  composeFields?: ReactNode;
+  onEditorReady?: (editor: Editor) => void;
+}) {
+  const editor = useEditor({
+    immediatelyRender: false,
+    extensions: [
+      StarterKit.configure({ heading: { levels: [2, 3] } }),
+      Underline,
+      Link.configure({ openOnClick: false }),
+      Placeholder.configure({ placeholder: copy.composeBodyPlaceholder }),
+    ],
+    content: html,
+    editorProps: {
+      attributes: {
+        class: "admin-mail-editor-prose",
+      },
+    },
+    onUpdate: ({ editor: ed }) => {
+      onChange(ed.getHTML());
+    },
+  });
+
+  useEffect(() => {
+    if (editor) onEditorReady?.(editor);
+  }, [editor, onEditorReady]);
+
+  useEffect(() => {
+    if (!editor) return;
+    const current = editor.getHTML();
+    if (html !== current) {
+      editor.commands.setContent(html, { emitUpdate: false });
+    }
+  }, [editor, html]);
+
+  if (!editor) return null;
+
+  const isCompose = Boolean(composeFields);
 
   return (
-    <div className="admin-mail-editor">
-      {showToolbar ? toolbar : null}
-      <EditorContent editor={editor} />
-    </div>
+    <MailEditorContext.Provider value={editor}>
+      <div className={`admin-mail-editor${isCompose ? " admin-mail-editor--compose" : ""}`}>
+        {isCompose ? (
+          <>
+            {showToolbar ? (
+              <div className="admin-mail-compose-format-dock">
+                <MailEditorToolbar copy={copy} className="admin-mail-editor-toolbar admin-mail-editor-toolbar--chrome" />
+              </div>
+            ) : null}
+            {composeFields}
+            <div className="admin-mail-compose-editor-scroll">
+              <EditorContent editor={editor} />
+            </div>
+          </>
+        ) : (
+          <>
+            {showToolbar ? <MailEditorToolbar copy={copy} className={toolbarClassName} /> : null}
+            <EditorContent editor={editor} />
+          </>
+        )}
+      </div>
+    </MailEditorContext.Provider>
   );
 }

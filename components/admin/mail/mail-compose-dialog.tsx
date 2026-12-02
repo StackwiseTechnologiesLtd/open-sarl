@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Editor } from "@tiptap/react";
 import { MailChipInput } from "@/components/admin/mail/mail-chip-input";
 import { MailRichEditor } from "@/components/admin/mail/mail-rich-editor";
 import { validateComposeFields, type ComposeValidationError } from "@/lib/mail/compose-validate";
@@ -43,6 +44,7 @@ export function MailComposeDialog({
   templates: MailTemplate[];
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const [editor, setEditor] = useState<Editor | null>(null);
   const [to, setTo] = useState(replyTo ?? "");
   const [cc, setCc] = useState("");
   const [bcc, setBcc] = useState("");
@@ -54,11 +56,30 @@ export function MailComposeDialog({
   const [moreOpen, setMoreOpen] = useState(false);
   const [formatOpen, setFormatOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [canUndo, setCanUndo] = useState(false);
+  const [canRedo, setCanRedo] = useState(false);
 
   const sigs = useMemo(() => templates.filter((t) => t.kind === "signature"), [templates]);
   const tpls = useMemo(() => templates.filter((t) => t.kind === "template"), [templates]);
 
   const canSend = useMemo(() => validateComposeFields(to, subject, html) === null, [to, subject, html]);
+
+  const onEditorReady = useCallback((ed: Editor) => {
+    setEditor(ed);
+  }, []);
+
+  useEffect(() => {
+    if (!editor) return;
+    const syncHistory = () => {
+      setCanUndo(editor.can().undo());
+      setCanRedo(editor.can().redo());
+    };
+    syncHistory();
+    editor.on("transaction", syncHistory);
+    return () => {
+      editor.off("transaction", syncHistory);
+    };
+  }, [editor]);
 
   const send = useCallback(async () => {
     const localErr = validateComposeFields(to, subject, html);
@@ -117,6 +138,59 @@ export function MailComposeDialog({
     setMoreOpen(false);
   }
 
+  function runUndo() {
+    editor?.chain().focus().undo().run();
+  }
+
+  function runRedo() {
+    editor?.chain().focus().redo().run();
+  }
+
+  const composeFields = (
+    <div className="admin-mail-compose-fields admin-mail-compose-fields--icloud">
+      <MailChipInput
+        label={`${copy.to}:`}
+        value={to}
+        onChange={setTo}
+        placeholder="name@example.com"
+        autoFocus={!replyTo}
+        layout="icloud"
+      />
+
+      <div className="admin-mail-compose-meta-row">
+        <button
+          type="button"
+          className={`admin-mail-compose-meta-toggle${showCc ? " is-active" : ""}`}
+          onClick={() => setShowCc((v) => !v)}
+        >
+          {copy.showCcBcc}
+        </button>
+        <span className="admin-mail-compose-meta-sep" aria-hidden="true">
+          ,
+        </span>
+        <span className="admin-mail-compose-meta-from-label">{copy.from}:</span>
+        <span className="admin-mail-compose-meta-from">{fromDisplay}</span>
+      </div>
+
+      {showCc ? (
+        <>
+          <MailChipInput label={`${copy.cc}:`} value={cc} onChange={setCc} layout="icloud" />
+          <MailChipInput label={`${copy.bcc}:`} value={bcc} onChange={setBcc} layout="icloud" />
+        </>
+      ) : null}
+
+      <label className="admin-mail-compose-row admin-mail-compose-row--icloud admin-mail-compose-row--subject">
+        <span className="admin-mail-compose-row-label">{copy.subject}:</span>
+        <input
+          className="admin-mail-compose-subject-input"
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+          enterKeyHint="next"
+        />
+      </label>
+    </div>
+  );
+
   if (!open) return null;
 
   return (
@@ -155,25 +229,51 @@ export function MailComposeDialog({
               aria-label={expanded ? copy.composeCollapse : copy.composeExpand}
             >
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                {expanded ? (
-                  <path
-                    d="M5 9H3V3h6v2M9 5v6H5V9"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.25"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                ) : (
-                  <path
-                    d="M4 10V6h4V4h4v6H6v2H4zM4 4V2h2"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.25"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                )}
+                <path
+                  d={expanded ? "M4.5 4.5h5v5M9.5 4.5v5h-5" : "M2 7.5h4V3.5h6v6H9v4H2V7.5z"}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <span className="admin-mail-compose-chrome-divider" aria-hidden="true" />
+            <button
+              type="button"
+              className="admin-mail-compose-icon"
+              disabled={!canUndo}
+              aria-label="Undo"
+              onClick={runUndo}
+            >
+              <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
+                <path
+                  d="M4 5.5H9.5a3 3 0 1 1 0 6H7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                />
+                <path d="M6 3.5 4 5.5l2 2" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="admin-mail-compose-icon"
+              disabled={!canRedo}
+              aria-label="Redo"
+              onClick={runRedo}
+            >
+              <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
+                <path
+                  d="M11 5.5H5.5a3 3 0 1 0 0 6H7.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                />
+                <path d="M9 3.5 11 5.5 9 7.5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
               </svg>
             </button>
           </div>
@@ -218,48 +318,72 @@ export function MailComposeDialog({
                 onClick={() => setMoreOpen((v) => !v)}
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M3 4h10M3 8h10M3 12h10" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+                  <path
+                    d="M5 4.5 8.5 8 12 4.5M5 11.5 8.5 8 12 11.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
               {moreOpen ? (
-                <ul className="admin-mail-compose-more-menu" role="menu">
-                  {tpls.map((t) => (
-                    <li key={t.id} role="none">
-                      <button type="button" role="menuitem" onClick={() => applyTemplate(t)}>
-                        {t.title}
-                      </button>
-                    </li>
-                  ))}
-                  {sigs.map((t) => (
-                    <li key={t.id} role="none">
-                      <button type="button" role="menuitem" onClick={() => applyTemplate(t)}>
-                        {t.title}
-                      </button>
-                    </li>
-                  ))}
-                  <li className="admin-mail-compose-more-hint" role="none">
-                    {copy.attachSoon}
-                  </li>
-                </ul>
+                <div className="admin-mail-compose-more-menu" role="menu">
+                  {tpls.length ? (
+                    <>
+                      <p className="admin-mail-compose-more-heading">{copy.templates}</p>
+                      <ul>
+                        {tpls.map((t) => (
+                          <li key={t.id} role="none">
+                            <button type="button" role="menuitem" onClick={() => applyTemplate(t)}>
+                              {t.title}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : null}
+                  {sigs.length ? (
+                    <>
+                      <p className="admin-mail-compose-more-heading">{copy.signatures}</p>
+                      <ul>
+                        {sigs.map((t) => (
+                          <li key={t.id} role="none">
+                            <button type="button" role="menuitem" onClick={() => applyTemplate(t)}>
+                              {t.title}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : null}
+                  <p className="admin-mail-compose-more-hint">{copy.attachSoon}</p>
+                </div>
               ) : null}
             </div>
             <button
               type="button"
-              className="admin-mail-compose-send"
+              className={`admin-mail-compose-send${sending ? " is-sending" : ""}`}
               disabled={sending || !canSend}
               aria-label={sending ? copy.sending : copy.send}
+              title={copy.sendShortcut}
               onClick={() => void send()}
             >
-              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <path
-                  d="M9 15V4M9 4 5 8M9 4l4 4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              {sending ? (
+                <span className="admin-mail-compose-send-spinner" aria-hidden="true" />
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path
+                    d="M9 15V4M9 4 5 8M9 4l4 4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
             </button>
           </div>
         </header>
@@ -270,48 +394,14 @@ export function MailComposeDialog({
           </p>
         ) : null}
 
-        <div className="admin-mail-compose-fields admin-mail-compose-fields--icloud">
-          <MailChipInput
-            label={`${copy.to}:`}
-            value={to}
-            onChange={setTo}
-            placeholder="name@example.com"
-            autoFocus={!replyTo}
-            layout="icloud"
-          />
-
-          {showCc ? (
-            <>
-              <MailChipInput label={`${copy.cc}:`} value={cc} onChange={setCc} layout="icloud" />
-              <MailChipInput label={`${copy.bcc}:`} value={bcc} onChange={setBcc} layout="icloud" />
-            </>
-          ) : null}
-
-          <div className="admin-mail-compose-meta-row">
-            <button type="button" className="admin-mail-compose-meta-toggle" onClick={() => setShowCc((v) => !v)}>
-              {showCc ? copy.showCcBcc : copy.ccBccFrom}
-            </button>
-            <span className="admin-mail-compose-meta-from">{fromDisplay}</span>
-          </div>
-
-          <label className="admin-mail-compose-row admin-mail-compose-row--icloud">
-            <span className="admin-mail-compose-row-label">{copy.subject}:</span>
-            <input
-              className="admin-mail-compose-subject-input"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              enterKeyHint="next"
-            />
-          </label>
-        </div>
-
-        <div className="admin-mail-compose-body">
+        <div className="admin-mail-compose-main">
           <MailRichEditor
             copy={copy}
             html={html}
             onChange={setHtml}
             showToolbar={formatOpen}
-            toolbarClassName="admin-mail-editor-toolbar admin-mail-editor-toolbar--chrome"
+            composeFields={composeFields}
+            onEditorReady={onEditorReady}
           />
         </div>
       </div>

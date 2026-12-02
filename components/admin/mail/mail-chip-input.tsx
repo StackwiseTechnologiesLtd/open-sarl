@@ -3,6 +3,11 @@
 import { useId, useRef, useState } from "react";
 import { parseAddressList } from "@/lib/mail/addresses";
 
+function formatChipLabel(email: string): string {
+  const local = email.split("@")[0] ?? email;
+  return local.replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function MailChipInput({
   label,
   value,
@@ -44,8 +49,8 @@ export function MailChipInput({
       onClick={() => inputRef.current?.focus()}
     >
       {chips.map((email) => (
-        <span key={email} className="admin-mail-chip">
-          <span className="admin-mail-chip-label">{email}</span>
+        <span key={email} className="admin-mail-chip" title={email}>
+          <span className="admin-mail-chip-label">{formatChipLabel(email)}</span>
           <button type="button" className="admin-mail-chip-remove" aria-label={`Remove ${email}`} onClick={() => removeChip(email)}>
             ×
           </button>
