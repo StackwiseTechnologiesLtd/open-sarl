@@ -296,34 +296,32 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               {copy.backList}
             </button>
             {selected ? (
-              <div className="admin-mail-read-toolbar">
-                <h2 id="admin-mail-read-heading" className="admin-mail-read-subject">
-                  {selected.subject}
-                </h2>
-                <div className="admin-mail-read-actions">
-                  <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", selected)}>
-                    {copy.forward}
-                  </button>
-                  <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", selected)}>
-                    {copy.reply}
-                  </button>
-                  <button type="button" className="admin-mail-action is-primary" onClick={() => void archiveMessage()}>
-                    {copy.markDone}
-                  </button>
-                </div>
+              <div className="admin-mail-read-actions">
+                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", selected)}>
+                  {copy.forward}
+                </button>
+                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", selected)}>
+                  {copy.reply}
+                </button>
+                <button type="button" className="admin-mail-action is-primary" onClick={() => void archiveMessage()}>
+                  {copy.markDone}
+                </button>
               </div>
             ) : (
-              <h2 id="admin-mail-read-heading" className="admin-mail-read-subject admin-mail-read-subject--empty">
-                {copy.selectMessage}
-              </h2>
+              <p className="admin-mail-read-placeholder">{copy.selectMessage}</p>
             )}
           </header>
           {selected ? (
             <>
-              <div className="admin-mail-read-sender">
-                <strong>{displayNameFromEmail(selected.from)}</strong>
-                <span className="admin-mail-read-email">&lt;{selected.from}&gt;</span>
-                <time dateTime={selected.createdAt}>{formatWhen(selected.createdAt, locale)}</time>
+              <div className="admin-mail-read-intro">
+                <h2 id="admin-mail-read-heading" className="admin-mail-read-subject">
+                  {selected.subject}
+                </h2>
+                <p className="admin-mail-read-sender">
+                  <strong>{displayNameFromEmail(selected.from)}</strong>
+                  <span className="admin-mail-read-email">&lt;{selected.from}&gt;</span>
+                  <time dateTime={selected.createdAt}>{formatWhen(selected.createdAt, locale)}</time>
+                </p>
               </div>
               <div
                 className="admin-mail-read-body"
