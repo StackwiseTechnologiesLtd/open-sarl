@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Dictionary } from "@/lib/i18n";
+import { ADMIN_OTP_LENGTH, AdminOtpInput } from "@/components/admin/admin-otp-input";
 
 type Props = {
   dict: Dictionary;
@@ -109,30 +110,31 @@ export function AdminLoginForm({ dict, returnPath, configured }: Props) {
   return (
     <form className="admin-auth-form" onSubmit={verifyCode}>
       <p className="admin-auth-hint">{c.codeSentTo.replace("{email}", email)}</p>
-      <label className="admin-auth-label" htmlFor="admin-otp-code">
+      <span id="admin-otp-code-label" className="admin-auth-label">
         {c.codeLabel}
-      </label>
-      <input
-        id="admin-otp-code"
-        className="admin-auth-input"
-        name="code"
-        type="text"
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        pattern="[0-9]*"
-        maxLength={8}
-        required
+      </span>
+      <AdminOtpInput
         value={code}
-        onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+        onChange={setCode}
         disabled={pending}
+        labelId="admin-otp-code-label"
+        hintId="admin-otp-hint"
+        error={Boolean(error)}
       />
-      <p className="admin-auth-hint">{c.codeHint}</p>
+      <input type="hidden" name="code" value={code} />
+      <p id="admin-otp-hint" className="admin-auth-hint">
+        {c.codeHint}
+      </p>
       {error ? (
         <p className="admin-auth-error" role="alert">
           {error}
         </p>
       ) : null}
-      <button type="submit" className="admin-auth-submit" disabled={pending || code.length < 6}>
+      <button
+        type="submit"
+        className="admin-auth-submit"
+        disabled={pending || code.length < ADMIN_OTP_LENGTH}
+      >
         {pending ? c.submitting : c.submit}
       </button>
       <button
