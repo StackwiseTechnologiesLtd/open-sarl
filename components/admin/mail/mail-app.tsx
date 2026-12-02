@@ -116,11 +116,10 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
     };
   }, [authed]);
 
+  const activeMessage = selectedId && selected?.id === selectedId ? selected : null;
+
   useEffect(() => {
-    if (!authed || !selectedId) {
-      setSelected(null);
-      return;
-    }
+    if (!authed || !selectedId) return;
     let cancelled = false;
     void (async () => {
       const res = await fetch(`/api/admin/mail/messages/${selectedId}`, { credentials: "include" });
@@ -206,7 +205,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   function onMailSent() {
     setFolder("sent");
     setMobilePane("list");
-    refreshList();
+    void loadFolder("sent");
   }
 
   if (!authReady) {
@@ -316,12 +315,12 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             <button type="button" className="admin-mail-back admin-mail-mobile-only" onClick={() => setMobilePane("list")}>
               {copy.backList}
             </button>
-            {selected ? (
+            {activeMessage ? (
               <div className="admin-mail-read-actions" role="toolbar" aria-label={copy.title}>
-                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", selected)}>
+                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", activeMessage)}>
                   {copy.forward}
                 </button>
-                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", selected)}>
+                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", activeMessage)}>
                   {copy.reply}
                 </button>
                 <button type="button" className="admin-mail-action is-primary" onClick={() => void archiveMessage()}>
@@ -333,21 +332,21 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             )}
           </header>
           {actionError ? <p className="admin-mail-error admin-mail-action-error">{actionError}</p> : null}
-          {selected ? (
+          {activeMessage ? (
             <>
               <div className="admin-mail-read-intro">
                 <h2 id="admin-mail-read-heading" className="admin-mail-read-subject">
-                  {selected.subject}
+                  {activeMessage.subject}
                 </h2>
                 <p className="admin-mail-read-sender">
-                  <strong>{displayNameFromEmail(selected.from)}</strong>
-                  <span className="admin-mail-read-email">&lt;{selected.from}&gt;</span>
-                  <time dateTime={selected.createdAt}>{formatWhen(selected.createdAt, locale)}</time>
+                  <strong>{displayNameFromEmail(activeMessage.from)}</strong>
+                  <span className="admin-mail-read-email">&lt;{activeMessage.from}&gt;</span>
+                  <time dateTime={activeMessage.createdAt}>{formatWhen(activeMessage.createdAt, locale)}</time>
                 </p>
               </div>
               <div
                 className="admin-mail-read-body"
-                dangerouslySetInnerHTML={{ __html: selected.html || `<p>${selected.text}</p>` }}
+                dangerouslySetInnerHTML={{ __html: activeMessage.html || `<p>${activeMessage.text}</p>` }}
               />
             </>
           ) : null}

@@ -8,15 +8,12 @@ import { isAdminAuthDisabledClient } from "@/lib/admin-auth-client";
 
 export function useAdminMailAuth(locale: Locale, returnPath: string) {
   const router = useRouter();
-  const [authReady, setAuthReady] = useState(false);
-  const [authed, setAuthed] = useState(false);
+  const authBypass = isAdminAuthDisabledClient();
+  const [authReady, setAuthReady] = useState(authBypass);
+  const [authed, setAuthed] = useState(authBypass);
 
   useEffect(() => {
-    if (isAdminAuthDisabledClient()) {
-      setAuthed(true);
-      setAuthReady(true);
-      return;
-    }
+    if (authBypass) return;
     let cancelled = false;
     void (async () => {
       const res = await fetch("/api/admin/session", { credentials: "include" });
@@ -29,7 +26,7 @@ export function useAdminMailAuth(locale: Locale, returnPath: string) {
     return () => {
       cancelled = true;
     };
-  }, [locale, returnPath, router]);
+  }, [authBypass, locale, returnPath, router]);
 
   return { authReady, authed };
 }

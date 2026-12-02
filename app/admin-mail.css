@@ -363,6 +363,53 @@
   margin-bottom: 0.75rem;
 }
 
+.admin-mail-list-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .admin-mail-compose-btn--inline {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .admin-mail-compose-btn--inline {
+    width: auto;
+    white-space: nowrap;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.65rem;
+  }
+
+  .admin-mail-read-top:has(.admin-mail-read-actions) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-mail-read-top .admin-mail-back {
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .admin-mail-read-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .admin-mail-read-actions .admin-mail-action {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+  }
+}
+
+.admin-mail-action-error {
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+}
+
 .admin-mail-list-title-group {
   display: flex;
   align-items: center;
