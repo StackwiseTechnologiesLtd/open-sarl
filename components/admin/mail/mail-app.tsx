@@ -135,6 +135,12 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   }, [authed]);
 
   const activeMessage = selectedId && selected?.id === selectedId ? selected : null;
+  const listPreview = useMemo(
+    () => (selectedId ? (items.find((m) => m.id === selectedId) ?? null) : null),
+    [items, selectedId],
+  );
+  const displayMessage = activeMessage ?? listPreview;
+  const detailLoading = Boolean(selectedId && !activeMessage);
 
   useEffect(() => {
     if (!authed || !selectedId) return;
@@ -354,45 +360,97 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
           </ul>
         </section>
 
-        <article className="admin-mail-read" aria-labelledby="admin-mail-read-heading">
+        <article
+          className="admin-mail-read"
+          aria-labelledby={displayMessage ? "admin-mail-read-heading" : undefined}
+        >
           <header className="admin-mail-read-top">
-            <button type="button" className="admin-mail-back admin-mail-mobile-only" onClick={() => setMobilePane("list")}>
-              {copy.backList}
-            </button>
-            {activeMessage ? (
-              <div className="admin-mail-read-actions" role="toolbar" aria-label={copy.title}>
-                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", activeMessage)}>
-                  {copy.forward}
-                </button>
-                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", activeMessage)}>
+            <div className="admin-mail-read-mobbar admin-mail-mobile-only">
+              <button
+                type="button"
+                className="admin-mail-read-back"
+                onClick={() => setMobilePane("list")}
+                aria-label={copy.backList}
+              >
+                <MailIconChevronLeft />
+                <span>{copy.backList}</span>
+              </button>
+              {displayMessage ? (
+                <p className="admin-mail-read-mobtitle" title={displayMessage.subject}>
+                  {displayMessage.subject}
+                </p>
+              ) : null}
+            </div>
+            {displayMessage ? (
+              <div className="admin-mail-read-actions admin-mail-desktop-only" role="toolbar" aria-label={copy.title}>
+                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", displayMessage)}>
                   {copy.reply}
+                </button>
+                <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", displayMessage)}>
+                  {copy.forward}
                 </button>
                 <button type="button" className="admin-mail-action is-primary" onClick={() => void archiveMessage()}>
                   {copy.markDone}
                 </button>
               </div>
             ) : (
-              <p className="admin-mail-read-placeholder">{copy.selectMessage}</p>
+              <p className="admin-mail-read-placeholder admin-mail-desktop-only">{copy.selectMessage}</p>
             )}
           </header>
           {actionError ? <p className="admin-mail-error admin-mail-action-error">{actionError}</p> : null}
-          {activeMessage ? (
-            <>
-              <div className="admin-mail-read-intro">
-                <h2 id="admin-mail-read-heading" className="admin-mail-read-subject">
-                  {activeMessage.subject}
-                </h2>
-                <p className="admin-mail-read-sender">
-                  <strong>{displayNameFromEmail(activeMessage.from)}</strong>
-                  <span className="admin-mail-read-email">&lt;{activeMessage.from}&gt;</span>
-                  <time dateTime={activeMessage.createdAt}>{formatWhen(activeMessage.createdAt, locale)}</time>
-                </p>
-              </div>
-              <div
-                className="admin-mail-read-body"
-                dangerouslySetInnerHTML={{ __html: activeMessage.html || `<p>${activeMessage.text}</p>` }}
-              />
-            </>
+          <div className="admin-mail-read-scroll">
+            {detailLoading && !displayMessage ? (
+              <p className="admin-mail-read-loading">{copy.loadingMessage}</p>
+            ) : null}
+            {displayMessage ? (
+              <>
+                <div className="admin-mail-read-intro">
+                  <h2 id="admin-mail-read-heading" className="admin-mail-read-subject admin-mail-desktop-only">
+                    {displayMessage.subject}
+                  </h2>
+                  <p className="admin-mail-read-sender">
+                    <strong>{displayNameFromEmail(displayMessage.from)}</strong>
+                    <span className="admin-mail-read-email">&lt;{displayMessage.from}&gt;</span>
+                    <time dateTime={displayMessage.createdAt}>
+                      {formatWhen(displayMessage.createdAt, locale)}
+                    </time>
+                  </p>
+                </div>
+                <div
+                  className="admin-mail-read-body"
+                  dangerouslySetInnerHTML={{
+                    __html: displayMessage.html || `<p>${displayMessage.text}</p>`,
+                  }}
+                />
+              </>
+            ) : (
+              !selectedId ? (
+                <p className="admin-mail-read-placeholder admin-mail-mobile-only">{copy.selectMessage}</p>
+              ) : null
+            )}
+          </div>
+          {displayMessage ? (
+            <footer className="admin-mail-read-footer admin-mail-mobile-only" role="toolbar" aria-label={copy.title}>
+              <button
+                type="button"
+                className="admin-mail-pill"
+                onClick={() => openCompose("reply", displayMessage)}
+              >
+                <MailIconReply />
+                <span>{copy.reply}</span>
+              </button>
+              <button
+                type="button"
+                className="admin-mail-pill"
+                onClick={() => openCompose("forward", displayMessage)}
+              >
+                <MailIconForward />
+                <span>{copy.forward}</span>
+              </button>
+              <button type="button" className="admin-mail-pill is-accent" onClick={() => void archiveMessage()}>
+                <span>{copy.markDone}</span>
+              </button>
+            </footer>
           ) : null}
         </article>
       </div>
@@ -411,6 +469,51 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
         />
       ) : null}
     </div>
+  );
+}
+
+function MailIconChevronLeft() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path
+        d="M12 4 6 10l6 6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function MailIconReply() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+      <path
+        d="M9.5 4.5 4 10l5.5 5.5V12h3.5a4.5 4.5 0 0 1 4.5 4.5V17"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function MailIconForward() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+      <path
+        d="M4.5 13.5 10 8l-5.5-5.5V6H6a4.5 4.5 0 0 0 4.5 4.5V17"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
