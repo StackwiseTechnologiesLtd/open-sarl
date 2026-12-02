@@ -1,5 +1,6 @@
 import { getAdminAllowedEmails } from "@/lib/admin-allowlist";
 import { isMailDevLogEnabled } from "@/lib/mail/cloudflare-email";
+import { workerEnvString } from "@/lib/worker-env";
 
 const SESSION_COOKIE = "open_admin_session";
 const SESSION_MAX_AGE_SEC = 60 * 60 * 12; // 12 hours
@@ -24,8 +25,14 @@ export const adminOtpChallengeCookie = {
   sameSite: "lax" as const,
 };
 
+function isVinextMailPreview(): boolean {
+  return import.meta.env?.VITE_MAIL_PREVIEW === "1";
+}
+
 export function isAdminAuthDisabled(): boolean {
-  return process.env.ADMIN_AUTH_DISABLED === "1" || process.env.ADMIN_AUTH_DISABLED === "true";
+  if (isVinextMailPreview()) return true;
+  const flag = workerEnvString("ADMIN_AUTH_DISABLED");
+  return flag === "1" || flag === "true";
 }
 
 export function isAdminEmailDevLogEnabled(): boolean {

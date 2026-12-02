@@ -8,6 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": root,
+      "cloudflare:workers": path.resolve(root, "tests/mocks/cloudflare-workers.ts"),
     },
   },
   test: {
