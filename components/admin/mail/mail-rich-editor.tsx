@@ -12,10 +12,14 @@ export function MailRichEditor({
   copy,
   html,
   onChange,
+  showToolbar = false,
+  toolbarClassName,
 }: {
   copy: MailUiCopy;
   html: string;
   onChange: (next: string) => void;
+  showToolbar?: boolean;
+  toolbarClassName?: string;
 }) {
   const linkFieldId = useId();
   const [linkOpen, setLinkOpen] = useState(false);
@@ -73,9 +77,13 @@ export function MailRichEditor({
     setLinkOpen(false);
   }
 
-  return (
-    <div className="admin-mail-editor">
-      <div className="admin-mail-editor-toolbar" role="toolbar" aria-label={copy.editorToolbar}>
+  const toolbar = (
+    <>
+      <div
+        className={toolbarClassName ?? "admin-mail-editor-toolbar"}
+        role="toolbar"
+        aria-label={copy.editorToolbar}
+      >
         <button
           type="button"
           className="admin-mail-editor-tool"
@@ -172,6 +180,12 @@ export function MailRichEditor({
           </button>
         </div>
       ) : null}
+    </>
+  );
+
+  return (
+    <div className="admin-mail-editor">
+      {showToolbar ? toolbar : null}
       <EditorContent editor={editor} />
     </div>
   );
