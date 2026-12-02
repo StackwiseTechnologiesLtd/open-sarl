@@ -63,49 +63,49 @@ Dev-only variables (`CONTACT_DEV_LOG`, `ADMIN_EMAIL_DEV_LOG`, `ADMIN_AUTH_DISABL
 
 Optional later: [Workers custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) (remove conflicting apex/`www` DNS first).
 
-## Email Routing: admin addresses → deancin@gmail.com
+## Email Routing + shared webmail (`contact@opensarl.com`)
 
-`ADMIN_ALLOWED_EMAILS` today is only `contact@opensarl.com` (see `.env.example`). Inbound mail for that address should forward to **deancin@gmail.com**.
+Compliance setup: inbound mail is stored in **D1** and read in **`/[locale]/admin/mail`** (not in personal Gmail). `ADMIN_ALLOWED_EMAILS` stays `contact@opensarl.com`.
 
-### 1. Verify the destination
+**Already done in this repo:** D1 `open-sarl-mail`, schema migrated, Workers **`open-sarl`** + **`open-sarl-mail`** deployed, `MAIL_INGEST_SECRET` on both.
 
-Cloudflare sent a verification link to **deancin@gmail.com**. Open it so the destination status is **Verified** (Dashboard → Email → Email Routing → Destination addresses).
+### 1. Cut over MX (Namecheap → Cloudflare)
 
-### 2. Switch MX to Cloudflare
+Today the zone still has **Namecheap `eforward*` MX** — Email Routing cannot enable until those are replaced.
 
-Remove legacy Namecheap mail-forward **MX** and old SPF if still present, then enable routing:
+Preview Cloudflare records:
 
 ```bash
+npx wrangler email routing dns get opensarl.com
+```
+
+Then (this **removes** the current mail-forward MX):
+
+```bash
+npx wrangler email routing dns unlock opensarl.com
 npx wrangler email routing enable opensarl.com
 ```
 
-Or Dashboard → Email → Email Routing → enable for `opensarl.com` (Cloudflare will propose MX + DKIM + SPF).
+### 2. Send `contact@` to the mail Worker
 
-### 3. Create the custom address rule
+In **Email Routing** → **Routing rules** → **Custom address** → `contact@opensarl.com` → **Send to a Worker** → **`open-sarl-mail`**.
 
-Dashboard → Email Routing → Routing rules → **Create address** → `contact@opensarl.com` → forward to **deancin@gmail.com**.
+Or add to `workers/wrangler.mail.jsonc` and redeploy:
 
-Or after verification:
-
-```bash
-npx wrangler email routing rules create \
-  --zone opensarl.com \
-  --name "Admin contact" \
-  --matcher "contact@opensarl.com" \
-  --action forward:deancin@gmail.com
+```jsonc
+"addresses": ["contact@opensarl.com"]
 ```
 
-If you add more admin emails later, mirror each in Cloudflare routing (and in `ADMIN_ALLOWED_EMAILS`).
+```bash
+npm run deploy:mail-worker
+```
 
-### Shared webmail (`/[locale]/admin/mail`)
+### 3. Secrets and outbound
 
-Production mail is stored on-domain (not in personal Gmail):
+- Add **`RESEND_API_KEY`** to `.env` for contact form + admin OTP + webmail compose, then `npm run secrets:push` (optional keys can stay on the Worker if already set).
+- **`MAIL_INGEST_SECRET`** must match on **`open-sarl`** and **`open-sarl-mail`** (put the same value in `.env` before push, or `wrangler secret put` on each Worker).
 
-1. Create D1: `wrangler d1 create open-sarl-mail` → set `database_id` in `wrangler.jsonc`, run `npm run d1:migrate:local` (and `wrangler d1 execute open-sarl-mail --remote --file=migrations/0001_mail.sql`).
-2. Set `MAIL_INGEST_SECRET` on **`open-sarl`** (`npm run secrets:push`) and the same secret on **`open-sarl-mail`** (`wrangler secret put MAIL_INGEST_SECRET -c workers/wrangler.mail.jsonc`).
-3. Route **`contact@opensarl.com`** to Worker **`open-sarl-mail`** (not Gmail forward) — Dashboard → Email Routing → Send to a Worker, or `addresses` in `workers/wrangler.mail.jsonc`.
-4. Deploy web app + mail worker: `npm run deploy:vinext` and `npm run deploy:mail-worker`.
-5. Open **`/fr/admin/mail`** after admin sign-in. Local dev uses `.data/mail/store.json` when D1 is not bound.
+Local dev: `npm run mail:seed-dev` while `npm run dev:vinext` is running (uses `.data/mail/` or local D1).
 
 Outbound compose uses **Resend** until Cloudflare Email Sending replaces it (`send_email` in `wrangler.jsonc`).
 

@@ -1,12 +1,7 @@
-import type { D1Database } from "@cloudflare/workers-types";
 import type { MailFolder, MailListQuery, MailListResult, MailMessage } from "@/lib/mail/types";
+import { resolveMailDb } from "@/lib/mail/runtime-db";
 import * as file from "@/lib/mail/store-file";
 import * as d1 from "@/lib/mail/store-d1";
-
-function getD1(): D1Database | null {
-  const g = globalThis as typeof globalThis & { MAIL_DB?: D1Database; env?: { MAIL_DB?: D1Database } };
-  return g.MAIL_DB ?? g.env?.MAIL_DB ?? null;
-}
 
 function canUseFileStore(): boolean {
   if (process.env.MAIL_STORE === "d1") return false;
@@ -14,7 +9,7 @@ function canUseFileStore(): boolean {
 }
 
 export async function listMailMessages(query: MailListQuery): Promise<MailListResult> {
-  const db = getD1();
+  const db = await resolveMailDb();
   if (db) {
     await d1.d1EnsureSchema(db);
     return d1.d1ListMessages(db, query);
@@ -24,7 +19,7 @@ export async function listMailMessages(query: MailListQuery): Promise<MailListRe
 }
 
 export async function getMailMessage(id: string): Promise<MailMessage | null> {
-  const db = getD1();
+  const db = await resolveMailDb();
   if (db) {
     await d1.d1EnsureSchema(db);
     return d1.d1GetMessage(db, id);
@@ -34,7 +29,7 @@ export async function getMailMessage(id: string): Promise<MailMessage | null> {
 }
 
 export async function upsertMailMessage(message: MailMessage): Promise<void> {
-  const db = getD1();
+  const db = await resolveMailDb();
   if (db) {
     await d1.d1EnsureSchema(db);
     await d1.d1UpsertMessage(db, message);
@@ -47,7 +42,7 @@ export async function patchMailMessage(
   id: string,
   patch: Partial<Pick<MailMessage, "folder" | "isRead">>,
 ): Promise<MailMessage | null> {
-  const db = getD1();
+  const db = await resolveMailDb();
   if (db) {
     await d1.d1EnsureSchema(db);
     return d1.d1PatchMessage(db, id, patch);
@@ -60,7 +55,7 @@ export async function recordMailAudit(
   action: string,
   opts?: { messageId?: string; actor?: string; detail?: string },
 ): Promise<void> {
-  const db = getD1();
+  const db = await resolveMailDb();
   if (db) {
     await d1.d1EnsureSchema(db);
     await d1.d1InsertAudit(db, action, opts);
@@ -70,6 +65,22 @@ export async function recordMailAudit(
 }
 
 export async function mailFolderCounts(): Promise<Record<MailFolder, number>> {
+  const db = await resolveMailDb();
+  if (db) {
+    await d1.d1EnsureSchema(db);
+    const counts: Record<MailFolder, number> = {
+      inbox: 0,
+      sent: 0,
+      drafts: 0,
+      archive: 0,
+      unread: 0,
+    };
+    for (const folder of Object.keys(counts) as MailFolder[]) {
+      const { items } = await d1.d1ListMessages(db, { folder, limit: 500 });
+      counts[folder] = items.length;
+    }
+    return counts;
+  }
   if (canUseFileStore()) return file.fileFolderCounts();
   const inbox = await listMailMessages({ folder: "inbox", limit: 500 });
   const sent = await listMailMessages({ folder: "sent", limit: 500 });

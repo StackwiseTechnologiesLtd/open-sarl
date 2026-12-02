@@ -19,15 +19,18 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const WORKER_NAME = process.env.CLOUDFLARE_WORKER_NAME?.trim() || "open-sarl";
 
-/** Keys we sync to the Worker (must match runtime env in the app). */
-const SECRET_KEYS = [
+/** Always required in .env before push. */
+const REQUIRED_SECRET_KEYS = [
   "ADMIN_ALLOWED_EMAILS",
   "ADMIN_SESSION_SECRET",
-  "RESEND_API_KEY",
-  "MAIL_INGEST_SECRET",
   "ADMIN_EMAIL_FROM",
   "CONTACT_EMAIL_FROM",
 ];
+
+/** Pushed when set; skip silently when empty (may already exist on the Worker). */
+const OPTIONAL_SECRET_KEYS = ["RESEND_API_KEY", "MAIL_INGEST_SECRET"];
+
+const SECRET_KEYS = [...REQUIRED_SECRET_KEYS, ...OPTIONAL_SECRET_KEYS];
 
 /** Never upload these even if present in .env */
 const NEVER_PUSH = new Set([
@@ -92,15 +95,19 @@ function main() {
   const parsed = parseEnvFile(readFileSync(envFile, "utf8"));
   const payload = {};
   const missing = [];
+  const skippedOptional = [];
   const skippedDev = [];
 
-  for (const key of SECRET_KEYS) {
+  for (const key of REQUIRED_SECRET_KEYS) {
     const value = parsed[key];
-    if (value === undefined || value === "") {
-      missing.push(key);
-      continue;
-    }
-    payload[key] = value;
+    if (value === undefined || value === "") missing.push(key);
+    else payload[key] = value;
+  }
+
+  for (const key of OPTIONAL_SECRET_KEYS) {
+    const value = parsed[key];
+    if (value === undefined || value === "") skippedOptional.push(key);
+    else payload[key] = value;
   }
 
   for (const key of Object.keys(parsed)) {
@@ -112,6 +119,12 @@ function main() {
       `These keys are empty or missing in ${envFile}: ${missing.join(", ")}`,
     );
     process.exit(1);
+  }
+
+  if (skippedOptional.length) {
+    console.warn(
+      `Skipped optional empty keys (unchanged on Worker): ${skippedOptional.join(", ")}`,
+    );
   }
 
   if (skippedDev.length) {
