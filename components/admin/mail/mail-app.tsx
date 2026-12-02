@@ -64,6 +64,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   const [replyContext, setReplyContext] = useState<{ to?: string; subject?: string; html?: string }>({});
   const [templates, setTemplates] = useState<MailTemplate[]>([]);
   const [query, setQuery] = useState("");
+  const [listRefreshing, setListRefreshing] = useState(false);
 
   const loadFolder = useCallback(async (targetFolder: MailFolder) => {
     const res = await fetch(`/api/admin/mail/messages?folder=${targetFolder}`, { credentials: "include" });
@@ -81,6 +82,23 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   const refreshList = useCallback(() => {
     void loadFolder(folder);
   }, [folder, loadFolder]);
+
+  const refreshFolder = useCallback(async () => {
+    if (listRefreshing) return;
+    setListRefreshing(true);
+    try {
+      await loadFolder(folder);
+      if (selectedId) {
+        const res = await fetch(`/api/admin/mail/messages/${selectedId}`, { credentials: "include" });
+        if (res.ok) {
+          const data = (await res.json()) as { message: MailMessage };
+          setSelected(data.message);
+        }
+      }
+    } finally {
+      setListRefreshing(false);
+    }
+  }, [folder, listRefreshing, loadFolder, selectedId]);
 
   useEffect(() => {
     if (!authed) return;
@@ -260,6 +278,32 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 </button>
                 <button type="button" className="admin-mail-back admin-mail-mobile-only" onClick={() => setMobilePane("folders")}>
                   {copy.backFolders}
+                </button>
+                <button
+                  type="button"
+                  className={`admin-mail-list-refresh${listRefreshing ? " is-spinning" : ""}`}
+                  onClick={() => void refreshFolder()}
+                  disabled={listRefreshing}
+                  aria-label={listRefreshing ? copy.refreshing : copy.refresh}
+                  title={copy.refresh}
+                >
+                  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                    <path
+                      d="M14.5 9a5.5 5.5 0 1 1-1.6-3.85"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M14.5 4.5V9h-4.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
               </div>
             </div>
