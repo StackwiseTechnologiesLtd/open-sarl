@@ -67,13 +67,18 @@ Optional later: [Workers custom domains](https://developers.cloudflare.com/worke
 
 Compliance setup: inbound mail is stored in **D1** and read in **`/[locale]/admin/mail`** (not in personal Gmail). `ADMIN_ALLOWED_EMAILS` stays `contact@opensarl.com`.
 
-**Already done in this repo:** D1 `open-sarl-mail`, schema migrated, Workers **`open-sarl`** + **`open-sarl-mail`** deployed, `MAIL_INGEST_SECRET` on both.
+**Production state (2026-12):** D1 `open-sarl-mail` migrated; **`open-sarl`** + **`open-sarl-mail`** deployed; Email Routing **enabled** (`status: ready`); apex MX `route{1,2,3}.mx.cloudflare.net`; SPF `include:_spf.mx.cloudflare.net`; rule **Webmail contact** → **`open-sarl-mail`**; `MAIL_INGEST_SECRET` on both Workers.
 
 ### 1. Cut over MX (Namecheap → Cloudflare)
 
-Today the zone still has **Namecheap `eforward*` MX** — Email Routing cannot enable until those are replaced.
+**Done** — Namecheap **`eforward*`** MX removed; Cloudflare MX + SPF live. Verify:
 
-Preview Cloudflare records:
+```bash
+dig @1.1.1.1 +short MX opensarl.com
+npx wrangler email routing settings opensarl.com
+```
+
+Preview / re-apply Cloudflare records if needed:
 
 ```bash
 npx wrangler email routing dns get opensarl.com
@@ -90,13 +95,13 @@ npx wrangler email routing enable opensarl.com
 
 In **Email Routing** → **Routing rules** → **Custom address** → `contact@opensarl.com` → **Send to a Worker** → **`open-sarl-mail`**.
 
-Or add to `workers/wrangler.mail.jsonc` and redeploy:
-
-```jsonc
-"addresses": ["contact@opensarl.com"]
-```
+Or create the rule with Wrangler (do **not** also put `addresses` in `wrangler.mail.jsonc` — that conflicts with Dashboard/CLI rules):
 
 ```bash
+npx wrangler email routing rules create opensarl.com \
+  --name "Webmail contact" \
+  --match-type literal --match-field to --match-value contact@opensarl.com \
+  --action-type worker --action-value open-sarl-mail
 npm run deploy:mail-worker
 ```
 
@@ -113,5 +118,6 @@ Outbound compose uses **Resend** until Cloudflare Email Sending replaces it (`se
 
 1. https://opensarl.com/fr and https://www.opensarl.com/fr
 2. Contact form → check Resend logs / inbox
-3. `/fr/admin/login` → OTP to `contact@opensarl.com` (Resend) and/or forward to Gmail once routing is live
-4. Google Search Console: submit `https://opensarl.com/sitemap.xml`
+3. `/fr/admin/login` → OTP (requires **`RESEND_API_KEY`** on the Worker)
+4. Send mail **to** `contact@opensarl.com` from an external inbox → appears in `/fr/admin/mail` within a minute
+5. Google Search Console: submit `https://opensarl.com/sitemap.xml`
