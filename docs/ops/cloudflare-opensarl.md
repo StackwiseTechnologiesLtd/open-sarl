@@ -26,7 +26,7 @@ Set on the `open-sarl` script (Dashboard → Workers → open-sarl → Settings 
 
 | Name | Purpose |
 | --- | --- |
-| `ADMIN_ALLOWED_EMAILS` | Admin OTP allowlist (e.g. `contact@opensarl.com`) |
+| `ADMIN_ALLOWED_EMAILS` | Admin OTP allowlist (comma-separated), e.g. `contact@opensarl.com,deancin@gmail.com,tshikombadaniel@gmail.com` |
 | `ADMIN_SESSION_SECRET` | Long random string for session cookies |
 | _(binding)_ | Outbound mail uses Worker `EMAIL` send binding (see `wrangler.jsonc`) |
 | `ADMIN_EMAIL_FROM` | e.g. `OPEN Admin <noreply@opensarl.com>` |
@@ -65,7 +65,7 @@ Optional later: [Workers custom domains](https://developers.cloudflare.com/worke
 
 ## Email Routing + shared webmail (`contact@opensarl.com`)
 
-Compliance setup: inbound mail is stored in **D1** and read in **`/[locale]/admin/mail`** (not in personal Gmail). `ADMIN_ALLOWED_EMAILS` stays `contact@opensarl.com`.
+Compliance setup: inbound mail is stored in **D1** and read in **`/[locale]/admin/mail`** (not in personal Gmail). OTP messages are sent **from** `noreply@opensarl.com` (`ADMIN_EMAIL_FROM`); webmail outbound uses `contact@opensarl.com` (`CONTACT_EMAIL_FROM` / `MAIL_FROM`).
 
 **Production state (2026-12):** D1 `open-sarl-mail` migrated; **`open-sarl`** + **`open-sarl-mail`** deployed; Email Routing **enabled** (`status: ready`); apex MX `route{1,2,3}.mx.cloudflare.net`; SPF `include:_spf.mx.cloudflare.net`; rule **Webmail contact** → **`open-sarl-mail`**; `MAIL_INGEST_SECRET` on both Workers.
 

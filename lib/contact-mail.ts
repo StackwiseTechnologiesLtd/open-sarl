@@ -1,11 +1,16 @@
 import { sendViaCloudflareEmail, isMailDevLogEnabled } from "@/lib/mail/cloudflare-email";
+import { workerEnvString } from "@/lib/worker-env";
 import { mailSubject } from "@/lib/i18n";
 import { contactEmail, siteUrl } from "@/lib/site";
 import type { ContactInquiryPayload } from "@/lib/contact-inquiry";
 import { isContactDevLogEnabled } from "@/lib/contact-inquiry";
 
 function contactEmailFrom(): string {
-  return process.env.CONTACT_EMAIL_FROM?.trim() || process.env.ADMIN_EMAIL_FROM?.trim() || "OPEN SARL <noreply@opensarl.com>";
+  return (
+    workerEnvString("CONTACT_EMAIL_FROM") ||
+    workerEnvString("ADMIN_EMAIL_FROM") ||
+    "OPEN SARL <contact@opensarl.com>"
+  );
 }
 
 export async function sendContactInquiry(payload: ContactInquiryPayload): Promise<boolean> {

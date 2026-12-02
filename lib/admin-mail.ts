@@ -1,8 +1,9 @@
 import { isAdminEmailDevLogEnabled } from "@/lib/admin-config";
 import { isMailDevLogEnabled, sendViaCloudflareEmail } from "@/lib/mail/cloudflare-email";
+import { workerEnvString } from "@/lib/worker-env";
 
 function adminOtpEmailFrom(): string {
-  return process.env.ADMIN_EMAIL_FROM?.trim() || "OPEN Admin <noreply@opensarl.com>";
+  return workerEnvString("ADMIN_EMAIL_FROM") || "OPEN Admin <noreply@opensarl.com>";
 }
 
 export async function sendAdminLoginCode(email: string, code: string): Promise<boolean> {

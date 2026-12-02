@@ -1,6 +1,6 @@
 import { getAdminAllowedEmails } from "@/lib/admin-allowlist";
 import { isMailDevLogEnabled } from "@/lib/mail/cloudflare-email";
-import { workerEnvString } from "@/lib/worker-env";
+import { workerEnvIsDevelopment, workerEnvString } from "@/lib/worker-env";
 
 const SESSION_COOKIE = "open_admin_session";
 const SESSION_MAX_AGE_SEC = 60 * 60 * 12; // 12 hours
@@ -36,10 +36,10 @@ export function isAdminAuthDisabled(): boolean {
 }
 
 export function isAdminEmailDevLogEnabled(): boolean {
-  const flag = process.env.ADMIN_EMAIL_DEV_LOG?.trim();
+  const flag = workerEnvString("ADMIN_EMAIL_DEV_LOG");
   if (flag === "1" || flag === "true") return true;
   if (flag === "0" || flag === "false") return false;
-  return process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test";
+  return workerEnvIsDevelopment();
 }
 
 /** Production Worker ships with the Cloudflare `EMAIL` send binding (`wrangler.jsonc`). */
@@ -58,14 +58,14 @@ export function isAdminAuthConfigured(): boolean {
 }
 
 export function getAdminSessionSecret(): string | undefined {
-  const value = process.env.ADMIN_SESSION_SECRET?.trim();
-  return value || undefined;
+  return workerEnvString("ADMIN_SESSION_SECRET");
 }
 
 /** Dev/test fallback so local work does not require env on first clone. */
 export function resolveAdminSessionSecret(): string | undefined {
-  if (getAdminSessionSecret()) return getAdminSessionSecret();
-  if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
+  const configured = getAdminSessionSecret();
+  if (configured) return configured;
+  if (workerEnvIsDevelopment()) {
     return "open-dev-admin-session-secret-change-me";
   }
   return undefined;
