@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminDashboardBar } from "@/components/admin/admin-dashboard-bar";
 import { MailAttachmentChips } from "@/components/admin/mail/mail-attachment-chips";
 import { MailComposeDialog } from "@/components/admin/mail/mail-compose-dialog";
+import { IconChevronBack, IconForward, IconRefresh, IconReply } from "@/components/admin/mail/mail-icons";
 import { useAdminMailAuth } from "@/lib/admin/use-admin-mail-auth";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { mailUiCopy, type MailUiCopy } from "@/lib/mail/ui-copy";
@@ -294,23 +295,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                   aria-label={listRefreshing ? copy.refreshing : copy.refresh}
                   title={copy.refresh}
                 >
-                  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
-                    <path
-                      d="M14.5 9a5.5 5.5 0 1 1-1.6-3.85"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M14.5 4.5V9h-4.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <IconRefresh />
                 </button>
               </div>
             </div>
@@ -373,7 +358,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 onClick={() => setMobilePane("list")}
                 aria-label={copy.backList}
               >
-                <MailIconChevronLeft />
+                <IconChevronBack size={20} />
                 <span>{copy.backList}</span>
               </button>
               {displayMessage ? (
@@ -385,10 +370,12 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             {displayMessage ? (
               <div className="admin-mail-read-actions admin-mail-desktop-only" role="toolbar" aria-label={copy.title}>
                 <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", displayMessage)}>
-                  {copy.reply}
+                  <IconReply size={16} />
+                  <span>{copy.reply}</span>
                 </button>
                 <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", displayMessage)}>
-                  {copy.forward}
+                  <IconForward size={16} />
+                  <span>{copy.forward}</span>
                 </button>
                 <button type="button" className="admin-mail-action is-primary" onClick={() => void archiveMessage()}>
                   {copy.markDone}
@@ -447,7 +434,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 className="admin-mail-pill"
                 onClick={() => openCompose("reply", displayMessage)}
               >
-                <MailIconReply />
+                <IconReply />
                 <span>{copy.reply}</span>
               </button>
               <button
@@ -455,7 +442,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 className="admin-mail-pill"
                 onClick={() => openCompose("forward", displayMessage)}
               >
-                <MailIconForward />
+                <IconForward />
                 <span>{copy.forward}</span>
               </button>
               <button type="button" className="admin-mail-pill is-accent" onClick={() => void archiveMessage()}>
@@ -480,51 +467,6 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
         />
       ) : null}
     </div>
-  );
-}
-
-function MailIconChevronLeft() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-      <path
-        d="M12 4 6 10l6 6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function MailIconReply() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
-      <path
-        d="M9.5 4.5 4 10l5.5 5.5V12h3.5a4.5 4.5 0 0 1 4.5 4.5V17"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function MailIconForward() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
-      <path
-        d="M4.5 13.5 10 8l-5.5-5.5V6H6a4.5 4.5 0 0 0 4.5 4.5V17"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }
 

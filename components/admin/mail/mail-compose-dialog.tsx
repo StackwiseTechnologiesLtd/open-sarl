@@ -3,6 +3,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { MailChipInput } from "@/components/admin/mail/mail-chip-input";
+import {
+  IconClose,
+  IconComposeExpand,
+  IconMoreHorizontal,
+  IconPaperclip,
+  IconRedo,
+  IconSend,
+  IconUndo,
+} from "@/components/admin/mail/mail-icons";
 import { MailRichEditor } from "@/components/admin/mail/mail-rich-editor";
 import {
   MailAttachmentChips,
@@ -287,9 +296,7 @@ export function MailComposeDialog({
               disabled={sending}
               aria-label={copy.close}
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                <path d="M2 2l10 10M12 2 2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
+              <IconClose size={16} />
             </button>
             <button
               type="button"
@@ -297,16 +304,7 @@ export function MailComposeDialog({
               onClick={() => setExpanded((v) => !v)}
               aria-label={expanded ? copy.composeCollapse : copy.composeExpand}
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                <path
-                  d={expanded ? "M4.5 4.5h5v5M9.5 4.5v5h-5" : "M2 7.5h4V3.5h6v6H9v4H2V7.5z"}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <IconComposeExpand expanded={expanded} size={18} />
             </button>
             <span className="admin-mail-compose-chrome-divider" aria-hidden="true" />
             <button
@@ -316,16 +314,7 @@ export function MailComposeDialog({
               aria-label="Undo"
               onClick={runUndo}
             >
-              <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
-                <path
-                  d="M4 5.5H9.5a3 3 0 1 1 0 6H7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                />
-                <path d="M6 3.5 4 5.5l2 2" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
-              </svg>
+              <IconUndo />
             </button>
             <button
               type="button"
@@ -334,16 +323,7 @@ export function MailComposeDialog({
               aria-label="Redo"
               onClick={runRedo}
             >
-              <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
-                <path
-                  d="M11 5.5H5.5a3 3 0 1 0 0 6H7.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                />
-                <path d="M9 3.5 11 5.5 9 7.5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
-              </svg>
+              <IconRedo />
             </button>
           </div>
 
@@ -367,15 +347,7 @@ export function MailComposeDialog({
               aria-label={copy.attachFiles}
               onClick={() => fileInputRef.current?.click()}
             >
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                <path
-                  d="M8.5 3.5 4.8 7.2a2.5 2.5 0 1 0 3.5 3.5l5.2-5.2a3.5 3.5 0 1 0-5-5L2.5 6.2"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <IconPaperclip />
             </button>
             <button
               type="button"
@@ -394,16 +366,7 @@ export function MailComposeDialog({
                 aria-label={copy.composeMore}
                 onClick={() => setMoreOpen((v) => !v)}
               >
-                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M5 4.5 8.5 8 12 4.5M5 11.5 8.5 8 12 11.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.25"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <IconMoreHorizontal />
               </button>
               {moreOpen ? (
                 <div className="admin-mail-compose-more-menu" role="menu">
@@ -449,16 +412,7 @@ export function MailComposeDialog({
               {sending ? (
                 <span className="admin-mail-compose-send-spinner" aria-hidden="true" />
               ) : (
-                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                  <path
-                    d="M9 15V4M9 4 5 8M9 4l4 4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <IconSend />
               )}
             </button>
           </div>

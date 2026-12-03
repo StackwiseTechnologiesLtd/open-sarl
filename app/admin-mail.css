@@ -848,6 +848,9 @@
 }
 
 .admin-mail-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: var(--font-label-md);
   font-size: 0.68rem;
   font-weight: 600;
@@ -860,6 +863,11 @@
   cursor: pointer;
   line-height: 1.2;
   color: var(--admin-mail-text);
+}
+
+.admin-mail-action svg {
+  flex-shrink: 0;
+  color: var(--admin-mail-muted);
 }
 
 .admin-mail-action.is-ghost:hover {
