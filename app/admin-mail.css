@@ -1757,6 +1757,22 @@ body.admin-mail-compose-more-open .admin-mail-editor-prose {
   position: relative;
 }
 
+/* Portal renders on body — must carry mail tokens (not under .admin-mail-shell). */
+.admin-mail-compose-more-layer {
+  --compose-hairline: rgba(60, 60, 67, 0.12);
+  --compose-label: rgba(60, 60, 67, 0.52);
+  --compose-send: #000068;
+  --admin-mail-bg: #f3f4f6;
+  --admin-mail-panel: #ffffff;
+  --admin-mail-border: #d5d8e0;
+  --admin-mail-text: #14161c;
+  --admin-mail-muted: #4c5362;
+  --admin-mail-accent: #000068;
+  --admin-mail-well: #e6e7eb;
+  --admin-mail-r: 6px;
+  color: var(--admin-mail-text);
+}
+
 .admin-mail-compose-more-scrim {
   position: fixed;
   inset: 0;
@@ -1781,10 +1797,18 @@ body.admin-mail-compose-more-open .admin-mail-editor-prose {
   overflow: hidden;
   border: 1px solid var(--compose-hairline);
   border-radius: 14px;
-  background: var(--admin-mail-panel);
+  background-color: #ffffff;
+  background-color: var(--admin-mail-panel);
   box-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.06),
     0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.admin-mail-compose-more-head,
+.admin-mail-compose-more-body,
+.admin-mail-compose-more-form {
+  background-color: #ffffff;
+  background-color: var(--admin-mail-panel);
 }
 
 .admin-mail-compose-more-head {

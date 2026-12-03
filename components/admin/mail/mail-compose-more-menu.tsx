@@ -189,16 +189,16 @@ export function MailComposeMoreMenu({
   if (!mounted || !open || !pos) return null;
 
   return createPortal(
-  <>
-    <button
-      type="button"
-      className="admin-mail-compose-more-scrim"
-      aria-label={copy.composeMoreClose}
-      onClick={closePanel}
-    />
-    <div
-      ref={panelRef}
-      className="admin-mail-compose-more-menu admin-mail-compose-more-menu--portal"
+    <div className="admin-mail-compose-more-layer" data-mail-compose-more-portal>
+      <button
+        type="button"
+        className="admin-mail-compose-more-scrim"
+        aria-label={copy.composeMoreClose}
+        onClick={closePanel}
+      />
+      <div
+        ref={panelRef}
+        className="admin-mail-compose-more-menu admin-mail-compose-more-menu--portal"
       role="dialog"
       aria-modal="true"
       aria-label={copy.composeMore}
@@ -287,8 +287,8 @@ export function MailComposeMoreMenu({
           </div>
         </form>
       )}
-    </div>
-  </>,
+      </div>
+    </div>,
     document.body,
   );
 }
