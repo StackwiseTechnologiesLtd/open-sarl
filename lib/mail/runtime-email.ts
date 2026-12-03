@@ -1,3 +1,11 @@
+type EmailAttachmentPart = {
+  filename: string;
+  content: ArrayBuffer | Uint8Array | string;
+  type?: string;
+  disposition?: "attachment" | "inline" | string;
+  contentId?: string;
+};
+
 type EmailSendPayload = {
   to: string | string[];
   cc?: string[];
@@ -7,6 +15,7 @@ type EmailSendPayload = {
   html?: string;
   text?: string;
   replyTo?: string | { email: string; name?: string };
+  attachments?: EmailAttachmentPart[];
 };
 
 export type CloudflareEmailBinding = {

@@ -3,6 +3,10 @@ export type MailFolder = (typeof mailFolders)[number];
 
 export type MailDirection = "in" | "out";
 
+import type { MailAttachment } from "@/lib/mail/attachments";
+
+export type { MailAttachment } from "@/lib/mail/attachments";
+
 export type MailMessage = {
   id: string;
   threadId: string;
@@ -20,6 +24,7 @@ export type MailMessage = {
   createdAt: string;
   /** Allowed admin address that sent (outbound audit). */
   sentByAdmin?: string;
+  attachments?: MailAttachment[];
 };
 
 export type MailListQuery = {

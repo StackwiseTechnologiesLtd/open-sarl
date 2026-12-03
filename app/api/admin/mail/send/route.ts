@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
 import { requireAdminApiSession } from "@/lib/admin-api-auth";
+import {
+  attachmentsForStorage,
+  parseOutboundAttachments,
+  SEND_MAX_ATTACHMENTS,
+  totalOutboundBytes,
+  SEND_MAX_FILE_BYTES,
+} from "@/lib/mail/attachments";
 import { isValidEmailList, parseAddressList } from "@/lib/mail/addresses";
 import { htmlToPlainText } from "@/lib/mail/html-to-text";
 import { mailId, mailSnippet, threadIdFromSubject } from "@/lib/mail/ids";
@@ -19,6 +26,7 @@ export async function POST(request: Request) {
     subject?: string;
     html?: string;
     draftId?: string;
+    attachments?: unknown;
   };
   try {
     body = (await request.json()) as typeof body;
@@ -36,8 +44,17 @@ export async function POST(request: Request) {
   if (!subject) return NextResponse.json({ error: "missing_subject" }, { status: 400 });
   if (!html) return NextResponse.json({ error: "missing_body" }, { status: 400 });
 
+  const attachments = parseOutboundAttachments(body.attachments);
+  if (attachments === null) return NextResponse.json({ error: "invalid_attachments" }, { status: 400 });
+  if (attachments.length > SEND_MAX_ATTACHMENTS) {
+    return NextResponse.json({ error: "too_many_attachments" }, { status: 400 });
+  }
+  if (totalOutboundBytes(attachments) > SEND_MAX_FILE_BYTES) {
+    return NextResponse.json({ error: "attachments_too_large" }, { status: 400 });
+  }
+
   const text = htmlToPlainText(html);
-  const sent = await sendOutboundMail({ to, cc, bcc, subject, html, text });
+  const sent = await sendOutboundMail({ to, cc, bcc, subject, html, text, attachments });
   if (!sent) return NextResponse.json({ error: "delivery_unavailable" }, { status: 503 });
 
   const id = body.draftId ?? mailId();
@@ -57,6 +74,7 @@ export async function POST(request: Request) {
     isRead: true,
     createdAt: new Date().toISOString(),
     sentByAdmin: contactEmail,
+    attachments: attachments.length ? attachmentsForStorage(attachments, true) : undefined,
   };
   try {
     await upsertMailMessage(message);

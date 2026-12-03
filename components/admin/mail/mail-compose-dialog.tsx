@@ -4,6 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { MailChipInput } from "@/components/admin/mail/mail-chip-input";
 import { MailRichEditor } from "@/components/admin/mail/mail-rich-editor";
+import {
+  MailAttachmentChips,
+  type ComposeAttachmentDraft,
+} from "@/components/admin/mail/mail-attachment-chips";
+import { attachmentsTotalValid, canAddMoreAttachments, fileToOutboundAttachment } from "@/lib/mail/attachments-client";
+import type { OutboundAttachmentInput } from "@/lib/mail/attachments";
 import { validateComposeFields, type ComposeValidationError } from "@/lib/mail/compose-validate";
 import type { MailTemplate } from "@/lib/mail/types";
 import type { MailUiCopy } from "@/lib/mail/ui-copy";
@@ -17,6 +23,14 @@ function errorMessage(copy: MailUiCopy, code: ComposeValidationError | string | 
       return copy.missingSubject;
     case "missing_body":
       return copy.missingBody;
+    case "invalid_attachments":
+    case "attachments_too_large":
+      return copy.attachmentTooLarge;
+    case "too_many_attachments":
+      return copy.attachmentTooMany;
+    case "mime_not_allowed":
+    case "extension_blocked":
+      return copy.attachmentTypeBlocked;
     default:
       return copy.sendError;
   }
@@ -44,6 +58,7 @@ export function MailComposeDialog({
   templates: MailTemplate[];
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [to, setTo] = useState(replyTo ?? "");
   const [cc, setCc] = useState("");
@@ -58,6 +73,7 @@ export function MailComposeDialog({
   const [expanded, setExpanded] = useState(false);
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
+  const [attachments, setAttachments] = useState<ComposeAttachmentDraft[]>([]);
 
   const sigs = useMemo(() => templates.filter((t) => t.kind === "signature"), [templates]);
   const tpls = useMemo(() => templates.filter((t) => t.kind === "template"), [templates]);
@@ -89,11 +105,29 @@ export function MailComposeDialog({
     }
     setSending(true);
     setError(null);
+    const outbound: OutboundAttachmentInput[] = attachments.map((a) => ({
+      filename: a.filename,
+      mimeType: a.mimeType,
+      contentBase64: a.contentBase64,
+    }));
+    if (outbound.length && !attachmentsTotalValid(outbound)) {
+      setError(copy.attachmentTooLarge);
+      setSending(false);
+      return;
+    }
+
     const res = await fetch("/api/admin/mail/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify({ to, cc, bcc, subject, html }),
+      body: JSON.stringify({
+        to,
+        cc,
+        bcc,
+        subject,
+        html,
+        attachments: outbound.length ? outbound : undefined,
+      }),
     });
     setSending(false);
     if (!res.ok) {
@@ -103,7 +137,42 @@ export function MailComposeDialog({
     }
     onSent();
     onClose();
-  }, [bcc, cc, copy, html, onClose, onSent, subject, to]);
+  }, [attachments, bcc, cc, copy, html, onClose, onSent, subject, to]);
+
+  async function onPickFiles(files: FileList | null) {
+    if (!files?.length) return;
+    if (!canAddMoreAttachments(attachments.length, files.length)) {
+      setError(copy.attachmentTooMany);
+      return;
+    }
+    const next: ComposeAttachmentDraft[] = [];
+    for (const file of [...files]) {
+      const parsed = await fileToOutboundAttachment(file);
+      if ("error" in parsed) {
+        setError(errorMessage(copy, parsed.error));
+        return;
+      }
+      next.push({
+        id: crypto.randomUUID(),
+        filename: parsed.filename,
+        mimeType: parsed.mimeType,
+        contentBase64: parsed.contentBase64,
+        size: file.size,
+      });
+    }
+    const combined: OutboundAttachmentInput[] = [...attachments, ...next].map((a) => ({
+      filename: a.filename,
+      mimeType: a.mimeType,
+      contentBase64: a.contentBase64,
+    }));
+    if (!attachmentsTotalValid(combined)) {
+      setError(copy.attachmentTooLarge);
+      return;
+    }
+    setAttachments((prev) => [...prev, ...next]);
+    setError(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
 
   useEffect(() => {
     function onKey(ev: KeyboardEvent) {
@@ -283,12 +352,20 @@ export function MailComposeDialog({
           </h2>
 
           <div className="admin-mail-compose-chrome-right">
+            <input
+              ref={fileInputRef}
+              type="file"
+              className="sr-only"
+              multiple
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.zip"
+              onChange={(e) => void onPickFiles(e.target.files)}
+            />
             <button
               type="button"
               className="admin-mail-compose-icon"
-              disabled
-              title={copy.attachSoon}
-              aria-label={copy.attachSoon}
+              title={copy.attachFiles}
+              aria-label={copy.attachFiles}
+              onClick={() => fileInputRef.current?.click()}
             >
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                 <path
@@ -358,7 +435,6 @@ export function MailComposeDialog({
                       </ul>
                     </>
                   ) : null}
-                  <p className="admin-mail-compose-more-hint">{copy.attachSoon}</p>
                 </div>
               ) : null}
             </div>
@@ -395,6 +471,12 @@ export function MailComposeDialog({
         ) : null}
 
         <div className="admin-mail-compose-main">
+          <MailAttachmentChips
+            copy={copy}
+            items={attachments}
+            onRemove={(id) => setAttachments((prev) => prev.filter((a) => a.id !== id))}
+            variant="compose"
+          />
           <MailRichEditor
             copy={copy}
             html={html}

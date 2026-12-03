@@ -713,7 +713,7 @@
   min-width: 0;
   padding: 0.5rem 0.85rem;
   border: 1px solid var(--admin-mail-border);
-  border-radius: 999px;
+  border-radius: var(--admin-mail-r);
   background: var(--admin-mail-panel);
   color: var(--admin-mail-text);
   font-size: 0.875rem;
@@ -895,6 +895,86 @@
     margin-left: 0;
     width: 100%;
   }
+}
+
+.admin-mail-read-attachments {
+  padding: 0.75rem 1.25rem 0;
+}
+
+.admin-mail-read-attachments-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--admin-mail-muted);
+}
+
+.admin-mail-attachments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.admin-mail-attachments--compose {
+  padding: 0.5rem 1rem 0;
+  border-bottom: 1px solid var(--compose-hairline, var(--admin-mail-border));
+}
+
+.admin-mail-attachment-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.admin-mail-attachment-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--admin-mail-border);
+  border-radius: var(--admin-mail-r);
+  background: var(--admin-mail-well);
+  color: var(--admin-mail-text);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.admin-mail-attachment-link--static {
+  background: var(--admin-mail-panel);
+}
+
+.admin-mail-attachment-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.admin-mail-attachment-size,
+.admin-mail-attachment-muted {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--admin-mail-muted);
+}
+
+.admin-mail-attachment-remove {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--admin-mail-border);
+  border-radius: var(--admin-mail-r);
+  background: var(--admin-mail-panel);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--admin-mail-muted);
 }
 
 .admin-mail-read-body {

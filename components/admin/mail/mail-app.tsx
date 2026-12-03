@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminDashboardBar } from "@/components/admin/admin-dashboard-bar";
+import { MailAttachmentChips } from "@/components/admin/mail/mail-attachment-chips";
 import { MailComposeDialog } from "@/components/admin/mail/mail-compose-dialog";
 import { useAdminMailAuth } from "@/lib/admin/use-admin-mail-auth";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -416,6 +417,16 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                     </time>
                   </p>
                 </div>
+                {displayMessage.attachments?.length ? (
+                  <div className="admin-mail-read-attachments">
+                    <p className="admin-mail-read-attachments-label">{copy.attachmentsHeading}</p>
+                    <MailAttachmentChips
+                      copy={copy}
+                      items={displayMessage.attachments}
+                      variant="read"
+                    />
+                  </div>
+                ) : null}
                 <div
                   className="admin-mail-read-body"
                   dangerouslySetInnerHTML={{

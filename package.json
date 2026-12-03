@@ -22,6 +22,7 @@
     "secrets:list": "wrangler secret list --name open-sarl",
     "deploy:mail-worker": "wrangler deploy -c workers/wrangler.mail.jsonc",
     "d1:migrate:local": "wrangler d1 execute open-sarl-mail --local --file=migrations/0001_mail.sql",
+    "d1:migrate:remote": "wrangler d1 execute open-sarl-mail --remote --file=migrations/0002_mail_attachments.sql",
     "mail:seed-dev": "node scripts/seed-mail-dev.mjs",
     "mail:smoke-send": "node scripts/smoke-outbound-email.mjs",
     "mail:d1-count": "node scripts/mail-d1-count.mjs",

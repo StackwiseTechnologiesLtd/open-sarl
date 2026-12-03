@@ -1,4 +1,5 @@
 import type { D1Database } from "@cloudflare/workers-types";
+import type { MailAttachment } from "@/lib/mail/attachments";
 import type { MailFolder, MailListQuery, MailListResult, MailMessage } from "@/lib/mail/types";
 import { mailId } from "@/lib/mail/ids";
 
@@ -18,7 +19,23 @@ type D1Row = {
   is_read: number;
   created_at: string;
   sent_by_admin: string | null;
+  attachments_json?: string;
 };
+
+function parseAttachments(raw: string | null | undefined): MailAttachment[] {
+  if (!raw || raw === "[]") return [];
+  try {
+    const v = JSON.parse(raw) as unknown;
+    if (!Array.isArray(v)) return [];
+    return v.filter((x): x is MailAttachment => {
+      if (!x || typeof x !== "object") return false;
+      const o = x as MailAttachment;
+      return typeof o.filename === "string" && typeof o.mimeType === "string" && typeof o.size === "number";
+    });
+  } catch {
+    return [];
+  }
+}
 
 function parseJsonArray(raw: string): string[] {
   try {
@@ -46,6 +63,7 @@ function rowToMessage(row: D1Row): MailMessage {
     isRead: row.is_read === 1,
     createdAt: row.created_at,
     sentByAdmin: row.sent_by_admin ?? undefined,
+    attachments: parseAttachments(row.attachments_json ?? "[]"),
   };
 }
 
@@ -67,10 +85,16 @@ export async function d1EnsureSchema(db: D1Database): Promise<void> {
       snippet TEXT NOT NULL DEFAULT '',
       is_read INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL,
-      sent_by_admin TEXT
+      sent_by_admin TEXT,
+      attachments_json TEXT NOT NULL DEFAULT '[]'
     )`,
     )
     .run();
+  try {
+    await db.prepare(`ALTER TABLE mail_messages ADD COLUMN attachments_json TEXT NOT NULL DEFAULT '[]'`).run();
+  } catch {
+    /* column may exist */
+  }
   await db
     .prepare(
       `CREATE TABLE IF NOT EXISTS mail_audit (
@@ -111,8 +135,8 @@ export async function d1UpsertMessage(db: D1Database, message: MailMessage): Pro
     .prepare(
       `INSERT INTO mail_messages (
         id, thread_id, direction, folder, from_addr, to_json, cc_json, bcc_json,
-        subject, text_body, html_body, snippet, is_read, created_at, sent_by_admin
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        subject, text_body, html_body, snippet, is_read, created_at, sent_by_admin, attachments_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET
         folder = excluded.folder,
         text_body = excluded.text_body,
@@ -122,7 +146,8 @@ export async function d1UpsertMessage(db: D1Database, message: MailMessage): Pro
         to_json = excluded.to_json,
         cc_json = excluded.cc_json,
         bcc_json = excluded.bcc_json,
-        subject = excluded.subject`,
+        subject = excluded.subject,
+        attachments_json = excluded.attachments_json`,
     )
     .bind(
       message.id,
@@ -140,6 +165,7 @@ export async function d1UpsertMessage(db: D1Database, message: MailMessage): Pro
       message.isRead ? 1 : 0,
       message.createdAt,
       message.sentByAdmin ?? null,
+      JSON.stringify(message.attachments ?? []),
     )
     .run();
 }

@@ -1,3 +1,4 @@
+import type { MailAttachment } from "@/lib/mail/attachments";
 import type { MailMessage } from "@/lib/mail/types";
 import { mailId, mailSnippet, threadIdFromSubject } from "@/lib/mail/ids";
 import { upsertMailMessage, recordMailAudit } from "@/lib/mail/store";
@@ -11,6 +12,7 @@ export type InboundMailPayload = {
   subject: string;
   text?: string;
   html?: string;
+  attachments?: MailAttachment[];
 };
 
 export async function ingestInboundMail(payload: InboundMailPayload): Promise<MailMessage> {
@@ -31,6 +33,7 @@ export async function ingestInboundMail(payload: InboundMailPayload): Promise<Ma
     snippet: mailSnippet(text || htmlToPlainText(html)),
     isRead: false,
     createdAt: new Date().toISOString(),
+    attachments: payload.attachments?.length ? payload.attachments : undefined,
   };
   await upsertMailMessage(message);
   await recordMailAudit("inbound_received", { messageId: message.id, detail: message.from });

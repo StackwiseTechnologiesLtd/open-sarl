@@ -1,3 +1,4 @@
+import { base64ToBytes, type OutboundAttachmentInput } from "@/lib/mail/attachments";
 import { parseFromAddress } from "@/lib/mail/parse-from";
 import { resolveEmailBinding, type CloudflareEmailBinding } from "@/lib/mail/runtime-email";
 
@@ -10,6 +11,7 @@ export type CloudflareOutboundMail = {
   text: string;
   from: string;
   replyTo?: string;
+  attachments?: OutboundAttachmentInput[];
 };
 
 export function isMailDevLogEnabled(): boolean {
@@ -42,6 +44,12 @@ export async function sendViaCloudflareEmail(payload: CloudflareOutboundMail): P
     cc: payload.cc?.length ? payload.cc : undefined,
     bcc: payload.bcc?.length ? payload.bcc : undefined,
     replyTo: payload.replyTo ? parseFromAddress(payload.replyTo).email : undefined,
+    attachments: payload.attachments?.map((a) => ({
+      filename: a.filename,
+      type: a.mimeType,
+      disposition: "attachment" as const,
+      content: base64ToBytes(a.contentBase64),
+    })),
   };
 
   try {

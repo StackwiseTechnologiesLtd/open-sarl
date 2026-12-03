@@ -1,3 +1,4 @@
+import type { OutboundAttachmentInput } from "@/lib/mail/attachments";
 import { sendViaCloudflareEmail } from "@/lib/mail/cloudflare-email";
 import { contactEmail } from "@/lib/site";
 import { workerEnvString } from "@/lib/worker-env";
@@ -10,6 +11,7 @@ export type OutboundMail = {
   html: string;
   text: string;
   replyTo?: string;
+  attachments?: OutboundAttachmentInput[];
 };
 
 function mailFrom(): string {
