@@ -411,6 +411,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                       copy={copy}
                       items={displayMessage.attachments}
                       variant="read"
+                      imageRows
                     />
                   </div>
                 ) : null}

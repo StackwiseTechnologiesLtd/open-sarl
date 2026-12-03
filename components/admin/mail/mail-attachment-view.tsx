@@ -72,6 +72,10 @@ type MailAttachmentViewProps = {
   maxBytes?: number;
   accept?: string;
   fileInputRef?: RefObject<HTMLInputElement | null>;
+  /** When false, only a hidden file input is rendered (paperclip / programmatic pick). */
+  showDropZone?: boolean;
+  /** Images use list rows with a thumbnail chip instead of a separate gallery. */
+  imageRows?: boolean;
   className?: string;
 };
 
@@ -86,6 +90,8 @@ export function MailAttachmentView({
   maxBytes = SEND_MAX_FILE_BYTES,
   accept = ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.zip",
   fileInputRef,
+  showDropZone = false,
+  imageRows = false,
   className = "",
 }: MailAttachmentViewProps) {
   const inputId = useId();
@@ -94,11 +100,15 @@ export function MailAttachmentView({
   const [dragOver, setDragOver] = useState(false);
   const [preview, setPreview] = useState<{ item: AttachmentItem; index: number } | null>(null);
 
-  const showDrop = variant === "compose" && onUploadFiles;
+  const needsHiddenInput = variant === "compose" && onUploadFiles;
+  const showDrop = showDropZone && needsHiddenInput;
   const maxLabel = formatFileSize(maxBytes);
 
-  const listAssets = items.filter((a) => isMailAttachmentRow({ mimeType: a.mimeType, filename: a.filename }));
-  const galleryImages = items.filter((a) => isMailGalleryImage({ mimeType: a.mimeType, filename: a.filename }));
+  const listAssets = imageRows
+    ? items
+    : items.filter((a) => isMailAttachmentRow({ mimeType: a.mimeType, filename: a.filename }));
+  const galleryImages =
+    imageRows ? [] : items.filter((a) => isMailGalleryImage({ mimeType: a.mimeType, filename: a.filename }));
 
   const handleFiles = useCallback(
     (files: FileList | null) => {
@@ -108,26 +118,32 @@ export function MailAttachmentView({
     [disabled, onUploadFiles, uploading],
   );
 
-  if (!items.length && !showDrop) return null;
+  if (!items.length && !needsHiddenInput) return null;
+
+  const hiddenInput = needsHiddenInput ? (
+    <input
+      ref={inputRef}
+      id={inputId}
+      type="file"
+      className="admin-mail-file-input-hidden"
+      tabIndex={-1}
+      multiple
+      disabled={disabled || uploading}
+      accept={accept}
+      onChange={(e) => {
+        handleFiles(e.target.files);
+        e.target.value = "";
+      }}
+    />
+  ) : null;
+
+  if (!items.length) return hiddenInput;
 
   return (
     <div className={`admin-mail-file-picker admin-mail-file-picker--${variant} ${className}`.trim()}>
+      {hiddenInput}
       {showDrop ? (
         <>
-          <input
-            ref={inputRef}
-            id={inputId}
-            type="file"
-            className="admin-mail-file-input-hidden"
-            tabIndex={-1}
-            multiple
-            disabled={disabled || uploading}
-            accept={accept}
-            onChange={(e) => {
-              handleFiles(e.target.files);
-              e.target.value = "";
-            }}
-          />
           <label
             htmlFor={disabled || uploading ? undefined : inputId}
             className={`admin-mail-file-drop ${dragOver ? "admin-mail-file-drop--active" : ""} ${
@@ -277,9 +293,7 @@ function AttachmentRow({
 
   return (
     <li className={`admin-mail-file-row admin-mail-file-row--${kind}`}>
-      <span className="admin-mail-file-row-icon admin-mail-file-row-icon--chip" aria-hidden>
-        <RowIcon kind={kind} />
-      </span>
+      <RowLeading kind={kind} href={href} />
       <div className="admin-mail-file-row-main">
         {canPreview ? (
           <button type="button" className="admin-mail-file-row-name-btn" title={item.filename} onClick={onQuickView}>
@@ -342,6 +356,22 @@ function RowActions({
         </button>
       ) : null}
     </div>
+  );
+}
+
+function RowLeading({ kind, href }: { kind: MailAssetUiKind; href: string | null }) {
+  if (kind === "image" && href) {
+    return (
+      <span className="admin-mail-file-row-icon admin-mail-file-row-icon--thumb" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={href} alt="" />
+      </span>
+    );
+  }
+  return (
+    <span className="admin-mail-file-row-icon admin-mail-file-row-icon--chip" aria-hidden>
+      <RowIcon kind={kind} />
+    </span>
   );
 }
 

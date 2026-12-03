@@ -994,8 +994,10 @@
 }
 
 .admin-mail-file-picker--compose {
-  padding: 0.65rem 1rem 0.35rem;
-  border-bottom: 1px solid var(--compose-hairline, var(--admin-mail-border));
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 0.65rem 1rem 0.85rem;
+  border-top: 1px solid var(--compose-hairline, var(--admin-mail-border));
 }
 
 .admin-mail-file-picker--read {
@@ -1097,6 +1099,23 @@
   border: 1px solid color-mix(in srgb, var(--admin-mail-border) 80%, transparent);
   background: color-mix(in srgb, var(--admin-mail-well) 92%, var(--admin-mail-panel));
   color: color-mix(in srgb, var(--admin-mail-text) 70%, transparent);
+}
+
+.admin-mail-file-row-icon--thumb {
+  flex-shrink: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: calc(var(--admin-mail-r) * 0.65);
+  border: 1px solid color-mix(in srgb, var(--admin-mail-border) 80%, transparent);
+  overflow: hidden;
+  background: var(--admin-mail-well);
+}
+
+.admin-mail-file-row-icon--thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .admin-mail-file-row-main {
@@ -1586,6 +1605,7 @@
   width: 100%;
   max-width: 38rem;
   height: min(92dvh, 36rem);
+  max-height: 96dvh;
   background: var(--admin-mail-panel);
   border-radius: 14px 14px 0 0;
   border: 1px solid var(--compose-hairline);
@@ -1599,7 +1619,13 @@
   animation: admin-mail-compose-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   transition:
     width 0.22s ease,
-    height 0.22s ease;
+    height 0.22s ease,
+    max-height 0.22s ease;
+}
+
+.admin-mail-compose.is-expanded {
+  height: min(96dvh, 52rem);
+  max-height: 96dvh;
 }
 
 @media (min-width: 768px) {
@@ -1612,6 +1638,7 @@
   .admin-mail-compose.is-expanded {
     width: min(54rem, calc(100vw - 2rem));
     height: min(90dvh, 46rem);
+    max-height: 90dvh;
   }
 }
 
@@ -1620,7 +1647,10 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-mail-compose-chrome {
@@ -1845,6 +1875,20 @@
   padding-top: 0.2rem;
 }
 
+.admin-mail-compose-fields--icloud .admin-mail-compose-row {
+  gap: 0.25rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.admin-mail-compose-fields--icloud .admin-mail-compose-row-label {
+  width: auto;
+  min-width: 1.5rem;
+  padding-top: 0.15rem;
+  padding-right: 0.15rem;
+  text-align: right;
+}
+
 .admin-mail-compose-meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -1897,8 +1941,8 @@
 }
 
 .admin-mail-editor--compose {
-  flex: 1;
-  min-height: 0;
+  flex: 1 1 auto;
+  min-height: 12rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;

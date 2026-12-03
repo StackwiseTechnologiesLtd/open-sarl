@@ -422,16 +422,6 @@ export function MailComposeDialog({
         ) : null}
 
         <div className="admin-mail-compose-main">
-          <MailAttachmentView
-            copy={copy}
-            items={attachments}
-            variant="compose"
-            fileInputRef={fileInputRef}
-            disabled={sending}
-            uploading={sending}
-            onUploadFiles={(files) => void onPickFiles(files)}
-            onRemove={(id) => setAttachments((prev) => prev.filter((a) => a.id !== id))}
-          />
           <MailRichEditor
             copy={copy}
             html={html}
@@ -439,6 +429,18 @@ export function MailComposeDialog({
             showToolbar={formatOpen}
             composeFields={composeFields}
             onEditorReady={onEditorReady}
+          />
+          <MailAttachmentView
+            copy={copy}
+            items={attachments}
+            variant="compose"
+            showDropZone={false}
+            imageRows
+            fileInputRef={fileInputRef}
+            disabled={sending}
+            uploading={sending}
+            onUploadFiles={(files) => void onPickFiles(files)}
+            onRemove={(id) => setAttachments((prev) => prev.filter((a) => a.id !== id))}
           />
         </div>
       </div>
