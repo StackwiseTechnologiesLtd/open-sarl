@@ -1628,6 +1628,15 @@
   -webkit-overflow-scrolling: touch;
 }
 
+body.admin-mail-compose-more-open .admin-mail-compose-backdrop.is-more-open .admin-mail-compose-main {
+  pointer-events: none;
+}
+
+body.admin-mail-compose-more-open .admin-mail-compose-editor-scroll,
+body.admin-mail-compose-more-open .admin-mail-editor-prose {
+  pointer-events: none;
+}
+
 .admin-mail-compose-chrome {
   display: flex;
   align-items: center;
@@ -1748,9 +1757,21 @@
   position: relative;
 }
 
+.admin-mail-compose-more-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 2490;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.12);
+  cursor: default;
+}
+
 .admin-mail-compose-more-menu--portal {
   position: fixed;
-  z-index: 1300;
+  z-index: 2500;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   width: min(18rem, calc(100vw - 1.5rem));

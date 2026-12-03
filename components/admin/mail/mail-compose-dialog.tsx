@@ -190,7 +190,7 @@ export function MailComposeDialog({
 
   useEffect(() => {
     function onKey(ev: KeyboardEvent) {
-      if (ev.key === "Escape" && !sending) onClose();
+      if (ev.key === "Escape" && !sending && !moreOpen) onClose();
       if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) {
         ev.preventDefault();
         void send();
@@ -198,7 +198,7 @@ export function MailComposeDialog({
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, send, sending]);
+  }, [moreOpen, onClose, send, sending]);
 
   function applyBodyTemplate(t: MailTemplate) {
     setHtml(t.html);
@@ -268,7 +268,7 @@ export function MailComposeDialog({
 
   return (
     <div
-      className="admin-mail-compose-backdrop"
+      className={`admin-mail-compose-backdrop${moreOpen ? " is-more-open" : ""}`}
       role="presentation"
       onClick={() => {
         if (!sending) onClose();
@@ -360,17 +360,6 @@ export function MailComposeDialog({
               >
                 <Ellipsis className="h-5 w-5" aria-hidden strokeWidth={1.75} />
               </button>
-              <MailComposeMoreMenu
-                copy={copy}
-                open={moreOpen}
-                anchorRef={moreButtonRef}
-                onClose={() => setMoreOpen(false)}
-                templates={tpls}
-                signatures={sigs}
-                onApplyTemplate={applyBodyTemplate}
-                onApplySignature={applySignature}
-                onTemplatesChanged={onTemplatesChanged}
-              />
             </div>
             <button
               type="button"
@@ -418,6 +407,17 @@ export function MailComposeDialog({
           />
         </div>
       </div>
+      <MailComposeMoreMenu
+        copy={copy}
+        open={moreOpen}
+        anchorRef={moreButtonRef}
+        onClose={() => setMoreOpen(false)}
+        templates={tpls}
+        signatures={sigs}
+        onApplyTemplate={applyBodyTemplate}
+        onApplySignature={applySignature}
+        onTemplatesChanged={onTemplatesChanged}
+      />
     </div>
   );
 }

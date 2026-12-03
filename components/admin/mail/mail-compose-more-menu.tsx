@@ -65,12 +65,19 @@ export function MailComposeMoreMenu({
     const spaceAbove = rect.top - gap - 12;
     let top: number;
     let maxHeight: number;
-    if (spaceBelow >= 200 || spaceBelow >= spaceAbove) {
+    const preferAbove = rect.top > window.innerHeight * 0.42;
+    if (preferAbove && spaceAbove >= 140) {
+      maxHeight = Math.min(maxH, spaceAbove);
+      top = Math.max(12, rect.top - gap - maxHeight);
+    } else if (spaceBelow >= 140 && spaceBelow >= spaceAbove) {
       top = rect.bottom + gap;
       maxHeight = Math.min(maxH, spaceBelow);
     } else {
-      maxHeight = Math.min(maxH, spaceAbove);
-      top = rect.top - gap - maxHeight;
+      maxHeight = Math.min(maxH, Math.max(spaceAbove, spaceBelow));
+      top =
+        spaceAbove >= spaceBelow
+          ? Math.max(12, rect.top - gap - maxHeight)
+          : rect.bottom + gap;
     }
     setPos({ top, left, maxHeight });
   }, [anchorRef]);
@@ -92,6 +99,14 @@ export function MailComposeMoreMenu({
     setFormError(null);
     onClose();
   }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    document.body.classList.add("admin-mail-compose-more-open");
+    return () => {
+      document.body.classList.remove("admin-mail-compose-more-open");
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -174,10 +189,18 @@ export function MailComposeMoreMenu({
   if (!mounted || !open || !pos) return null;
 
   return createPortal(
+  <>
+    <button
+      type="button"
+      className="admin-mail-compose-more-scrim"
+      aria-label={copy.composeMoreClose}
+      onClick={closePanel}
+    />
     <div
       ref={panelRef}
       className="admin-mail-compose-more-menu admin-mail-compose-more-menu--portal"
       role="dialog"
+      aria-modal="true"
       aria-label={copy.composeMore}
       style={{ top: pos.top, left: pos.left, maxHeight: pos.maxHeight }}
     >
@@ -264,7 +287,8 @@ export function MailComposeMoreMenu({
           </div>
         </form>
       )}
-    </div>,
+    </div>
+  </>,
     document.body,
   );
 }
