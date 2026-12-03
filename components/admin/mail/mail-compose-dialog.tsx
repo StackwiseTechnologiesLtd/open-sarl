@@ -4,14 +4,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { MailChipInput } from "@/components/admin/mail/mail-chip-input";
 import {
-  IconClose,
-  IconComposeExpand,
-  IconMoreHorizontal,
-  IconPaperclip,
-  IconRedo,
-  IconSend,
-  IconUndo,
-} from "@/components/admin/mail/mail-icons";
+  Ellipsis,
+  Maximize2,
+  Minimize2,
+  Paperclip,
+  Redo2,
+  Send,
+  Undo2,
+  X,
+} from "lucide-react";
 import { MailRichEditor } from "@/components/admin/mail/mail-rich-editor";
 import {
   MailAttachmentChips,
@@ -296,7 +297,7 @@ export function MailComposeDialog({
               disabled={sending}
               aria-label={copy.close}
             >
-              <IconClose size={16} />
+              <X className="h-4 w-4" aria-hidden strokeWidth={1.75} />
             </button>
             <button
               type="button"
@@ -304,7 +305,11 @@ export function MailComposeDialog({
               onClick={() => setExpanded((v) => !v)}
               aria-label={expanded ? copy.composeCollapse : copy.composeExpand}
             >
-              <IconComposeExpand expanded={expanded} size={18} />
+              {expanded ? (
+                <Minimize2 className="h-[1.125rem] w-[1.125rem]" aria-hidden strokeWidth={1.75} />
+              ) : (
+                <Maximize2 className="h-[1.125rem] w-[1.125rem]" aria-hidden strokeWidth={1.75} />
+              )}
             </button>
             <span className="admin-mail-compose-chrome-divider" aria-hidden="true" />
             <button
@@ -314,7 +319,7 @@ export function MailComposeDialog({
               aria-label="Undo"
               onClick={runUndo}
             >
-              <IconUndo />
+              <Undo2 className="h-[1.125rem] w-[1.125rem]" aria-hidden strokeWidth={1.75} />
             </button>
             <button
               type="button"
@@ -323,7 +328,7 @@ export function MailComposeDialog({
               aria-label="Redo"
               onClick={runRedo}
             >
-              <IconRedo />
+              <Redo2 className="h-[1.125rem] w-[1.125rem]" aria-hidden strokeWidth={1.75} />
             </button>
           </div>
 
@@ -347,7 +352,7 @@ export function MailComposeDialog({
               aria-label={copy.attachFiles}
               onClick={() => fileInputRef.current?.click()}
             >
-              <IconPaperclip />
+              <Paperclip className="h-5 w-5" aria-hidden strokeWidth={1.75} />
             </button>
             <button
               type="button"
@@ -366,7 +371,7 @@ export function MailComposeDialog({
                 aria-label={copy.composeMore}
                 onClick={() => setMoreOpen((v) => !v)}
               >
-                <IconMoreHorizontal />
+                <Ellipsis className="h-5 w-5" aria-hidden strokeWidth={1.75} />
               </button>
               {moreOpen ? (
                 <div className="admin-mail-compose-more-menu" role="menu">
@@ -412,7 +417,7 @@ export function MailComposeDialog({
               {sending ? (
                 <span className="admin-mail-compose-send-spinner" aria-hidden="true" />
               ) : (
-                <IconSend />
+                <Send className="h-5 w-5" aria-hidden strokeWidth={1.75} />
               )}
             </button>
           </div>

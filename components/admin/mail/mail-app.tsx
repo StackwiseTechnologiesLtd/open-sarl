@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminDashboardBar } from "@/components/admin/admin-dashboard-bar";
 import { MailAttachmentChips } from "@/components/admin/mail/mail-attachment-chips";
 import { MailComposeDialog } from "@/components/admin/mail/mail-compose-dialog";
-import { IconChevronBack, IconForward, IconRefresh, IconReply } from "@/components/admin/mail/mail-icons";
+import { ChevronLeft, Forward, RefreshCw, Reply } from "lucide-react";
 import { useAdminMailAuth } from "@/lib/admin/use-admin-mail-auth";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { mailUiCopy, type MailUiCopy } from "@/lib/mail/ui-copy";
@@ -295,7 +295,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                   aria-label={listRefreshing ? copy.refreshing : copy.refresh}
                   title={copy.refresh}
                 >
-                  <IconRefresh />
+                  <RefreshCw className="h-5 w-5" aria-hidden strokeWidth={1.75} />
                 </button>
               </div>
             </div>
@@ -358,7 +358,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 onClick={() => setMobilePane("list")}
                 aria-label={copy.backList}
               >
-                <IconChevronBack size={20} />
+                <ChevronLeft className="h-5 w-5" aria-hidden strokeWidth={1.75} />
                 <span>{copy.backList}</span>
               </button>
               {displayMessage ? (
@@ -370,11 +370,11 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             {displayMessage ? (
               <div className="admin-mail-read-actions admin-mail-desktop-only" role="toolbar" aria-label={copy.title}>
                 <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("reply", displayMessage)}>
-                  <IconReply size={16} />
+                  <Reply className="h-4 w-4" aria-hidden strokeWidth={1.75} />
                   <span>{copy.reply}</span>
                 </button>
                 <button type="button" className="admin-mail-action is-ghost" onClick={() => openCompose("forward", displayMessage)}>
-                  <IconForward size={16} />
+                  <Forward className="h-4 w-4" aria-hidden strokeWidth={1.75} />
                   <span>{copy.forward}</span>
                 </button>
                 <button type="button" className="admin-mail-action is-primary" onClick={() => void archiveMessage()}>
@@ -434,7 +434,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 className="admin-mail-pill"
                 onClick={() => openCompose("reply", displayMessage)}
               >
-                <IconReply />
+                <Reply className="h-[1.125rem] w-[1.125rem]" aria-hidden strokeWidth={1.75} />
                 <span>{copy.reply}</span>
               </button>
               <button
@@ -442,7 +442,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 className="admin-mail-pill"
                 onClick={() => openCompose("forward", displayMessage)}
               >
-                <IconForward />
+                <Forward className="h-[1.125rem] w-[1.125rem]" aria-hidden strokeWidth={1.75} />
                 <span>{copy.forward}</span>
               </button>
               <button type="button" className="admin-mail-pill is-accent" onClick={() => void archiveMessage()}>

@@ -6,6 +6,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Underline from "@tiptap/extension-underline";
 import Placeholder from "@tiptap/extension-placeholder";
+import { Link2, List } from "lucide-react";
 import type { MailUiCopy } from "@/lib/mail/ui-copy";
 
 const MailEditorContext = createContext<Editor | null>(null);
@@ -101,15 +102,7 @@ function MailEditorToolbar({
           aria-expanded={linkOpen}
           onClick={openLinkEditor}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path
-              d="M6.5 10.5 9.5 7.5m-4-1.5L8.1 3.9a2 2 0 1 1 2.8 2.8L5.3 12.3a2 2 0 1 1-2.8-2.8L6.5 6.5"
-              stroke="currentColor"
-              strokeWidth="1.25"
-              fill="none"
-              strokeLinecap="round"
-            />
-          </svg>
+          <Link2 className="h-4 w-4" aria-hidden strokeWidth={1.75} />
         </button>
         <button
           type="button"
@@ -119,12 +112,7 @@ function MailEditorToolbar({
           aria-pressed={editor.isActive("bulletList")}
           onClick={() => editor.chain().focus().toggleBulletList().run()}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <circle cx="2.5" cy="4" r="1" fill="currentColor" />
-            <circle cx="2.5" cy="8" r="1" fill="currentColor" />
-            <circle cx="2.5" cy="12" r="1" fill="currentColor" />
-            <path d="M5 4h10M5 8h10M5 12h10" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
-          </svg>
+          <List className="h-4 w-4" aria-hidden strokeWidth={1.75} />
         </button>
       </div>
       {linkOpen ? (

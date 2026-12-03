@@ -1,42 +1,24 @@
 import type { ReactNode } from "react";
+import { Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { letterArt } from "@/lib/brand-export";
 import { correspondence, stationeryFooterItems } from "@/lib/brand-guide";
 
+const lucideFootProps = { "aria-hidden": true, strokeWidth: 1.75 } as const;
+
 export function PinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"
-      />
-    </svg>
-  );
+  return <MapPin {...lucideFootProps} />;
 }
 
 export function MailIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
-      />
-    </svg>
-  );
+  return <Mail {...lucideFootProps} />;
 }
 
 export function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1L6.6 10.8z"
-      />
-    </svg>
-  );
+  return <Phone {...lucideFootProps} />;
 }
 
-const footerIcons = [PinIcon, PhoneIcon, MailIcon] as const;
+const footerIcons: LucideIcon[] = [MapPin, Phone, Mail];
 
 export function StationerySheet({
   children,
@@ -85,7 +67,7 @@ export function StationerySheet({
             const Icon = footerIcons[index];
             return (
               <span key={label} className="stat-foot-item">
-                <Icon />
+                <Icon {...lucideFootProps} />
                 <span>{label}</span>
               </span>
             );
