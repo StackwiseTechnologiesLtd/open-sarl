@@ -111,7 +111,7 @@ npm run deploy:mail-worker
 - **`wrangler.jsonc`** already defines `send_email` → `EMAIL` with `remote: true` for local dev.
 - **`MAIL_INGEST_SECRET`** must match on **`open-sarl`** and **`open-sarl-mail`**. `npm run secrets:push` (with `MAIL_INGEST_SECRET` in `.env`) updates **both** Workers.
 
-Local dev: `npm run mail:seed-dev` while `npm run dev:vinext` is running (uses `.data/mail/` or local D1).
+Local dev (optional sample message): `npm run mail:seed-dev` while `npm run dev:vinext` is running. Remove test rows later with `npm run mail:purge-demo` (add `-- --remote` for production D1).
 
 Outbound compose, contact form, and admin OTP use **Cloudflare Email Sending** (`send_email` / `EMAIL` binding). Vinext deploy must declare `EMAIL: bindings.sendEmail()` in `cloudflare.config.ts` (not only `wrangler.jsonc`). Smoke send: `npm run mail:smoke-send`.
 
