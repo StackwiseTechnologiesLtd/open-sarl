@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminDashboardBar } from "@/components/admin/admin-dashboard-bar";
-import { MailAttachmentChips } from "@/components/admin/mail/mail-attachment-chips";
+import { MailAttachmentView } from "@/components/admin/mail/mail-attachment-view";
 import { MailComposeDialog } from "@/components/admin/mail/mail-compose-dialog";
 import { ChevronLeft, Forward, RefreshCw, Reply } from "lucide-react";
 import { useAdminMailAuth } from "@/lib/admin/use-admin-mail-auth";
@@ -407,7 +407,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                 {displayMessage.attachments?.length ? (
                   <div className="admin-mail-read-attachments">
                     <p className="admin-mail-read-attachments-label">{copy.attachmentsHeading}</p>
-                    <MailAttachmentChips
+                    <MailAttachmentView
                       copy={copy}
                       items={displayMessage.attachments}
                       variant="read"

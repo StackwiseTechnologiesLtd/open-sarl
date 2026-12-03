@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 import { MailRichEditor } from "@/components/admin/mail/mail-rich-editor";
 import {
-  MailAttachmentChips,
+  MailAttachmentView,
   type ComposeAttachmentDraft,
-} from "@/components/admin/mail/mail-attachment-chips";
+} from "@/components/admin/mail/mail-attachment-view";
 import { attachmentsTotalValid, canAddMoreAttachments, fileToOutboundAttachment } from "@/lib/mail/attachments-client";
 import type { OutboundAttachmentInput } from "@/lib/mail/attachments";
 import { validateComposeFields, type ComposeValidationError } from "@/lib/mail/compose-validate";
@@ -337,14 +337,6 @@ export function MailComposeDialog({
           </h2>
 
           <div className="admin-mail-compose-chrome-right">
-            <input
-              ref={fileInputRef}
-              type="file"
-              className="sr-only"
-              multiple
-              accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.zip"
-              onChange={(e) => void onPickFiles(e.target.files)}
-            />
             <button
               type="button"
               className="admin-mail-compose-icon"
@@ -430,11 +422,15 @@ export function MailComposeDialog({
         ) : null}
 
         <div className="admin-mail-compose-main">
-          <MailAttachmentChips
+          <MailAttachmentView
             copy={copy}
             items={attachments}
-            onRemove={(id) => setAttachments((prev) => prev.filter((a) => a.id !== id))}
             variant="compose"
+            fileInputRef={fileInputRef}
+            disabled={sending}
+            uploading={sending}
+            onUploadFiles={(files) => void onPickFiles(files)}
+            onRemove={(id) => setAttachments((prev) => prev.filter((a) => a.id !== id))}
           />
           <MailRichEditor
             copy={copy}
