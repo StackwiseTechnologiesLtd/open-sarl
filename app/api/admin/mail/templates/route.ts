@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { requireAdminApiSession } from "@/lib/admin-api-auth";
-import { defaultMailTemplates } from "@/lib/mail/templates";
+import { listMailTemplatesWithSignatures } from "@/lib/mail/signatures-store";
 
 export async function GET() {
   const denied = await requireAdminApiSession();
   if (denied) return denied;
-  return NextResponse.json({ items: defaultMailTemplates });
+  const items = await listMailTemplatesWithSignatures();
+  return NextResponse.json({ items });
 }
