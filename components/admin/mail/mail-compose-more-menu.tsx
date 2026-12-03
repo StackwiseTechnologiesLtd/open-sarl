@@ -86,24 +86,23 @@ export function MailComposeMoreMenu({
     };
   }, [open, placePanel]);
 
-  useEffect(() => {
-    if (!open) {
-      setMode("list");
-      setEditId(null);
-      setFormError(null);
-    }
-  }, [open]);
+  const closePanel = useCallback(() => {
+    setMode("list");
+    setEditId(null);
+    setFormError(null);
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
     function onKey(ev: KeyboardEvent) {
-      if (ev.key === "Escape") onClose();
+      if (ev.key === "Escape") closePanel();
     }
     function onPointer(ev: MouseEvent) {
       const t = ev.target as Node;
       if (anchorRef.current?.contains(t)) return;
       if (panelRef.current?.contains(t)) return;
-      onClose();
+      closePanel();
     }
     window.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onPointer);
@@ -111,7 +110,7 @@ export function MailComposeMoreMenu({
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onPointer);
     };
-  }, [open, onClose, anchorRef]);
+  }, [open, anchorRef, closePanel]);
 
   function startCreate() {
     setEditId(null);
@@ -150,7 +149,7 @@ export function MailComposeMoreMenu({
   }
 
   async function removeSignature(id: string) {
-    if (!window.confirm(copy.signatureDelete)) return;
+    if (!window.confirm(copy.signatureDeleteConfirm)) return;
     setBusy(true);
     const res = await fetch(`/api/admin/mail/signatures/${id}`, { method: "DELETE", credentials: "include" });
     setBusy(false);
@@ -184,7 +183,7 @@ export function MailComposeMoreMenu({
     >
       <header className="admin-mail-compose-more-head">
         <span className="admin-mail-compose-more-head-title">{copy.composeMore}</span>
-        <button type="button" className="admin-mail-compose-more-close" onClick={onClose} aria-label={copy.composeMoreClose}>
+        <button type="button" className="admin-mail-compose-more-close" onClick={closePanel} aria-label={copy.composeMoreClose}>
           <X className="h-4 w-4" strokeWidth={1.75} />
         </button>
       </header>

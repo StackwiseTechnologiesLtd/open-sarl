@@ -23,6 +23,7 @@ import type { OutboundAttachmentInput } from "@/lib/mail/attachments";
 import { validateComposeFields, type ComposeValidationError } from "@/lib/mail/compose-validate";
 import type { MailTemplate } from "@/lib/mail/types";
 import type { MailUiCopy } from "@/lib/mail/ui-copy";
+import { MailComposeMoreMenu } from "@/components/admin/mail/mail-compose-more-menu";
 import { contactEmail } from "@/lib/site";
 
 function errorMessage(copy: MailUiCopy, code: ComposeValidationError | string | undefined): string {
@@ -57,6 +58,7 @@ export function MailComposeDialog({
   replySubject,
   replyBody,
   templates,
+  onTemplatesChanged,
 }: {
   copy: MailUiCopy;
   open: boolean;
@@ -66,9 +68,11 @@ export function MailComposeDialog({
   replySubject?: string;
   replyBody?: string;
   templates: MailTemplate[];
+  onTemplatesChanged: () => void | Promise<void>;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [to, setTo] = useState(replyTo ?? "");
   const [cc, setCc] = useState("");
@@ -196,24 +200,14 @@ export function MailComposeDialog({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, send, sending]);
 
-  useEffect(() => {
-    function onPointer(ev: MouseEvent) {
-      if (!moreOpen) return;
-      const target = ev.target as Node;
-      if (dialogRef.current?.querySelector(".admin-mail-compose-more")?.contains(target)) return;
-      setMoreOpen(false);
-    }
-    document.addEventListener("mousedown", onPointer);
-    return () => document.removeEventListener("mousedown", onPointer);
-  }, [moreOpen]);
+  function applyBodyTemplate(t: MailTemplate) {
+    setHtml(t.html);
+    if (!subject.trim() && t.title) setSubject(t.title);
+    setMoreOpen(false);
+  }
 
-  function applyTemplate(t: MailTemplate) {
-    if (t.kind === "signature") {
-      setHtml((h) => `${h}<br><br>${t.html}`);
-    } else {
-      setHtml(t.html);
-      if (!subject.trim() && t.title) setSubject(t.title);
-    }
+  function applySignature(t: MailTemplate) {
+    setHtml((h) => `${h}<br><br>${t.html}`);
     setMoreOpen(false);
   }
 
@@ -357,6 +351,7 @@ export function MailComposeDialog({
             </button>
             <div className="admin-mail-compose-more">
               <button
+                ref={moreButtonRef}
                 type="button"
                 className="admin-mail-compose-icon"
                 aria-expanded={moreOpen}
@@ -365,38 +360,17 @@ export function MailComposeDialog({
               >
                 <Ellipsis className="h-5 w-5" aria-hidden strokeWidth={1.75} />
               </button>
-              {moreOpen ? (
-                <div className="admin-mail-compose-more-menu" role="menu">
-                  {tpls.length ? (
-                    <>
-                      <p className="admin-mail-compose-more-heading">{copy.templates}</p>
-                      <ul>
-                        {tpls.map((t) => (
-                          <li key={t.id} role="none">
-                            <button type="button" role="menuitem" onClick={() => applyTemplate(t)}>
-                              {t.title}
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : null}
-                  {sigs.length ? (
-                    <>
-                      <p className="admin-mail-compose-more-heading">{copy.signatures}</p>
-                      <ul>
-                        {sigs.map((t) => (
-                          <li key={t.id} role="none">
-                            <button type="button" role="menuitem" onClick={() => applyTemplate(t)}>
-                              {t.title}
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : null}
-                </div>
-              ) : null}
+              <MailComposeMoreMenu
+                copy={copy}
+                open={moreOpen}
+                anchorRef={moreButtonRef}
+                onClose={() => setMoreOpen(false)}
+                templates={tpls}
+                signatures={sigs}
+                onApplyTemplate={applyBodyTemplate}
+                onApplySignature={applySignature}
+                onTemplatesChanged={onTemplatesChanged}
+              />
             </div>
             <button
               type="button"
