@@ -123,6 +123,13 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
     };
   }, [authed, folder, loadFolder, isDesktop]);
 
+  const reloadTemplates = useCallback(async () => {
+    const res = await fetch("/api/admin/mail/templates", { credentials: "include" });
+    if (!res.ok) return;
+    const data = (await res.json()) as { items: MailTemplate[] };
+    setTemplates(data.items ?? []);
+  }, []);
+
   useEffect(() => {
     if (!authed) return;
     let cancelled = false;
@@ -460,6 +467,7 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
           copy={copy}
           open
           templates={templates}
+          onTemplatesChanged={reloadTemplates}
           onClose={() => setComposeOpen(false)}
           onSent={onMailSent}
           replyTo={replyContext.to}
