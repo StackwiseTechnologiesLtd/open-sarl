@@ -20,12 +20,8 @@ export function AdminDashboardBar({
 }) {
   return (
     <header className="admin-dashboard-bar">
-      <Link href={`/${locale}`} className="admin-dashboard-bar-brand">
+      <Link href={`/${locale}`} className="admin-dashboard-bar-brand" aria-label={dict.ui.brandName}>
         <Logo tone="brand" height={28} />
-        <span className="admin-dashboard-bar-titles">
-          <span className="admin-dashboard-bar-kicker">{copy.dashboardKicker}</span>
-          <span className="admin-dashboard-bar-workspace">{copy.workspace}</span>
-        </span>
       </Link>
       <nav className="admin-dashboard-bar-nav" aria-label={copy.dashboardNavLabel}>
         <Link
@@ -44,7 +40,7 @@ export function AdminDashboardBar({
         </Link>
       </nav>
       <div className="admin-dashboard-bar-tools">
-        <AdminSignOutButton locale={locale} dict={dict} className="admin-dashboard-bar-signout" />
+        <AdminSignOutButton locale={locale} dict={dict} iconOnly className="admin-dashboard-bar-signout" />
       </div>
     </header>
   );

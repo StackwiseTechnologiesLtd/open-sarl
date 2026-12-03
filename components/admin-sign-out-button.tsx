@@ -1,5 +1,6 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -7,10 +8,12 @@ export function AdminSignOutButton({
   dict,
   locale,
   className = "",
+  iconOnly = false,
 }: {
   dict: Dictionary;
   locale: Locale;
   className?: string;
+  iconOnly?: boolean;
 }) {
   const router = useRouter();
 
@@ -21,8 +24,18 @@ export function AdminSignOutButton({
   }
 
   return (
-    <button type="button" className={className} onClick={() => void signOut()}>
-      {dict.adminAuth.signOut}
+    <button
+      type="button"
+      className={className}
+      onClick={() => void signOut()}
+      aria-label={dict.adminAuth.signOut}
+      title={dict.adminAuth.signOut}
+    >
+      {iconOnly ? (
+        <LogOut className="h-[1.125rem] w-[1.125rem]" aria-hidden strokeWidth={1.75} />
+      ) : (
+        dict.adminAuth.signOut
+      )}
     </button>
   );
 }
