@@ -1,14 +1,4 @@
-<h1 align="center">
-  <img
-    src="public/images/open-logo-mark.svg"
-    alt=""
-    width="37"
-    height="52"
-    align="absmiddle"
-    style="vertical-align: middle; margin-right: 0.4rem;"
-  />
-  <span style="vertical-align: middle;">OPEN</span>
-</h1>
+# ![](public/images/open-logo-mark.svg)OPEN
 
 # OPEN FAQ
 
@@ -61,7 +51,7 @@ No construction fleet. No credit line. No “download our platform.” You write
 
 The **infrastructure advisory branch of OPEN SARL**, based in Kinshasa. Preparation, structuring, and delivery support for strategic programmes serving public authorities.
 
-The public line is: *from infrastructure priorities to bankable, implementable projects.*
+The public line is: _from infrastructure priorities to bankable, implementable projects._
 
 ### How do you pronounce it?
 
@@ -75,14 +65,14 @@ No. OPEN does not pour concrete, own graders, or bid to build the kilometre. It 
 
 No, no, no, and no.
 
-| Thing people confuse OPEN with | What OPEN actually is |
-| --- | --- |
-| Contractor / EPC | Advisory. The works contract belongs to a builder. |
-| Bank or DFI | OPEN does not lend. It helps a programme become something a financier can look at. |
-| Donor or IFI | Partners of record remain the EU, World Bank, AfDB, KfW, AFD, USAID, and whoever else is actually funding. |
-| The PIU / UGP itself | OPEN can sit **inside** a PIU or a ministerial team as support. It does not replace the public owner. |
-| NGO / advocacy shop | The posture is independent advisory for public authorities, centred on public value, governance, and results. |
-| A client portal or SaaS | This repository is the **public website**. Browsing it does not create an account. |
+| Thing people confuse OPEN with | What OPEN actually is                                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Contractor / EPC               | Advisory. The works contract belongs to a builder.                                                            |
+| Bank or DFI                    | OPEN does not lend. It helps a programme become something a financier can look at.                            |
+| Donor or IFI                   | Partners of record remain the EU, World Bank, AfDB, KfW, AFD, USAID, and whoever else is actually funding.    |
+| The PIU / UGP itself           | OPEN can sit **inside** a PIU or a ministerial team as support. It does not replace the public owner.         |
+| NGO / advocacy shop            | The posture is independent advisory for public authorities, centred on public value, governance, and results. |
+| A client portal or SaaS        | This repository is the **public website**. Browsing it does not create an account.                            |
 
 ### Is OPEN only the website?
 
@@ -184,12 +174,12 @@ No. Engagements go through the firm, in writing, to `contact@open-consulting.fr`
 
 The site describes four ways of working. They can sequence. They are not four logos for the same slideshow.
 
-| Mode | What it is for |
-| --- | --- |
-| Short advisory missions | Diagnostic, prioritisation, and a briefing to decision-makers. |
-| Project preparation | From concept to feasibility: coordination of studies, packaging, structuring. |
-| Embedded advisory | Support inside a PIU / UGP or a ministerial project team. |
-| Joint delivery | Work alongside international firms and multidisciplinary experts when the mandate needs them. |
+| Mode                    | What it is for                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| Short advisory missions | Diagnostic, prioritisation, and a briefing to decision-makers.                                |
+| Project preparation     | From concept to feasibility: coordination of studies, packaging, structuring.                 |
+| Embedded advisory       | Support inside a PIU / UGP or a ministerial project team.                                     |
+| Joint delivery          | Work alongside international firms and multidisciplinary experts when the mandate needs them. |
 
 ### How long is “short”?
 
@@ -258,12 +248,12 @@ The public owner’s programme comes first. OPEN is the advisor. Joint-delivery 
 
 Four priorities are on the site. Hybrids exist in real life; say which problem is primary.
 
-| Sector | What OPEN is set up to structure |
-| --- | --- |
-| Transport and logistics | Corridors, the institutions around them, and the investment choices that make a corridor more than a line on a map. |
-| Energy | Power systems and the production and distribution networks that have to match demand, utilities, and financiers. |
-| Water and sanitation | Hydraulic infrastructure and the essential services attached to it. |
-| Urban and territorial infrastructure | City and regional investments that cut across more than one agency. |
+| Sector                               | What OPEN is set up to structure                                                                                    |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Transport and logistics              | Corridors, the institutions around them, and the investment choices that make a corridor more than a line on a map. |
+| Energy                               | Power systems and the production and distribution networks that have to match demand, utilities, and financiers.    |
+| Water and sanitation                 | Hydraulic infrastructure and the essential services attached to it.                                                 |
+| Urban and territorial infrastructure | City and regional investments that cut across more than one agency.                                                 |
 
 ### Will this work for a hospital, a school, or a digital backbone?
 
@@ -339,14 +329,14 @@ No. Professional integrity is an operating principle. If OPEN’s name is on a m
 
 This repository is the public site: a Next.js app in French and English.
 
-| Path | What it is |
-| --- | --- |
-| `/` | Redirects to `/fr` or `/en` from the browser language. English if the first language is `en`; otherwise French. |
-| `/fr`, `/en` | Home: services, positioning, principles, outputs, sectors, ways of working, contact. |
-| `/fr/brochure`, `/en/brochure` | Capability statement. **Save as PDF** prints the page. |
-| `/fr/mentions-legales`, `/en/mentions-legales` | Legal notice. |
-| `/fr/confidentialite`, `/en/confidentialite` | Privacy. |
-| Anything else | A not-found page, in the locale you were in. |
+| Path                                           | What it is                                                                                                      |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `/`                                            | Redirects to `/fr` or `/en` from the browser language. English if the first language is `en`; otherwise French. |
+| `/fr`, `/en`                                   | Home: services, positioning, principles, outputs, sectors, ways of working, contact.                            |
+| `/fr/brochure`, `/en/brochure`                 | Capability statement. **Save as PDF** prints the page.                                                          |
+| `/fr/mentions-legales`, `/en/mentions-legales` | Legal notice.                                                                                                   |
+| `/fr/confidentialite`, `/en/confidentialite`   | Privacy.                                                                                                        |
+| Anything else                                  | A not-found page, in the locale you were in.                                                                    |
 
 ### Is there a client login?
 
@@ -616,17 +606,19 @@ Do not commit mandate files, contact inboxes, or credentials. The contact addres
 
 ## 18. Still stuck?
 
-| I am… | Do this |
-| --- | --- |
+| I am…                                   | Do this                                                                                             |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | A ministry, governorate, agency, or PIU | Email [contact@open-consulting.fr](mailto:contact@open-consulting.fr) — subject “Discuss a project” |
-| Looking for the paper version | `/fr/brochure` or `/en/brochure`, then save as PDF |
-| A firm that wants to partner | Same address — subject “Partner with OPEN” |
-| Applying | Same address — subject “Careers” / “Recrutement” |
-| Asking about an email you already sent | Same address — access, correction, or deletion |
-| A journalist | Same address — do not invent a client list from this FAQ |
-| An engineer | `README.md` (this file), `lib/i18n.ts`, `app/[locale]/` |
-| Sure this FAQ is wrong | The **live site, the legal notice, and the signed mandate** win; send a correction |
+| Looking for the paper version           | `/fr/brochure` or `/en/brochure`, then save as PDF                                                  |
+| A firm that wants to partner            | Same address — subject “Partner with OPEN”                                                          |
+| Applying                                | Same address — subject “Careers” / “Recrutement”                                                    |
+| Asking about an email you already sent  | Same address — access, correction, or deletion                                                      |
+| A journalist                            | Same address — do not invent a client list from this FAQ                                            |
+| An engineer                             | `README.md` (this file), `lib/i18n.ts`, `app/[locale]/`                                             |
+| Sure this FAQ is wrong                  | The **live site, the legal notice, and the signed mandate** win; send a correction                  |
 
 **OPEN — from infrastructure priorities to bankable, implementable projects.** Put the decision in a brief a committee can use. Name the owner. Leave the risks visible.
 
 Kinshasa. `contact@open-consulting.fr`.
+
+last edited on Saturday Dec 5th 2026
