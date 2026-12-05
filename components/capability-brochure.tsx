@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DocumentA4Viewport } from "@/components/document-a4-viewport";
 import { OpenDocumentSheet } from "@/components/open-document-sheet";
 import { adminBrandingPath } from "@/lib/admin-routes";
+import { documentSharePath } from "@/lib/documents";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { contactEmail, mailHref } from "@/lib/i18n";
 
@@ -30,6 +31,8 @@ function BrochureToolbarLinks({
       <div className="brochure-toolbar flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         <nav className="flex flex-wrap gap-x-4 gap-y-2">
           <Link href={home}>{b.back}</Link>
+          <Link href={documentSharePath(locale, "capability-us-drc-en")}>{b.viewOfficialEn}</Link>
+          <Link href={documentSharePath(locale, "capability-bilingual")}>{b.viewOfficialBilingual}</Link>
           <a href={mailHref(locale, "partner")}>{dict.cta.partner}</a>
         </nav>
       </div>
@@ -38,15 +41,15 @@ function BrochureToolbarLinks({
 
   const links = embedded ? (
     <>
-      <a href={`${branding}#documents-pdfs`}>{b.viewOfficialEn}</a>
-      <a href={`${branding}#documents-pdfs`}>{b.viewOfficialBilingual}</a>
+      <a href={documentSharePath(locale, "capability-us-drc-en")}>{b.viewOfficialEn}</a>
+      <a href={documentSharePath(locale, "capability-bilingual")}>{b.viewOfficialBilingual}</a>
       <a href={`${branding}#documents-templates`}>{b.templatesLink}</a>
       <a href={home}>{b.back}</a>
     </>
   ) : (
     <>
-      <Link href={`${branding}#documents-pdfs`}>{b.viewOfficialEn}</Link>
-      <Link href={`${branding}#documents-pdfs`}>{b.viewOfficialBilingual}</Link>
+      <Link href={documentSharePath(locale, "capability-us-drc-en")}>{b.viewOfficialEn}</Link>
+      <Link href={documentSharePath(locale, "capability-bilingual")}>{b.viewOfficialBilingual}</Link>
       <Link href={`${branding}#documents`}>{v.allDocuments}</Link>
       <Link href={`${branding}#documents-templates`}>{b.templatesLink}</Link>
       <Link href={home}>{b.back}</Link>

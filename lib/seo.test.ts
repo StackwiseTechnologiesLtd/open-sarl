@@ -13,6 +13,8 @@ describe("seo discovery", () => {
     const disallow = disallowForCrawlers();
     expect(disallow).toContain("/fr/admin/");
     expect(disallow).toContain("/en/admin/");
+    expect(disallow).toContain("/fr/share/");
+    expect(disallow).toContain("/en/share/");
     expect(disallow).not.toContain("/fr/portfolio");
   });
 

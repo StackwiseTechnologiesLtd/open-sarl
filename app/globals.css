@@ -2096,6 +2096,30 @@ button:focus-visible {
   padding-top: 0.25rem;
 }
 
+.doc-a4-share-copy {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.doc-a4-share-copy:hover {
+  text-decoration: underline;
+}
+
+.doc-a4-share-url {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+
 .doc-a4-toolbar-note {
   margin: 0;
   font-size: 0.8125rem;

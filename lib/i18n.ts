@@ -720,7 +720,7 @@ const dictionaries = {
       viewOfficialEn: "Voir le PDF officiel (EN) dans le navigateur",
       viewOfficialBilingual: "Voir le PDF bilingue dans le navigateur",
       officialNote:
-        "Le PDF fourni par OPEN reste la référence pour les appels d'offres et partenaires. La version web ci-dessous reprend la charte documentaire (page de garde + pages intérieures) pour impression ou export navigateur.",
+        "Les notes officielles s’ouvrent sur la papeterie OPEN. La lecture et le PDF téléchargé portent le même en-tête, le filigrane et le pied de page.",
       print: "Imprimer / PDF (version web)",
       templatesLink: "Modèles documentaires",
       toolbarMore: "Autres options et liens",
@@ -829,12 +829,18 @@ const dictionaries = {
       titles: {
         capabilityUsDrcEn: "Capability Statement : US / RDC (EN)",
         capabilityBilingual: "Capability Statement : bilingue EN / FR",
+        projectSheetsDonor: "Fiches projets : bailleurs (EN)",
       },
     },
     documentViewer: {
       downloadPdf: "Télécharger le PDF",
       downloadWebPdf: "Télécharger en PDF",
       openNewTab: "Ouvrir dans un nouvel onglet",
+      readShare: "Lien de lecture",
+      copyShare: "Copier le lien",
+      shareCopied: "Lien copié",
+      shareHint:
+        "Ce lien ouvre le document sur la papeterie OPEN. Le PDF téléchargé reprend le même en-tête, le filigrane et le pied de page.",
       pdfHint: "Aperçu du fichier officiel. Utilisez « Télécharger » pour enregistrer une copie.",
       a4PagesHint: "Format A4 · faites défiler les pages",
       a4TwoPagesHint: "2 pages A4",
@@ -1625,7 +1631,7 @@ const dictionaries = {
       viewOfficialEn: "View official PDF (EN) in browser",
       viewOfficialBilingual: "View bilingual PDF in browser",
       officialNote:
-        "The client-supplied PDF remains the authoritative file for partners and proposals. The web layout below uses OPEN letterhead templates for browser print or export.",
+        "The official notes open on OPEN stationery. Reading and the downloaded PDF use the same header, watermark, and footer.",
       print: "Print / save web version",
       templatesLink: "Document templates",
       toolbarMore: "More options and links",
@@ -1735,12 +1741,18 @@ const dictionaries = {
       titles: {
         capabilityUsDrcEn: "Capability Statement : US / DRC (EN)",
         capabilityBilingual: "Capability Statement : bilingual EN / FR",
+        projectSheetsDonor: "Project sheets : donors (EN)",
       },
     },
     documentViewer: {
       downloadPdf: "Download PDF",
       downloadWebPdf: "Download as PDF",
       openNewTab: "Open in new tab",
+      readShare: "Reading link",
+      copyShare: "Copy link",
+      shareCopied: "Link copied",
+      shareHint:
+        "This link opens the document on OPEN stationery. The downloaded PDF uses the same header, watermark, and footer.",
       pdfHint: "Official file preview. Use Download to save a copy.",
       a4PagesHint: "A4 format · scroll through pages",
       a4TwoPagesHint: "2 A4 pages",

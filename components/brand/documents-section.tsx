@@ -3,9 +3,8 @@
 import { CapabilityBrochure } from "@/components/capability-brochure";
 import { DocumentTemplatesAllViewer } from "@/components/document-template-viewer";
 import { StationeryPrintPack } from "@/components/brand/stationery-print-pack";
-import { documentCatalog } from "@/lib/documents";
+import { documentCatalog, documentSharePath } from "@/lib/documents";
 import { brandGuide } from "@/lib/brand-guide";
-import { printPdfUrl } from "@/lib/print-pdf-url";
 import { adminDocumentsPath } from "@/lib/admin-routes";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
@@ -64,16 +63,12 @@ export function BrandDocumentsSection({ locale }: { locale: Locale }) {
                 <span className="brand-doc-hub-title">{hub.titles[doc.titleKey]}</span>
               </div>
               <div className="brand-doc-hub-actions">
-                <a href={doc.filePath} download={doc.downloadName} className="brand-doc-hub-btn">
-                  {copy.exportPdf}
+                <a href={adminDocumentsPath(locale, doc.id)} className="brand-doc-hub-btn">
+                  {hub.viewInBrowser}
                 </a>
-                <button
-                  type="button"
-                  className="brand-doc-hub-btn"
-                  onClick={() => printPdfUrl(doc.filePath)}
-                >
-                  {copy.exportPrint}
-                </button>
+                <a href={documentSharePath(locale, doc.id)} className="brand-doc-hub-btn">
+                  {dict.documentViewer.readShare}
+                </a>
               </div>
             </li>
           ))}

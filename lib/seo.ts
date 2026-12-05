@@ -8,6 +8,7 @@ export const localeDisallowPrefixes = [
   "/admin/",
   "/branding",
   "/documents/",
+  "/share/",
 ] as const;
 
 export const globalDisallowPaths = ["/api/"] as const;
