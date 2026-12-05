@@ -9,6 +9,7 @@ export function OpenDocumentSheet({
   variant,
   children,
   className = "",
+  bodyClassName = "",
 }: {
   variant: SheetVariant;
   theme?: DocumentSheetTheme;
@@ -16,10 +17,14 @@ export function OpenDocumentSheet({
   classicAddressLines?: readonly string[];
   children?: ReactNode;
   className?: string;
+  bodyClassName?: string;
 }) {
+  const bodyClass = [variant === "cover" ? "stat-doc-cover" : "stat-doc-body", bodyClassName]
+    .filter(Boolean)
+    .join(" ");
   return (
     <StationerySheet a4Frame dense className={className}>
-      <div className={variant === "cover" ? "stat-doc-cover" : "stat-doc-body"}>{children}</div>
+      <div className={bodyClass}>{children}</div>
     </StationerySheet>
   );
 }

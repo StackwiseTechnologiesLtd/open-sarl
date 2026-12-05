@@ -984,6 +984,40 @@
   color: #000068;
 }
 
+.stat-doc-body.is-brief {
+  font-size: 11px;
+  line-height: 1.34;
+}
+
+.stat-doc-body.is-brief .doc-section-title {
+  margin: 0 0 0.28rem;
+  font-size: 0.84rem;
+}
+
+.stat-doc-body.is-brief .doc-section-title--spaced {
+  margin-top: 0.55rem;
+}
+
+.stat-doc-body.is-brief .doc-prose,
+.stat-doc-body.is-brief .doc-list,
+.stat-doc-body.is-brief .doc-ordered {
+  margin-bottom: 0.35rem;
+}
+
+.stat-doc-body.is-brief .doc-list li,
+.stat-doc-body.is-brief .doc-ordered li {
+  margin-bottom: 0.12rem;
+}
+
+.stat-doc-body.is-brief .doc-card-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #000068;
+}
+
 .letter-meta {
   display: flex;
   justify-content: space-between;
