@@ -24,7 +24,9 @@ export function brandedDocumentText(pages: BrandedPage[]): string {
 }
 
 function blockText(block: TextBlock): string[] {
-  if (block.kind === "h" || block.kind === "p") return [block.text];
+  if (block.kind === "h" || block.kind === "p" || block.kind === "kicker" || block.kind === "sheetTitle") {
+    return [block.text];
+  }
   if (block.kind === "ul" || block.kind === "ol") return block.items;
   return block.columns.flatMap((column) => [column.title, ...column.items]);
 }

@@ -12,6 +12,8 @@ import { getDictionary, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 
 function BlockView({ block }: { block: TextBlock }) {
+  if (block.kind === "kicker") return <p className="doc-cover-kicker">{block.text}</p>;
+  if (block.kind === "sheetTitle") return <h2 className="doc-sheet-title">{block.text}</h2>;
   if (block.kind === "h") {
     return (
       <h2 className={`doc-section-title${block.spaced ? " doc-section-title--spaced" : ""}`}>{block.text}</h2>
@@ -115,7 +117,11 @@ export function BrandedDocumentView({
                 <p className="doc-cover-lead">{page.lead}</p>
               </OpenDocumentSheet>
             ) : (
-              <OpenDocumentSheet key={`body-${index}`} variant="letter" bodyClassName="is-brief">
+              <OpenDocumentSheet
+                key={`body-${index}`}
+                variant="letter"
+                bodyClassName={page.bodyClassName ?? "is-brief"}
+              >
                 {page.blocks.map((block, blockIndex) => (
                   <BlockView key={`${index}-${blockIndex}`} block={block} />
                 ))}

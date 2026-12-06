@@ -1,19 +1,120 @@
-import { brandedContactLine, type BrandedPage } from "@/lib/branded-document-model";
+import { brandedContactLine, type BrandedPage, type TextBlock } from "@/lib/branded-document-model";
 
 const enContact = brandedContactLine("en");
 const frContact = brandedContactLine("fr");
+const pack = "is-brief is-pack";
+
+const enServicesCols: TextBlock[] = [
+  { kind: "h", text: "Core advisory services", spaced: true },
+  {
+    kind: "cols",
+    columns: [
+      {
+        title: "2 · Project preparation",
+        items: [
+          "Diagnostics and prioritization of investment needs",
+          "Pre-feasibility and feasibility coordination and review",
+          "Technical options and value-for-money logic",
+          "Implementable project roadmaps",
+        ],
+      },
+      {
+        title: "4 · Bankability and risk",
+        items: [
+          "Implementation readiness and governance review",
+          "Risk registers, mitigation plans, and escalation triggers",
+          "Institutional and operational capacity assessment",
+          "Risk allocation and delivery-model choices",
+        ],
+      },
+    ],
+  },
+  {
+    kind: "cols",
+    columns: [
+      {
+        title: "3 · Donor-funded structuring",
+        items: [
+          "Concept notes and briefs in donor formats",
+          "Pipelines packaged into financeable tranches",
+          "Appraisal, due diligence, and stakeholder coordination",
+          "Alignment with EU / IFI procedures and E&S workflows, where they apply",
+        ],
+      },
+      {
+        title: "5 · Strategic advisory",
+        items: [
+          "National and provincial infrastructure planning",
+          "Corridor and connectivity strategy",
+          "Investment prioritization and program logic",
+          "Infrastructure tied to regional economic goals",
+        ],
+      },
+    ],
+  },
+];
+
+const frServicesCols: TextBlock[] = [
+  { kind: "h", text: "Services clés", spaced: true },
+  {
+    kind: "cols",
+    columns: [
+      {
+        title: "2 · Préparation des projets",
+        items: [
+          "Diagnostics sectoriels et hiérarchisation des besoins",
+          "Appui à la préfaisabilité et à la faisabilité",
+          "Options techniques et logique valeur pour argent",
+          "Feuilles de route de mise en œuvre",
+        ],
+      },
+      {
+        title: "4 · Bancabilité et risques",
+        items: [
+          "Maturité, readiness et revue de gouvernance",
+          "Registres de risques, mitigation et escalade",
+          "Capacités institutionnelles et opérationnelles",
+          "Allocation des risques et modèles de mise en œuvre",
+        ],
+      },
+    ],
+  },
+  {
+    kind: "cols",
+    columns: [
+      {
+        title: "3 · Financement bailleurs",
+        items: [
+          "Notes conceptuelles et fiches aux formats bailleurs",
+          "Pipelines conditionnés en tranches finançables",
+          "Appraisal, due diligence et coordination",
+          "Procédures UE / IFI et exigences E&S, le cas échéant",
+        ],
+      },
+      {
+        title: "5 · Conseil stratégique",
+        items: [
+          "Planification nationale et provinciale",
+          "Corridors, connectivité et logistique",
+          "Priorisation et structuration de programmes",
+          "Infrastructures et développement régional",
+        ],
+      },
+    ],
+  },
+];
 
 export const bilingualPages: BrandedPage[] = [
   {
-    kind: "cover",
-    kicker: "OPEN SARL · Government / donor format · EN",
-    title: "Infrastructure advisory capability statement",
-    subtitle: "National ministries, provincial governments, agencies, PIUs, utilities, and corridor authorities",
-    lead: "Supporting national and provincial governments to prepare, structure, and deliver strategic infrastructure programs — from concept to bankable, implementable investments.",
-  },
-  {
     kind: "body",
+    bodyClassName: pack,
     blocks: [
+      { kind: "kicker", text: "OPEN SARL · Government / donor format · EN" },
+      { kind: "sheetTitle", text: "Infrastructure advisory capability statement" },
+      {
+        kind: "p",
+        text: "National ministries, provincial governments, agencies, PIUs, utilities, and corridor authorities. Supporting national and provincial governments to prepare, structure, and deliver strategic infrastructure programs — from concept to bankable, implementable investments.",
+      },
       { kind: "h", text: "1 · Firm overview" },
       {
         kind: "ul",
@@ -33,62 +134,12 @@ export const bilingualPages: BrandedPage[] = [
           "Independent advisory posture, centred on public value, governance, and results.",
         ],
       },
+      ...enServicesCols,
     ],
   },
   {
     kind: "body",
-    blocks: [
-      { kind: "h", text: "Core advisory services" },
-      {
-        kind: "cols",
-        columns: [
-          {
-            title: "2 · Project preparation",
-            items: [
-              "Diagnostics and prioritization of investment needs",
-              "Pre-feasibility and feasibility coordination and review",
-              "Technical options and value-for-money logic",
-              "Implementable project roadmaps",
-            ],
-          },
-          {
-            title: "4 · Bankability and risk",
-            items: [
-              "Implementation readiness and governance review",
-              "Risk registers, mitigation plans, and escalation triggers",
-              "Institutional and operational capacity assessment",
-              "Risk allocation and delivery-model choices",
-            ],
-          },
-        ],
-      },
-      {
-        kind: "cols",
-        columns: [
-          {
-            title: "3 · Donor-funded structuring",
-            items: [
-              "Concept notes and briefs in donor formats",
-              "Pipelines packaged into financeable tranches",
-              "Appraisal, due diligence, and stakeholder coordination",
-              "Alignment with EU / IFI procedures and E&S workflows, where they apply",
-            ],
-          },
-          {
-            title: "5 · Strategic advisory",
-            items: [
-              "National and provincial infrastructure planning",
-              "Corridor and connectivity strategy",
-              "Investment prioritization and program logic",
-              "Infrastructure tied to regional economic goals",
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    kind: "body",
+    bodyClassName: pack,
     blocks: [
       { kind: "h", text: "6 · Collaboration model" },
       {
@@ -111,12 +162,7 @@ export const bilingualPages: BrandedPage[] = [
           "Donor-facing concept notes and appraisal support.",
         ],
       },
-    ],
-  },
-  {
-    kind: "body",
-    blocks: [
-      { kind: "h", text: "8 · Operating principles" },
+      { kind: "h", text: "8 · Operating principles", spaced: true },
       {
         kind: "ul",
         items: [
@@ -154,15 +200,15 @@ export const bilingualPages: BrandedPage[] = [
     ],
   },
   {
-    kind: "cover",
-    kicker: "OPEN SARL · Format gouvernement / bailleurs · FR",
-    title: "Note de capacités — conseil en infrastructures",
-    subtitle: "Ministères, exécutifs provinciaux, agences, UGP, régies et autorités de corridors",
-    lead: "Accompagner les autorités nationales et provinciales dans la préparation, la structuration et la mise en œuvre de programmes d’infrastructures stratégiques — du concept à des investissements bancables et exécutables.",
-  },
-  {
     kind: "body",
+    bodyClassName: pack,
     blocks: [
+      { kind: "kicker", text: "OPEN SARL · Format gouvernement / bailleurs · FR" },
+      { kind: "sheetTitle", text: "Note de capacités — conseil en infrastructures" },
+      {
+        kind: "p",
+        text: "Ministères, exécutifs provinciaux, agences, UGP, régies et autorités de corridors. Accompagner les autorités nationales et provinciales dans la préparation, la structuration et la mise en œuvre de programmes d’infrastructures stratégiques — du concept à des investissements bancables et exécutables.",
+      },
       { kind: "h", text: "1 · Présentation" },
       {
         kind: "ul",
@@ -182,62 +228,12 @@ export const bilingualPages: BrandedPage[] = [
           "Posture d’appui indépendant, centrée sur la valeur publique, la gouvernance et les résultats.",
         ],
       },
+      ...frServicesCols,
     ],
   },
   {
     kind: "body",
-    blocks: [
-      { kind: "h", text: "Services clés" },
-      {
-        kind: "cols",
-        columns: [
-          {
-            title: "2 · Préparation des projets",
-            items: [
-              "Diagnostics sectoriels et hiérarchisation des besoins",
-              "Appui à la préfaisabilité et à la faisabilité",
-              "Options techniques et logique valeur pour argent",
-              "Feuilles de route de mise en œuvre",
-            ],
-          },
-          {
-            title: "4 · Bancabilité et risques",
-            items: [
-              "Maturité, readiness et revue de gouvernance",
-              "Registres de risques, mitigation et escalade",
-              "Capacités institutionnelles et opérationnelles",
-              "Allocation des risques et modèles de mise en œuvre",
-            ],
-          },
-        ],
-      },
-      {
-        kind: "cols",
-        columns: [
-          {
-            title: "3 · Financement bailleurs",
-            items: [
-              "Notes conceptuelles et fiches aux formats bailleurs",
-              "Pipelines conditionnés en tranches finançables",
-              "Appraisal, due diligence et coordination",
-              "Procédures UE / IFI et exigences E&S, le cas échéant",
-            ],
-          },
-          {
-            title: "5 · Conseil stratégique",
-            items: [
-              "Planification nationale et provinciale",
-              "Corridors, connectivité et logistique",
-              "Priorisation et structuration de programmes",
-              "Infrastructures et développement régional",
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    kind: "body",
+    bodyClassName: pack,
     blocks: [
       { kind: "h", text: "6 · Modèle d’intervention" },
       {
@@ -260,12 +256,7 @@ export const bilingualPages: BrandedPage[] = [
           "Notes conceptuelles et dossiers d’évaluation pour les bailleurs.",
         ],
       },
-    ],
-  },
-  {
-    kind: "body",
-    blocks: [
-      { kind: "h", text: "8 · Principes opérationnels" },
+      { kind: "h", text: "8 · Principes opérationnels", spaced: true },
       {
         kind: "ul",
         items: [

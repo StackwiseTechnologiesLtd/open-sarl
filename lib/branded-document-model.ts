@@ -2,6 +2,8 @@ import { cardIdentity, correspondence } from "@/lib/brand-guide";
 import type { DocumentId } from "@/lib/documents";
 
 export type TextBlock =
+  | { kind: "kicker"; text: string }
+  | { kind: "sheetTitle"; text: string }
   | { kind: "h"; text: string; spaced?: boolean }
   | { kind: "p"; text: string }
   | { kind: "ul"; items: string[] }
@@ -10,7 +12,7 @@ export type TextBlock =
 
 export type BrandedPage =
   | { kind: "cover"; kicker: string; title: string; subtitle: string; lead: string }
-  | { kind: "body"; blocks: TextBlock[] };
+  | { kind: "body"; blocks: TextBlock[]; bodyClassName?: string };
 
 export type BrandedDocument = {
   id: DocumentId;

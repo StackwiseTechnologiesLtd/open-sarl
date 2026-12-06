@@ -9,7 +9,12 @@ describe("branded source documents", () => {
     expect(everyCatalogDocumentIsBranded()).toBe(true);
     for (const entry of documentCatalog) {
       const doc = getBrandedDocument(entry.id);
-      expect(doc.pages[0]?.kind).toBe("cover");
+      if (entry.id === "capability-bilingual") {
+        expect(doc.pages).toHaveLength(4);
+        expect(doc.pages.every((page) => page.kind === "body")).toBe(true);
+      } else {
+        expect(doc.pages[0]?.kind).toBe("cover");
+      }
       expect(doc.pages.some((page) => page.kind === "body")).toBe(true);
       const text = brandedDocumentText(doc.pages);
       expect(text).not.toMatch(/\[Insert|\[Insérer/i);
