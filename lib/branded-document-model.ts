@@ -1,6 +1,8 @@
 import { cardIdentity, correspondence } from "@/lib/brand-guide";
 import type { DocumentId } from "@/lib/documents";
 
+export type ProjectSection = { title: string; items: string[] };
+
 export type TextBlock =
   | { kind: "kicker"; text: string }
   | { kind: "sheetTitle"; text: string }
@@ -8,11 +10,13 @@ export type TextBlock =
   | { kind: "p"; text: string }
   | { kind: "ul"; items: string[] }
   | { kind: "ol"; items: string[] }
-  | { kind: "cols"; columns: { title: string; items: string[] }[] };
+  | { kind: "cols"; columns: { title: string; items: string[] }[] }
+  | { kind: "project"; title: string; meta: string; sections: ProjectSection[]; tags: string };
 
 export type BrandedPage =
   | { kind: "cover"; kicker: string; title: string; subtitle: string; lead: string }
-  | { kind: "body"; blocks: TextBlock[]; bodyClassName?: string };
+  | { kind: "body"; blocks: TextBlock[]; bodyClassName?: string }
+  | { kind: "flow"; blocks: TextBlock[]; bodyClassName?: string };
 
 export type BrandedDocument = {
   id: DocumentId;
@@ -25,20 +29,11 @@ export function brandedContactLine(lang: "en" | "fr") {
   return `${branch}. ${cardIdentity.address} ${cardIdentity.email} · ${cardIdentity.phones.join(" · ")} · ${correspondence.site}`;
 }
 
-export function sheetPage(
+export function projectBlock(
   title: string,
   meta: string,
-  sections: { title: string; items: string[] }[],
+  sections: ProjectSection[],
   tags: string,
-): BrandedPage {
-  const blocks: TextBlock[] = [
-    { kind: "h", text: title },
-    { kind: "p", text: meta },
-  ];
-  for (const [index, section] of sections.entries()) {
-    blocks.push({ kind: "h", text: section.title, spaced: index > 0 });
-    blocks.push({ kind: "ul", items: section.items });
-  }
-  blocks.push({ kind: "p", text: tags });
-  return { kind: "body", blocks };
+): TextBlock {
+  return { kind: "project", title, meta, sections, tags };
 }

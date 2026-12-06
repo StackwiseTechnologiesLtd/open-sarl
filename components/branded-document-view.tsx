@@ -1,57 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { BrandedDocumentBlocks } from "@/components/branded-document-blocks";
+import { BrandedFlowPaginator } from "@/components/branded-flow-paginator";
 import { DocumentA4Viewport } from "@/components/document-a4-viewport";
 import { OpenDocumentSheet } from "@/components/open-document-sheet";
 import { getBrandedDocument } from "@/lib/branded-documents";
-import type { TextBlock } from "@/lib/branded-document-model";
+import type { BrandedPage } from "@/lib/branded-document-model";
 import { adminBrandingPath } from "@/lib/admin-routes";
 import { documentSharePath, getDocument, type DocumentId } from "@/lib/documents";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 
-function BlockView({ block }: { block: TextBlock }) {
-  if (block.kind === "kicker") return <p className="doc-cover-kicker">{block.text}</p>;
-  if (block.kind === "sheetTitle") return <h2 className="doc-sheet-title">{block.text}</h2>;
-  if (block.kind === "h") {
-    return (
-      <h2 className={`doc-section-title${block.spaced ? " doc-section-title--spaced" : ""}`}>{block.text}</h2>
-    );
-  }
-  if (block.kind === "p") return <p className="doc-prose">{block.text}</p>;
-  if (block.kind === "ul") {
-    return (
-      <ul className="doc-list doc-list--tight">
-        {block.items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    );
-  }
-  if (block.kind === "ol") {
-    return (
-      <ol className="doc-ordered">
-        {block.items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ol>
-    );
-  }
-  return (
-    <div className="doc-two-col">
-      {block.columns.map((column) => (
-        <section key={column.title} className="doc-card">
-          <h3 className="doc-card-title">{column.title}</h3>
-          <ul className="doc-list doc-list--tight">
-            {column.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
+function countStaticSheets(pages: BrandedPage[]) {
+  return pages.reduce((n, page) => {
+    if (page.kind === "flow") return n;
+    return n + 1;
+  }, 0);
 }
 
 export function BrandedDocumentView({
@@ -72,6 +38,15 @@ export function BrandedDocumentView({
   const sharePath = documentSharePath(locale, documentId);
   const shareUrl = `${siteUrl}${sharePath}`;
   const [copied, setCopied] = useState(false);
+  const staticSheets = useMemo(() => countStaticSheets(document.pages), [document.pages]);
+  const [flowBySection, setFlowBySection] = useState<Record<string, number>>({});
+
+  const flowTotal = useMemo(
+    () => Object.values(flowBySection).reduce((sum, count) => sum + count, 0),
+    [flowBySection],
+  );
+
+  const totalSheets = flowTotal > 0 ? staticSheets + flowTotal : document.pages.length;
 
   async function copyShareLink() {
     try {
@@ -94,7 +69,7 @@ export function BrandedDocumentView({
           downloadLabel={viewer.downloadPdf}
           downloadFileName={entry?.downloadName ?? "OPEN_document.pdf"}
           printLabel={dict.brochure.print}
-          pageCountHint={`${document.pages.length} · ${viewer.a4PagesHint}`}
+          pageCountHint={`${totalSheets} · ${viewer.a4PagesHint}`}
           toolbarExtra={
             <div className="doc-a4-share">
               <p className="doc-a4-toolbar-note">{viewer.shareHint}</p>
@@ -108,26 +83,42 @@ export function BrandedDocumentView({
             </div>
           }
         >
-          {document.pages.map((page, index) =>
-            page.kind === "cover" ? (
-              <OpenDocumentSheet key={`cover-${index}`} variant="cover">
-                <p className="doc-cover-kicker">{page.kicker}</p>
-                <h2 className="doc-cover-title">{page.title}</h2>
-                <p className="doc-cover-subtitle">{page.subtitle}</p>
-                <p className="doc-cover-lead">{page.lead}</p>
-              </OpenDocumentSheet>
-            ) : (
-              <OpenDocumentSheet
-                key={`body-${index}`}
-                variant="letter"
-                bodyClassName={page.bodyClassName ?? "is-brief"}
-              >
-                {page.blocks.map((block, blockIndex) => (
-                  <BlockView key={`${index}-${blockIndex}`} block={block} />
-                ))}
-              </OpenDocumentSheet>
-            ),
-          )}
+          <div className="branded-doc-stack">
+            {document.pages.map((page, index) => {
+              if (page.kind === "cover") {
+                return (
+                  <OpenDocumentSheet key={`cover-${index}`} variant="cover">
+                    <p className="doc-cover-kicker">{page.kicker}</p>
+                    <h2 className="doc-cover-title">{page.title}</h2>
+                    <p className="doc-cover-subtitle">{page.subtitle}</p>
+                    <p className="doc-cover-lead">{page.lead}</p>
+                  </OpenDocumentSheet>
+                );
+              }
+              if (page.kind === "flow") {
+                return (
+                  <BrandedFlowPaginator
+                    key={`flow-${index}`}
+                    sectionKey={`${documentId}-${index}`}
+                    blocks={page.blocks}
+                    bodyClassName={page.bodyClassName ?? "is-brief is-pack"}
+                    onSheetCount={(count) => {
+                      setFlowBySection((prev) => ({ ...prev, [`${documentId}-${index}`]: count }));
+                    }}
+                  />
+                );
+              }
+              return (
+                <OpenDocumentSheet
+                  key={`body-${index}`}
+                  variant="letter"
+                  bodyClassName={page.bodyClassName ?? "is-brief"}
+                >
+                  <BrandedDocumentBlocks blocks={page.blocks} />
+                </OpenDocumentSheet>
+              );
+            })}
+          </div>
         </DocumentA4Viewport>
       </div>
     </main>

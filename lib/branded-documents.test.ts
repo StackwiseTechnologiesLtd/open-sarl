@@ -10,12 +10,16 @@ describe("branded source documents", () => {
     for (const entry of documentCatalog) {
       const doc = getBrandedDocument(entry.id);
       if (entry.id === "capability-bilingual") {
-        expect(doc.pages).toHaveLength(4);
-        expect(doc.pages.every((page) => page.kind === "body")).toBe(true);
+        expect(doc.pages).toHaveLength(2);
+        expect(doc.pages.every((page) => page.kind === "flow")).toBe(true);
+      } else if (entry.id === "capability-us-drc-en" || entry.id === "project-sheets-donor-en") {
+        expect(doc.pages.every((page) => page.kind === "flow")).toBe(true);
       } else {
         expect(doc.pages[0]?.kind).toBe("cover");
       }
-      expect(doc.pages.some((page) => page.kind === "body")).toBe(true);
+      expect(doc.pages.some((page) => page.kind === "body" || page.kind === "flow" || page.kind === "cover")).toBe(
+        true,
+      );
       const text = brandedDocumentText(doc.pages);
       expect(text).not.toMatch(/\[Insert|\[Insérer/i);
       expect(text.length).toBeGreaterThan(400);

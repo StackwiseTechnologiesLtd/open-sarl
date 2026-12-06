@@ -2200,6 +2200,20 @@ button:focus-visible {
   width: 100%;
 }
 
+.doc-a4-viewport:has(.branded-pagination-measure) .doc-stack {
+  gap: 0.65rem;
+}
+
+@media print {
+  .doc-a4-viewport:has(.branded-pagination-measure) .doc-stack {
+    gap: 0;
+  }
+}
+
+.branded-doc-stack {
+  display: contents;
+}
+
 .doc-pdf-frame {
   width: min(210mm, 100%);
   margin: 0 auto;

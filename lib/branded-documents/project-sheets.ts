@@ -1,14 +1,15 @@
-import { brandedContactLine, sheetPage, type BrandedPage } from "@/lib/branded-document-model";
+import { brandedContactLine, projectBlock, type BrandedPage, type TextBlock } from "@/lib/branded-document-model";
 
-export const projectSheetPages: BrandedPage[] = [
+const pack = "is-brief is-pack";
+
+const projectSheetBlocks: TextBlock[] = [
+  { kind: "kicker", text: "OPEN SARL · Eric Mulimbi (Dean)" },
+  { kind: "sheetTitle", text: "Project sheets — donor / MDB summaries" },
   {
-    kind: "cover",
-    kicker: "OPEN SARL · Eric Mulimbi (Dean)",
-    title: "Project sheets",
-    subtitle: "Eight shareable summaries · donor and MDB style",
-    lead: "Each sheet states scope, delivery approach, and value added. Client names stay at portfolio level unless a confidential version is cleared. Kinshasa, DRC.",
+    kind: "p",
+    text: "Eight shareable summaries. Client names stay at portfolio level unless a confidential version is cleared. Kinshasa, DRC.",
   },
-  sheetPage(
+  projectBlock(
     "1 · USAID — portfolio performance oversight",
     "Apr 2023 – Jul 2025 · DRC, multi-site · Project Management Specialist · WASH / infrastructure",
     [
@@ -38,7 +39,7 @@ export const projectSheetPages: BrandedPage[] = [
     ],
     "Portfolio oversight · governance · QA/QC · risk management · donor reporting",
   ),
-  sheetPage(
+  projectBlock(
     "2 · Urban water supply — DRC and Niger",
     "2010–2022 · North and South Kivu, Ituri · Maradi and Zinder · delivery and performance",
     [
@@ -68,7 +69,7 @@ export const projectSheetPages: BrandedPage[] = [
     ],
     "Urban water · supervision · service KPIs · stakeholder alignment",
   ),
-  sheetPage(
+  projectBlock(
     "3 · World Bank — PSP options assessment",
     "Jan 2020 – Apr 2023 · North Kivu, DRC · Consultant · infrastructure services",
     [
@@ -98,7 +99,7 @@ export const projectSheetPages: BrandedPage[] = [
     ],
     "PSP · enabling environment · diagnostics · decision notes",
   ),
-  sheetPage(
+  projectBlock(
     "4 · OPEN SARL — bankability and investment readiness",
     "Nov 2025 – present · Kinshasa · Principal / bankability lead · water, sanitation, water resources",
     [
@@ -128,7 +129,7 @@ export const projectSheetPages: BrandedPage[] = [
     ],
     "Bankability · financial modeling · PPP/PSP · investment cases",
   ),
-  sheetPage(
+  projectBlock(
     "5 · FSM diagnostics — city-level options",
     "2019–2022 · Bukavu and other urban settings, DRC · Independent consultant",
     [
@@ -158,7 +159,7 @@ export const projectSheetPages: BrandedPage[] = [
     ],
     "Sanitation · FSM · municipal services · readiness",
   ),
-  sheetPage(
+  projectBlock(
     "6 · UNOPS — rehabilitation in post-conflict settings",
     "2007–2009 · Goma and Walikale, DRC · Rehabilitation expert engineer",
     [
@@ -188,7 +189,7 @@ export const projectSheetPages: BrandedPage[] = [
     ],
     "Post-conflict · rehabilitation · supervision · coordination",
   ),
-  sheetPage(
+  projectBlock(
     "7 · Utility performance — USAID LIFT / Tetra Tech",
     "2021–2022 · Goma, DRC · Performance manager (consultant)",
     [
@@ -218,7 +219,7 @@ export const projectSheetPages: BrandedPage[] = [
     ],
     "Utility performance · KPIs · delivery discipline · dashboards",
   ),
-  sheetPage(
+  projectBlock(
     "8 · Technical master planning — Mercy Corps",
     "2010–2017 · Eastern DRC · Infrastructure delivery manager · urban water and sanitation",
     [
@@ -248,19 +249,18 @@ export const projectSheetPages: BrandedPage[] = [
     ],
     "Master planning · program design · urban services · implementation",
   ),
+  { kind: "h", text: "How to read these sheets", spaced: true },
   {
-    kind: "body",
-    blocks: [
-      { kind: "h", text: "How to read these sheets" },
-      {
-        kind: "ul",
-        items: [
-          "Each sheet uses donor and MDB language for scope, approach, and value added.",
-          "Names of clients stay at portfolio level unless a confidential version has been cleared.",
-          "A confidential version can be prepared on request.",
-        ],
-      },
-      { kind: "p", text: brandedContactLine("en") },
+    kind: "ul",
+    items: [
+      "Each sheet uses donor and MDB language for scope, approach, and value added.",
+      "Names of clients stay at portfolio level unless a confidential version has been cleared.",
+      "A confidential version can be prepared on request.",
     ],
   },
+  { kind: "p", text: brandedContactLine("en") },
+];
+
+export const projectSheetPages: BrandedPage[] = [
+  { kind: "flow", bodyClassName: pack, blocks: projectSheetBlocks },
 ];

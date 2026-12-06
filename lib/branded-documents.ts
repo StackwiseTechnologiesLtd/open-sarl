@@ -27,10 +27,11 @@ function blockText(block: TextBlock): string[] {
   if (block.kind === "h" || block.kind === "p" || block.kind === "kicker" || block.kind === "sheetTitle") {
     return [block.text];
   }
+  if (block.kind === "project") return [block.title, block.meta, block.tags];
   if (block.kind === "ul" || block.kind === "ol") return block.items;
   return block.columns.flatMap((column) => [column.title, ...column.items]);
 }
 
 export function everyCatalogDocumentIsBranded() {
-  return documentCatalog.every((entry) => pagesById[entry.id]?.length > 1);
+  return documentCatalog.every((entry) => (pagesById[entry.id]?.length ?? 0) >= 1);
 }
