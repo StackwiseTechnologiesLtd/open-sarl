@@ -81,7 +81,7 @@ export function BrandedDocumentView({
     }
   }
 
-  const backHref = mode === "admin" ? adminBrandingPath(locale, "documents") : `/${locale}/brochure`;
+  const backHref = mode === "admin" ? adminBrandingPath(locale, "documents") : `/${locale}`;
   const backLabel = mode === "admin" ? hub.backToList : dict.brochure.back;
 
   return (
