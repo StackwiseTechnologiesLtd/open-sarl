@@ -99,6 +99,9 @@ export const cardIdentity = {
   phones: ["+243 994 261 675", "+243 814 279 213"],
 } as const satisfies CardPerson;
 
+/** Company line on letters, invoices, receipts, envelopes, and document footers. */
+export const stationeryPhones = ["+243 814 279 213"] as const;
+
 /** Same card as the managing director, one holder per face. The navy back is shared. */
 export const staffCards = [
   cardIdentity,
@@ -136,7 +139,7 @@ export const correspondence = {
 
 /** One row for letter, invoice, receipt, and envelope footers. */
 export function stationeryFooterItems() {
-  return [cardIdentity.address, cardIdentity.phones.join(" · "), correspondence.email];
+  return [cardIdentity.address, stationeryPhones.join(" · "), correspondence.email];
 }
 
 /** Bank transfer block on invoices (not on envelopes). */

@@ -8,6 +8,42 @@ import { OpenDocumentSheet } from "@/components/open-document-sheet";
 import type { TextBlock } from "@/lib/branded-document-model";
 import { STATIONERY_A4_PX } from "@/lib/stationery-pdf-export";
 
+type TableBlock = Extract<TextBlock, { kind: "table" }>;
+
+function trailingLead(blocks: TextBlock[]): TextBlock[] {
+  if (blocks.length === 0) return [];
+  const last = blocks[blocks.length - 1];
+  if (last.kind === "table") {
+    const lead: TextBlock[] = [last];
+    let i = blocks.length - 2;
+    if (i >= 0 && blocks[i]?.kind === "p") {
+      lead.unshift(blocks[i]);
+      i -= 1;
+    }
+    if (i >= 0 && blocks[i]?.kind === "h") lead.unshift(blocks[i]);
+    return lead;
+  }
+  if (last.kind === "p") {
+    const prev = blocks[blocks.length - 2];
+    if (prev?.kind === "h") return blocks.slice(-2);
+  }
+  if (last.kind === "h") return blocks.slice(-1);
+  return [];
+}
+
+function splitTableBlock(block: TableBlock, maxRows: number): TableBlock[] {
+  if (maxRows <= 0 || block.rows.length <= maxRows) return [block];
+  const chunks: TableBlock[] = [];
+  for (let i = 0; i < block.rows.length; i += maxRows) {
+    chunks.push({
+      kind: "table",
+      headers: block.headers,
+      rows: block.rows.slice(i, i + maxRows),
+    });
+  }
+  return chunks;
+}
+
 export function paginateBlocks(blocks: TextBlock[], bodyEl: HTMLElement): TextBlock[][] {
   const maxHeight = bodyEl.clientHeight;
   if (maxHeight <= 0 || blocks.length === 0) return [blocks];
@@ -23,20 +59,36 @@ export function paginateBlocks(blocks: TextBlock[], bodyEl: HTMLElement): TextBl
     return bodyEl.scrollHeight <= maxHeight + 1;
   }
 
+  function expandOversizedBlock(block: TextBlock): TextBlock[] {
+    if (block.kind !== "table" || fits([block])) return [block];
+    let lo = 1;
+    let hi = block.rows.length;
+    let best = 1;
+    while (lo <= hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      const trial = splitTableBlock(block, mid);
+      if (fits(trial)) {
+        best = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return splitTableBlock(block, best);
+  }
+
+  const expanded: TextBlock[] = [];
+  for (const block of blocks) {
+    expanded.push(...expandOversizedBlock(block));
+  }
+
   const pages: TextBlock[][] = [];
   let current: TextBlock[] = [];
 
-  for (const block of blocks) {
+  for (const block of expanded) {
     const trial = [...current, block];
     if (!fits(trial) && current.length > 0) {
-      const last = current[current.length - 1];
-      const prev = current[current.length - 2];
-      const lead =
-        last?.kind === "p" && prev?.kind === "h"
-          ? current.slice(-2)
-          : last?.kind === "h"
-            ? current.slice(-1)
-            : [];
+      const lead = trailingLead(current);
       const stay = lead.length ? current.slice(0, -lead.length) : current;
       const carried = [...lead, block];
       if (lead.length > 0 && stay.length > 0 && fits(carried)) {
@@ -57,6 +109,18 @@ export function paginateBlocks(blocks: TextBlock[], bodyEl: HTMLElement): TextBl
 
   if (current.length) pages.push(current);
 
+  while (pages.length > 1) {
+    const last = pages[pages.length - 1];
+    const prev = pages[pages.length - 2];
+    const merged = [...prev, ...last];
+    const thinLast = last.length <= 3;
+    if (thinLast && fits(merged)) {
+      pages.splice(-2, 2, merged);
+      continue;
+    }
+    break;
+  }
+
   flushSync(() => {
     root.render(null);
   });
@@ -73,7 +137,7 @@ type Props = {
 };
 
 export function BrandedFlowPaginator({ blocks, bodyClassName, sectionKey, onSheetCount }: Props) {
-  const [pages, setPages] = useState<TextBlock[][]>(() => [blocks]);
+  const [pages, setPages] = useState<TextBlock[][] | null>(null);
   const measureHostRef = useRef<HTMLDivElement>(null);
 
   const blockSignature = useMemo(
@@ -104,7 +168,8 @@ export function BrandedFlowPaginator({ blocks, bodyClassName, sectionKey, onShee
       return true;
     }
 
-    // flushSync cannot run inside the layout effect itself.
+    setPages(null);
+
     queueMicrotask(() => {
       if (cancelled || measure()) return;
       requestAnimationFrame(() => {
@@ -137,11 +202,29 @@ export function BrandedFlowPaginator({ blocks, bodyClassName, sectionKey, onShee
           <span />
         </OpenDocumentSheet>
       </div>
-      {pages.map((pageBlocks, index) => (
-        <OpenDocumentSheet key={`${sectionKey}-${index}`} variant="letter" bodyClassName={bodyClassName}>
-          <BrandedDocumentBlocks blocks={pageBlocks} />
-        </OpenDocumentSheet>
-      ))}
+      {pages === null ? (
+        <div
+          className="doc-sheet doc-stack-page-placeholder"
+          aria-busy="true"
+          aria-label="Paginating document"
+          style={{
+            width: `min(210mm, 100%)`,
+            aspectRatio: "210 / 297",
+            flexShrink: 0,
+          }}
+        />
+      ) : (
+        pages.map((pageBlocks, index) => (
+          <OpenDocumentSheet
+            key={`${sectionKey}-${index}`}
+            variant="letter"
+            bodyClassName={bodyClassName}
+            className="doc-stack-page"
+          >
+            <BrandedDocumentBlocks blocks={pageBlocks} />
+          </OpenDocumentSheet>
+        ))
+      )}
     </>
   );
 }

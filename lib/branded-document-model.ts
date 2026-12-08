@@ -1,4 +1,4 @@
-import { cardIdentity, correspondence } from "@/lib/brand-guide";
+import { cardIdentity, correspondence, stationeryPhones } from "@/lib/brand-guide";
 import type { DocumentId } from "@/lib/documents";
 
 export type ProjectSection = { title: string; items: string[] };
@@ -27,7 +27,7 @@ export type BrandedDocument = {
 export function brandedContactLine(lang: "en" | "fr") {
   const branch =
     lang === "fr" ? "Branche conseil en infrastructures" : "Infrastructure advisory";
-  return `${branch}. ${cardIdentity.address} ${correspondence.email} · ${cardIdentity.phones.join(" · ")} · ${correspondence.site}`;
+  return `${branch}. ${cardIdentity.address} ${correspondence.email} · ${stationeryPhones.join(" · ")} · ${correspondence.site}`;
 }
 
 export function projectBlock(

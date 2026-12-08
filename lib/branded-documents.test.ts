@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { brandedContactLine } from "./branded-document-model";
 import { brandedDocumentText, everyCatalogDocumentIsBranded, getBrandedDocument } from "./branded-documents";
-import { cardIdentity, correspondence } from "./brand-guide";
+import { correspondence } from "./brand-guide";
 import { documentCatalog, documentSharePath, isDocumentId } from "./documents";
 
 describe("branded source documents", () => {
@@ -39,7 +39,8 @@ describe("branded source documents", () => {
     expect(line).toContain(correspondence.email);
     expect(line).toContain("contact@opensarl.com");
     expect(line).not.toContain("gmail.com");
-    expect(line).toContain(cardIdentity.phones[0]);
+    expect(line).toContain("+243 814 279 213");
+    expect(line).not.toContain("994 261 675");
     expect(line).toContain("www.opensarl.com");
   });
 

@@ -51,6 +51,9 @@ describe("brand guide", () => {
     expect(correspondence.email).toBe(contactEmail);
     expect(stationeryFooterItems()).toContain(contactEmail);
     expect(stationeryFooterItems().join(" ")).not.toContain("gmail.com");
+    const footer = stationeryFooterItems().join(" ");
+    expect(footer).toContain("+243 814 279 213");
+    expect(footer).not.toContain("994 261 675");
   });
 
   it("prints a card for each named holder", () => {

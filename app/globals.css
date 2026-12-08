@@ -3232,8 +3232,26 @@ button:focus-visible {
   min-height: min(297mm, calc(100dvh - 14rem));
 }
 
-.doc-stack--a4 > .stat-sheet.doc-sheet {
+.doc-stack--a4 > .stat-sheet.doc-sheet,
+.doc-stack--a4 > .doc-stack-page.stat-sheet.doc-sheet {
+  width: min(210mm, 100%);
   height: auto;
+  min-height: 0;
+  aspect-ratio: 210 / 297;
+  flex-shrink: 0;
+  scroll-margin-top: 5rem;
+}
+
+.doc-stack--a4 > .stat-sheet.doc-sheet .stat-main,
+.doc-stack--a4 > .doc-stack-page.stat-sheet.doc-sheet .stat-main {
+  overflow: hidden;
+}
+
+.doc-stack-page-placeholder {
+  margin: 0 auto;
+  border: 1.5px solid color-mix(in srgb, var(--color-primary) 14%, #d7dbe3);
+  background: linear-gradient(180deg, #fff 0%, #f4f6f9 100%);
+  opacity: 0.85;
 }
 
 .brand-doc-compose-link {
