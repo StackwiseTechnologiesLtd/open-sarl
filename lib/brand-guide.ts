@@ -94,7 +94,7 @@ export const cardIdentity = {
   id: "dean",
   name: "Ir DEAN ERIC MULIMBI",
   title: "Founder | Principle",
-  email: contactEmail,
+  email: "deancin@gmail.com",
   address: officeAddress,
   phones: ["+243 994 261 675", "+243 814 279 213"],
 } as const satisfies CardPerson;

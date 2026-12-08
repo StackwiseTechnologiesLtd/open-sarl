@@ -64,7 +64,7 @@ describe("brand guide", () => {
     ]);
     expect(staffCards[0]).toMatchObject({
       title: "Founder | Principle",
-      email: contactEmail,
+      email: "deancin@gmail.com",
     });
     expect(staffCards[1]).toMatchObject({
       title: "Directrice Générale",
