@@ -15,7 +15,7 @@ import {
   svgToPngBlob,
   type EnvelopeAssetKind,
 } from "@/lib/brand-export";
-import { brandGuide, cardBoard, type BrandCopy } from "@/lib/brand-guide";
+import { brandGuide, cardBoard, cardIdentity, staffCards, type BrandCopy, type CardPerson } from "@/lib/brand-guide";
 import { downloadPdfFromElement } from "@/lib/html2pdf-download";
 import { printStationeryStack } from "@/lib/stationery-print";
 import type { Locale } from "@/lib/i18n";
@@ -32,7 +32,13 @@ type SheetKey =
   | "card-icons"
   | "card-address"
   | "card-back"
-  | "card-front";
+  | "card-front"
+  | "card-marie-icons"
+  | "card-marie-address"
+  | "card-marie-front"
+  | "card-charles-icons"
+  | "card-charles-address"
+  | "card-charles-front";
 
 const sheetOrder: SheetKey[] = [
   "cover-paper",
@@ -44,7 +50,29 @@ const sheetOrder: SheetKey[] = [
   "card-address",
   "card-back",
   "card-front",
+  "card-marie-icons",
+  "card-marie-address",
+  "card-marie-front",
+  "card-charles-icons",
+  "card-charles-address",
+  "card-charles-front",
 ];
+
+const cardFaces: Record<
+  Exclude<SheetKey, "cover-paper" | "cover-navy" | "letter" | "invoice" | "receipt">,
+  { person: CardPerson; variant: "icons" | "address" | "back" | "front" }
+> = {
+  "card-icons": { person: cardIdentity, variant: "icons" },
+  "card-address": { person: cardIdentity, variant: "address" },
+  "card-back": { person: cardIdentity, variant: "back" },
+  "card-front": { person: cardIdentity, variant: "front" },
+  "card-marie-icons": { person: staffCards[1], variant: "icons" },
+  "card-marie-address": { person: staffCards[1], variant: "address" },
+  "card-marie-front": { person: staffCards[1], variant: "front" },
+  "card-charles-icons": { person: staffCards[2], variant: "icons" },
+  "card-charles-address": { person: staffCards[2], variant: "address" },
+  "card-charles-front": { person: staffCards[2], variant: "front" },
+};
 
 const envelopeKinds: { kind: EnvelopeAssetKind; filename: string }[] = [
   { kind: "envelope-print", filename: "open-envelope-navy-print.png" },
@@ -206,18 +234,11 @@ export function StationeryPrintPack({
           <PrintSheet sheetKey="receipt" width={A4.width} height={A4.height}>
             <ReceiptSheet copy={copy} locale={locale} />
           </PrintSheet>
-          <PrintSheet sheetKey="card-icons" width={cardBoard.width} height={cardBoard.height}>
-            <CardSheet copy={copy} variant="icons" />
-          </PrintSheet>
-          <PrintSheet sheetKey="card-address" width={cardBoard.width} height={cardBoard.height}>
-            <CardSheet copy={copy} variant="address" />
-          </PrintSheet>
-          <PrintSheet sheetKey="card-back" width={cardBoard.width} height={cardBoard.height}>
-            <CardSheet copy={copy} variant="back" />
-          </PrintSheet>
-          <PrintSheet sheetKey="card-front" width={cardBoard.width} height={cardBoard.height}>
-            <CardSheet copy={copy} variant="front" />
-          </PrintSheet>
+          {(Object.keys(cardFaces) as (keyof typeof cardFaces)[]).map((key) => (
+            <PrintSheet key={key} sheetKey={key} width={cardBoard.width} height={cardBoard.height}>
+              <CardSheet copy={copy} variant={cardFaces[key].variant} person={cardFaces[key].person} />
+            </PrintSheet>
+          ))}
         </div>
         <div className="brand-print-stack">
           <PrintSheet width={1100} height={630}>

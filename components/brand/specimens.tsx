@@ -15,7 +15,15 @@ import {
   envelopeWindowStyle,
   type EnvelopeVariant,
 } from "@/lib/brand-export";
-import { cardIdentity, invoiceLines, invoiceTotal, money, paymentTransferDetails, type BrandCopy } from "@/lib/brand-guide";
+import {
+  cardIdentity,
+  invoiceLines,
+  invoiceTotal,
+  money,
+  paymentTransferDetails,
+  type BrandCopy,
+  type CardPerson,
+} from "@/lib/brand-guide";
 import type { InvoiceOverrides, LetterOverrides, ReceiptOverrides } from "@/lib/document-composer";
 import type { Locale } from "@/lib/i18n";
 
@@ -319,10 +327,12 @@ function QrMark({ alt }: { alt: string }) {
 
 function CardContacts({
   copy,
+  person,
   spelled,
   light,
 }: {
   copy: BrandCopy;
+  person: CardPerson;
   spelled?: boolean;
   light?: boolean;
 }) {
@@ -331,18 +341,18 @@ function CardContacts({
       <div>
         <p>
           <MailIcon />
-          <span>{cardIdentity.email}</span>
+          <span>{person.email}</span>
         </p>
         <p>
           <PinIcon />
           <span>
             {spelled ? `${copy.addressLabel}: ` : null}
-            {cardIdentity.address}
+            {person.address}
           </span>
         </p>
       </div>
       <div>
-        {cardIdentity.phones.map((phone) => (
+        {person.phones.map((phone) => (
           <p key={phone}>
             <PhoneIcon />
             <span>{phone}</span>
@@ -356,9 +366,11 @@ function CardContacts({
 export function CardSheet({
   copy,
   variant,
+  person = cardIdentity,
 }: {
   copy: BrandCopy;
   variant: "icons" | "address" | "back" | "front";
+  person?: CardPerson;
 }) {
   if (variant === "back") {
     return (
@@ -382,10 +394,10 @@ export function CardSheet({
         </div>
       </div>
       <div className="visit-id">
-        <p className="visit-name">{cardIdentity.name}</p>
-        <p className="visit-role">{cardIdentity.title}</p>
+        <p className="visit-name">{person.name}</p>
+        <p className="visit-role">{person.title}</p>
       </div>
-      <CardContacts copy={copy} spelled={false} light={!navy} />
+      <CardContacts copy={copy} person={person} spelled={variant === "address"} light={!navy} />
     </article>
   );
 }

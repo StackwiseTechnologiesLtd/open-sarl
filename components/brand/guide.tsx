@@ -23,13 +23,77 @@ import {
   contrastPairs,
   contrastRatio,
   cardBoard,
+  cardIdentity,
   logoHeights,
+  staffCards,
+  type BrandCopy,
   type BrandSectionId,
+  type CardPerson,
 } from "@/lib/brand-guide";
 import { AdminDashboardBar } from "@/components/admin/admin-dashboard-bar";
 import { AdminSignOutButton } from "@/components/admin-sign-out-button";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { mailUiCopy } from "@/lib/mail/ui-copy";
+
+function PersonCards({
+  person,
+  copy,
+  exportLabels,
+  includeBack,
+}: {
+  person: CardPerson;
+  copy: BrandCopy;
+  exportLabels: BoardExportLabels;
+  includeBack: boolean;
+}) {
+  const slug = person.id === "dean" ? "open-card" : `open-card-${person.id}`;
+  return (
+    <div className="card-person">
+      <h3 className="brand-documents-heading">{person.name}</h3>
+      <p className="brand-rule">{person.title}</p>
+      <div className="card-grid">
+        <Board
+          width={cardBoard.width}
+          height={cardBoard.height}
+          label={`${copy.cardPaperIcons} · ${copy.cardMeta}`}
+          export={{ mode: "board", filename: `${slug}-icons`, width: cardBoard.width, height: cardBoard.height }}
+          exportLabels={exportLabels}
+        >
+          <CardSheet copy={copy} variant="icons" person={person} />
+        </Board>
+        <Board
+          width={cardBoard.width}
+          height={cardBoard.height}
+          label={`${copy.cardPaperAddress} · ${copy.cardMeta}`}
+          export={{ mode: "board", filename: `${slug}-address`, width: cardBoard.width, height: cardBoard.height }}
+          exportLabels={exportLabels}
+        >
+          <CardSheet copy={copy} variant="address" person={person} />
+        </Board>
+        {includeBack ? (
+          <Board
+            width={cardBoard.width}
+            height={cardBoard.height}
+            label={`${copy.cardNavyBack} · ${copy.cardMeta}`}
+            export={{ mode: "board", filename: "open-card-back", width: cardBoard.width, height: cardBoard.height }}
+            exportLabels={exportLabels}
+          >
+            <CardSheet copy={copy} variant="back" />
+          </Board>
+        ) : null}
+        <Board
+          width={cardBoard.width}
+          height={cardBoard.height}
+          label={`${copy.cardNavyFront} · ${copy.cardMeta}`}
+          export={{ mode: "board", filename: person.id === "dean" ? "open-card-front" : `${slug}-front`, width: cardBoard.width, height: cardBoard.height }}
+          exportLabels={exportLabels}
+        >
+          <CardSheet copy={copy} variant="front" person={person} />
+        </Board>
+      </div>
+    </div>
+  );
+}
 
 export function BrandGuide({ locale }: { locale: Locale }) {
   const copy = brandGuide[locale];
@@ -436,44 +500,15 @@ export function BrandGuide({ locale }: { locale: Locale }) {
           <h2>{copy.cardsTitle}</h2>
           <p className="brand-prose">{copy.cardsBody}</p>
           <p className="brand-rule">{copy.cardsRule}</p>
-          <div className="card-grid">
-            <Board
-              width={cardBoard.width}
-              height={cardBoard.height}
-              label={`${copy.cardPaperIcons} · ${copy.cardMeta}`}
-              export={{ mode: "board", filename: "open-card-icons", width: cardBoard.width, height: cardBoard.height }}
+          {staffCards.map((person) => (
+            <PersonCards
+              key={person.id}
+              person={person}
+              copy={copy}
               exportLabels={exportLabels}
-            >
-              <CardSheet copy={copy} variant="icons" />
-            </Board>
-            <Board
-              width={cardBoard.width}
-              height={cardBoard.height}
-              label={`${copy.cardPaperAddress} · ${copy.cardMeta}`}
-              export={{ mode: "board", filename: "open-card-address", width: cardBoard.width, height: cardBoard.height }}
-              exportLabels={exportLabels}
-            >
-              <CardSheet copy={copy} variant="address" />
-            </Board>
-            <Board
-              width={cardBoard.width}
-              height={cardBoard.height}
-              label={`${copy.cardNavyBack} · ${copy.cardMeta}`}
-              export={{ mode: "board", filename: "open-card-back", width: cardBoard.width, height: cardBoard.height }}
-              exportLabels={exportLabels}
-            >
-              <CardSheet copy={copy} variant="back" />
-            </Board>
-            <Board
-              width={cardBoard.width}
-              height={cardBoard.height}
-              label={`${copy.cardNavyFront} · ${copy.cardMeta}`}
-              export={{ mode: "board", filename: "open-card-front", width: cardBoard.width, height: cardBoard.height }}
-              exportLabels={exportLabels}
-            >
-              <CardSheet copy={copy} variant="front" />
-            </Board>
-          </div>
+              includeBack={person.id === cardIdentity.id}
+            />
+          ))}
         </section>
 
         <section className="brand-section" id="documents">

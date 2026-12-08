@@ -81,13 +81,44 @@ export const cardBoard = {
   height: Math.round((625 * cardArtboard.height) / cardArtboard.width),
 } as const;
 
+export type CardPerson = {
+  id: string;
+  name: string;
+  title: string;
+  email: string;
+  address: string;
+  phones: readonly string[];
+};
+
 export const cardIdentity = {
+  id: "dean",
   name: "Ir DEAN ERIC MULIMBI",
   title: "Dir. Gérant / CEO",
   email: contactEmail,
   address: officeAddress,
   phones: ["+243 994 261 675", "+243 814 279 213"],
-} as const;
+} as const satisfies CardPerson;
+
+/** Same card as the managing director, one holder per face. The navy back is shared. */
+export const staffCards = [
+  cardIdentity,
+  {
+    id: "marie",
+    name: "Marie France Bashizi",
+    title: "Directrice Générale",
+    email: "mf2dean@gmail.com",
+    address: officeAddress,
+    phones: ["+243 994 202 944"],
+  },
+  {
+    id: "charles",
+    name: "Charles Irenge Katutu",
+    title: "Administrateur-Financier",
+    email: "irengecharles795@gmail.com",
+    address: officeAddress,
+    phones: ["+243 974 160 279"],
+  },
+] as const satisfies readonly CardPerson[];
 
 export const invoiceLines = [
   { amount: 3600, qty: "8", fr: { title: "Diagnostic et cadrage", unit: "jours" }, en: { title: "Diagnostic and framing", unit: "days" } },
@@ -308,9 +339,9 @@ const fr = {
   receiptPlace: "Kinshasa, le 28 août 2024",
   cardsTitle: "Cartes de visite",
   cardsBody:
-    `Format 85 × 55 mm. Le recto papier porte le QR du site, le logo, et les coordonnées imprimées : Kinshasa, les deux lignes mobiles, l’adresse du siège et ${correspondence.email}. Le verso marine est le verrouillage blanc, seul. La carte marine reprend le recto quand le fond doit être sombre.`,
+    `Format 85 × 55 mm. Le recto papier porte le QR du site, le logo et les coordonnées imprimées. Ir Dean Eric Mulimbi : les deux lignes mobiles, l’adresse du siège et ${correspondence.email}. Marie France Bashizi, Directrice Générale : +243 994 202 944, mf2dean@gmail.com. Charles Irenge Katutu, Administrateur-Financier : +243 974 160 279, irengecharles795@gmail.com. Le verso marine est le verrouillage blanc, seul, commun aux trois cartes.`,
   cardsRule:
-    "Les coordonnées imprimées sur la carte, les lettres et les enveloppes sont les mêmes. Lettres et factures : une rangée dans le bandeau marine. Enveloppes : la même rangée, directement sur le fond, sans bandeau.",
+    "La carte du gérant reprend les coordonnées des lettres et des enveloppes. Les autres cartes portent le nom, la fonction, le téléphone et l’e-mail de la personne, avec la même adresse du siège. Lettres et factures : une rangée dans le bandeau marine. Enveloppes : la même rangée, directement sur le fond, sans bandeau.",
   cardPaperIcons: "Recto papier · icônes",
   cardPaperAddress: "Recto papier · adresse en toutes lettres",
   cardNavyBack: "Verso marine",
@@ -342,10 +373,16 @@ const fr = {
       letter: "Lettre",
       invoice: "Facture",
       receipt: "Reçu",
-      "card-icons": "Carte · icônes",
-      "card-address": "Carte · adresse",
+      "card-icons": "Carte · Dean Eric · icônes",
+      "card-address": "Carte · Dean Eric · adresse",
       "card-back": "Carte · verso marine",
-      "card-front": "Carte · recto marine",
+      "card-front": "Carte · Dean Eric · recto marine",
+      "card-marie-icons": "Carte · Marie France Bashizi · icônes",
+      "card-marie-address": "Carte · Marie France Bashizi · adresse",
+      "card-marie-front": "Carte · Marie France Bashizi · recto marine",
+      "card-charles-icons": "Carte · Charles Irenge Katutu · icônes",
+      "card-charles-address": "Carte · Charles Irenge Katutu · adresse",
+      "card-charles-front": "Carte · Charles Irenge Katutu · recto marine",
     },
   },
   exportSvg: "SVG",
@@ -536,9 +573,9 @@ const en = {
   receiptPlace: "Kinshasa, 28 August 2024",
   cardsTitle: "Business cards",
   cardsBody:
-    `85 × 55 mm. The paper front carries the site QR, the logo, and the printed details: Kinshasa office, both mobile lines, the registered address, and ${correspondence.email}. The navy back is the white lockup, alone. The navy front repeats the contact side when the field must be dark.`,
+    `85 × 55 mm. The paper front carries the site QR, the logo, and the printed details. Ir Dean Eric Mulimbi: both mobile lines, the registered address, and ${correspondence.email}. Marie France Bashizi, Directrice Générale: +243 994 202 944, mf2dean@gmail.com. Charles Irenge Katutu, Administrateur-Financier: +243 974 160 279, irengecharles795@gmail.com. The navy back is the white lockup, alone, and is shared by all three cards.`,
   cardsRule:
-    "The printed details on the card, letters, and envelopes match. Letters and invoices: one row in the navy band. Envelopes: the same row on the field, with no band.",
+    "The managing director’s card matches the letter and the envelope. The other cards carry that person’s name, title, phone, and email, with the same registered address. Letters and invoices: one row in the navy band. Envelopes: the same row on the field, with no band.",
   cardPaperIcons: "Paper front · icons",
   cardPaperAddress: "Paper front · address spelled out",
   cardNavyBack: "Navy back",
@@ -570,10 +607,16 @@ const en = {
       letter: "Letter",
       invoice: "Invoice",
       receipt: "Receipt",
-      "card-icons": "Card · icons",
-      "card-address": "Card · address",
+      "card-icons": "Card · Dean Eric · icons",
+      "card-address": "Card · Dean Eric · address",
       "card-back": "Card · navy back",
-      "card-front": "Card · navy front",
+      "card-front": "Card · Dean Eric · navy front",
+      "card-marie-icons": "Card · Marie France Bashizi · icons",
+      "card-marie-address": "Card · Marie France Bashizi · address",
+      "card-marie-front": "Card · Marie France Bashizi · navy front",
+      "card-charles-icons": "Card · Charles Irenge Katutu · icons",
+      "card-charles-address": "Card · Charles Irenge Katutu · address",
+      "card-charles-front": "Card · Charles Irenge Katutu · navy front",
     },
   },
   exportSvg: "SVG",

@@ -1,4 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { CardSheet } from "@/components/brand/specimens";
 import {
   brandColors,
   brandGuide,
@@ -8,6 +11,7 @@ import {
   contrastRatio,
   correspondence,
   invoiceLines,
+  staffCards,
   invoiceTotal,
   navy,
   paper,
@@ -47,6 +51,43 @@ describe("brand guide", () => {
     expect(correspondence.email).toBe(contactEmail);
     expect(stationeryFooterItems()).toContain(contactEmail);
     expect(stationeryFooterItems().join(" ")).not.toContain("gmail.com");
+  });
+
+  it("prints a card for each named holder", () => {
+    expect(staffCards.map((person) => person.name)).toEqual([
+      "Ir DEAN ERIC MULIMBI",
+      "Marie France Bashizi",
+      "Charles Irenge Katutu",
+    ]);
+    expect(staffCards[1]).toMatchObject({
+      title: "Directrice Générale",
+      email: "mf2dean@gmail.com",
+      phones: ["+243 994 202 944"],
+    });
+    expect(staffCards[2]).toMatchObject({
+      title: "Administrateur-Financier",
+      email: "irengecharles795@gmail.com",
+      phones: ["+243 974 160 279"],
+    });
+    expect(brandGuide.fr.printPack.sheets["card-marie-front"]).toContain("Marie France Bashizi");
+    expect(brandGuide.en.printPack.sheets["card-charles-front"]).toContain("Charles Irenge Katutu");
+  });
+
+  it("renders each holder's name, title, phone, and email on the card", () => {
+    for (const person of staffCards) {
+      const html = renderToStaticMarkup(
+        createElement(CardSheet, { copy: brandGuide.en, variant: "front", person }),
+      );
+      expect(html).toContain(person.name);
+      expect(html).toContain(person.title);
+      expect(html).toContain(person.email);
+      for (const phone of person.phones) expect(html).toContain(phone);
+    }
+    const back = renderToStaticMarkup(
+      createElement(CardSheet, { copy: brandGuide.fr, variant: "back" }),
+    );
+    expect(back).not.toContain("Marie France Bashizi");
+    expect(back).not.toContain("mf2dean@gmail.com");
   });
 
   it("links the public site footer to About", () => {
