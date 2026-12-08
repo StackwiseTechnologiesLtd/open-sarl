@@ -16,6 +16,7 @@ function blockKey(block: TextBlock, index: number) {
   }
   if (block.kind === "project") return `project-${index}-${block.title}`;
   if (block.kind === "ul" || block.kind === "ol") return `${block.kind}-${index}-${block.items[0]?.slice(0, 16) ?? ""}`;
+  if (block.kind === "table") return `table-${index}-${block.rows[0]?.[0] ?? ""}`;
   return `cols-${index}-${block.columns[0]?.title ?? ""}`;
 }
 
@@ -63,6 +64,30 @@ export function BlockView({ block }: { block: TextBlock }) {
         ))}
         <p className="doc-project-tags">{block.tags}</p>
       </article>
+    );
+  }
+  if (block.kind === "table") {
+    return (
+      <table className="doc-matrix">
+        <thead>
+          <tr>
+            {block.headers.map((header) => (
+              <th key={header} scope="col">
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row) => (
+            <tr key={row[0]}>
+              {row.map((cell, cellIndex) => (
+                <td key={`${row[0]}-${cellIndex}`}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     );
   }
   return (

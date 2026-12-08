@@ -1067,6 +1067,37 @@
   margin-bottom: 0.05rem;
 }
 
+.stat-doc-body.is-pack .doc-matrix {
+  width: 100%;
+  margin: 0 0 0.35rem;
+  border-collapse: collapse;
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+.stat-doc-body.is-pack .doc-matrix th,
+.stat-doc-body.is-pack .doc-matrix td {
+  padding: 0.22rem 0.32rem 0.28rem 0;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, #000068 14%, #d7dbe3);
+}
+
+.stat-doc-body.is-pack .doc-matrix th {
+  color: #000068;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.stat-doc-body.is-pack .doc-matrix td:first-child {
+  width: 24%;
+  padding-right: 0.4rem;
+  color: #000068;
+  font-weight: 650;
+}
+
 .stat-doc-body.is-pack .doc-two-col {
   gap: 0.45rem;
   margin-bottom: 0.15rem;

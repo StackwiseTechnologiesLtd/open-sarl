@@ -29,6 +29,7 @@ function blockText(block: TextBlock): string[] {
   }
   if (block.kind === "project") return [block.title, block.meta, block.tags];
   if (block.kind === "ul" || block.kind === "ol") return block.items;
+  if (block.kind === "table") return [...block.headers, ...block.rows.flat()];
   return block.columns.flatMap((column) => [column.title, ...column.items]);
 }
 

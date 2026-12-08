@@ -11,6 +11,7 @@ export type TextBlock =
   | { kind: "ul"; items: string[] }
   | { kind: "ol"; items: string[] }
   | { kind: "cols"; columns: { title: string; items: string[] }[] }
+  | { kind: "table"; headers: readonly [string, string, string]; rows: readonly (readonly [string, string, string])[] }
   | { kind: "project"; title: string; meta: string; sections: ProjectSection[]; tags: string };
 
 export type BrandedPage =
