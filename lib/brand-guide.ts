@@ -84,7 +84,7 @@ export const cardBoard = {
 export const cardIdentity = {
   name: "Ir DEAN ERIC MULIMBI",
   title: "Dir. Gérant / CEO",
-  email: "deancin@gmail.com",
+  email: contactEmail,
   address: officeAddress,
   phones: ["+243 994 261 675", "+243 814 279 213"],
 } as const;
@@ -241,7 +241,7 @@ const fr = {
   envelopeMetaPaperPlain: "Paysage · papier · sans fenêtre",
   letterTitle: "Lettre officielle",
   letterBody:
-    "La lettre reprend la couverture en plus serré : coin marine, adresse du site en haut à droite, logo, puis le texte. Les intertitres sont en capitales, marine, sans puce décorative. Le pied est un bandeau marine pleine largeur : les deux lignes mobiles, l’adresse à Kinshasa et l’e-mail du gérant.",
+    `La lettre reprend la couverture en plus serré : coin marine, adresse du site en haut à droite, logo, puis le texte. Les intertitres sont en capitales, marine, sans puce décorative. Le pied est un bandeau marine pleine largeur : les deux lignes mobiles, l’adresse à Kinshasa et ${correspondence.email}.`,
   letterMeta: "A4 · 210 × 297 mm",
   letterDate: "28 août 2024",
   letterToLabel: "À.",
@@ -308,7 +308,7 @@ const fr = {
   receiptPlace: "Kinshasa, le 28 août 2024",
   cardsTitle: "Cartes de visite",
   cardsBody:
-    "Format 85 × 55 mm. Le recto papier porte le QR du site, le logo, et les coordonnées du gérant telles qu’imprimées : Kinshasa, les deux lignes mobiles, l’adresse du siège. Le verso marine est le verrouillage blanc, seul. La carte marine reprend le recto quand le fond doit être sombre.",
+    `Format 85 × 55 mm. Le recto papier porte le QR du site, le logo, et les coordonnées imprimées : Kinshasa, les deux lignes mobiles, l’adresse du siège et ${correspondence.email}. Le verso marine est le verrouillage blanc, seul. La carte marine reprend le recto quand le fond doit être sombre.`,
   cardsRule:
     "Les coordonnées imprimées sur la carte, les lettres et les enveloppes sont les mêmes. Lettres et factures : une rangée dans le bandeau marine. Enveloppes : la même rangée, directement sur le fond, sans bandeau.",
   cardPaperIcons: "Recto papier · icônes",
@@ -469,7 +469,7 @@ const en = {
   envelopeMetaPaperPlain: "Landscape · paper · no window",
   letterTitle: "Official letter",
   letterBody:
-    "The letter is the cover, tightened: a navy corner, the site address at the top right, the logo, then the text. Section labels are capitals, in navy, without decorative bullets. The footer is a full-width navy band: both mobile lines, the Kinshasa office address, and the managing director’s email.",
+    `The letter is the cover, tightened: a navy corner, the site address at the top right, the logo, then the text. Section labels are capitals, in navy, without decorative bullets. The footer is a full-width navy band: both mobile lines, the Kinshasa office address, and ${correspondence.email}.`,
   letterMeta: "A4 · 210 × 297 mm",
   letterDate: "28 August 2024",
   letterToLabel: "To.",
@@ -536,7 +536,7 @@ const en = {
   receiptPlace: "Kinshasa, 28 August 2024",
   cardsTitle: "Business cards",
   cardsBody:
-    "85 × 55 mm. The paper front carries the site QR, the logo, and the managing director’s details as printed: Kinshasa office, both mobile lines, and the registered address. The navy back is the white lockup, alone. The navy front repeats the contact side when the field must be dark.",
+    `85 × 55 mm. The paper front carries the site QR, the logo, and the printed details: Kinshasa office, both mobile lines, the registered address, and ${correspondence.email}. The navy back is the white lockup, alone. The navy front repeats the contact side when the field must be dark.`,
   cardsRule:
     "The printed details on the card, letters, and envelopes match. Letters and invoices: one row in the navy band. Envelopes: the same row on the field, with no band.",
   cardPaperIcons: "Paper front · icons",

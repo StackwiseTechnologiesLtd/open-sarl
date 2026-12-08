@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { brandedContactLine } from "./branded-document-model";
 import { brandedDocumentText, everyCatalogDocumentIsBranded, getBrandedDocument } from "./branded-documents";
-import { cardIdentity } from "./brand-guide";
+import { cardIdentity, correspondence } from "./brand-guide";
 import { documentCatalog, documentSharePath, isDocumentId } from "./documents";
 
 describe("branded source documents", () => {
@@ -28,7 +28,8 @@ describe("branded source documents", () => {
 
   it("prints the stationery contact line, not a placeholder", () => {
     const line = brandedContactLine("en");
-    expect(line).toContain(cardIdentity.email);
+    expect(line).toContain(correspondence.email);
+    expect(line).not.toContain("gmail.com");
     expect(line).toContain(cardIdentity.phones[0]);
     expect(line).toContain("www.opensarl.com");
   });

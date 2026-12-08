@@ -11,9 +11,10 @@ import {
   invoiceTotal,
   navy,
   paper,
+  stationeryFooterItems,
 } from "./brand-guide";
 import { getDictionary } from "./i18n";
-import { siteHost } from "./site";
+import { contactEmail, siteHost } from "./site";
 
 describe("brand guide", () => {
   it("keeps the same sections in French and English", () => {
@@ -40,6 +41,12 @@ describe("brand guide", () => {
 
   it("uses the published site host on correspondence", () => {
     expect(correspondence.site).toBe(siteHost);
+  });
+
+  it("prints the company email on stationery", () => {
+    expect(correspondence.email).toBe(contactEmail);
+    expect(stationeryFooterItems()).toContain(contactEmail);
+    expect(stationeryFooterItems().join(" ")).not.toContain("gmail.com");
   });
 
   it("links the public site footer to About", () => {
