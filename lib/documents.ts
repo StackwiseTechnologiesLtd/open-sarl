@@ -18,7 +18,7 @@ export const documentCatalog: DocumentEntry[] = [
   },
   {
     id: "capability-bilingual",
-    downloadName: "OPEN_Capability_Statement_Bilingual_EN-FR.pdf",
+    downloadName: "OPEN_Capability_Statement_EN-FR_Nov2026.pdf",
     titleKey: "capabilityBilingual",
   },
   {

@@ -829,7 +829,7 @@ const dictionaries = {
       backToList: "Retour à la liste des documents",
       titles: {
         capabilityUsDrcEn: "Capability Statement : US / RDC (EN)",
-        capabilityBilingual: "Capability Statement : bilingue EN / FR",
+        capabilityBilingual: "Note de capacités EN / FR · novembre 2026",
         projectSheetsDonor: "Fiches projets : bailleurs (EN)",
       },
     },
@@ -1742,7 +1742,7 @@ const dictionaries = {
       backToList: "Back to document list",
       titles: {
         capabilityUsDrcEn: "Capability Statement : US / DRC (EN)",
-        capabilityBilingual: "Capability Statement : bilingual EN / FR",
+        capabilityBilingual: "Capability statement EN / FR · November 2026",
         projectSheetsDonor: "Project sheets : donors (EN)",
       },
     },

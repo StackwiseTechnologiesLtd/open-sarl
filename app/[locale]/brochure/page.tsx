@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import "@/app/brand-guide.css";
 import { CapabilityBrochure } from "@/components/capability-brochure";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { createPageMetadata } from "@/lib/page-metadata";

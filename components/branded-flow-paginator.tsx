@@ -29,11 +29,26 @@ export function paginateBlocks(blocks: TextBlock[], bodyEl: HTMLElement): TextBl
   for (const block of blocks) {
     const trial = [...current, block];
     if (!fits(trial) && current.length > 0) {
-      pages.push(current);
-      current = [block];
-      if (!fits(current)) {
+      const last = current[current.length - 1];
+      const prev = current[current.length - 2];
+      const lead =
+        last?.kind === "p" && prev?.kind === "h"
+          ? current.slice(-2)
+          : last?.kind === "h"
+            ? current.slice(-1)
+            : [];
+      const stay = lead.length ? current.slice(0, -lead.length) : current;
+      const carried = [...lead, block];
+      if (lead.length > 0 && stay.length > 0 && fits(carried)) {
+        pages.push(stay);
+        current = carried;
+      } else {
         pages.push(current);
-        current = [];
+        current = [block];
+        if (!fits(current)) {
+          pages.push(current);
+          current = [];
+        }
       }
     } else {
       current = trial;
@@ -69,6 +84,7 @@ export function BrandedFlowPaginator({ blocks, bodyClassName, sectionKey, onShee
           if ("text" in b && typeof b.text === "string") return b.text.slice(0, 20);
           if (b.kind === "ul" || b.kind === "ol") return b.items.length;
           if (b.kind === "cols") return b.columns.map((c) => c.title).join("+");
+          if (b.kind === "table") return b.rows.map((row) => row[0]).join("+");
           return b.kind;
         })
         .join("|"),
@@ -76,11 +92,29 @@ export function BrandedFlowPaginator({ blocks, bodyClassName, sectionKey, onShee
   );
 
   useLayoutEffect(() => {
-    const body = measureHostRef.current?.querySelector(".stat-doc-body");
-    if (!(body instanceof HTMLElement)) return;
-    const next = paginateBlocks(blocks, body);
-    setPages(next);
-    onSheetCount?.(next.length);
+    let cancelled = false;
+
+    function measure() {
+      const body = measureHostRef.current?.querySelector(".stat-doc-body");
+      if (!(body instanceof HTMLElement) || body.clientHeight <= 0) return false;
+      const next = paginateBlocks(blocks, body);
+      if (cancelled) return true;
+      setPages(next);
+      onSheetCount?.(next.length);
+      return true;
+    }
+
+    // flushSync cannot run inside the layout effect itself.
+    queueMicrotask(() => {
+      if (cancelled || measure()) return;
+      requestAnimationFrame(() => {
+        if (!cancelled) measure();
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [blockSignature, blocks, onSheetCount]);
 
   return (

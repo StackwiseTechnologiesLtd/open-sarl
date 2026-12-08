@@ -23,6 +23,14 @@ describe("branded source documents", () => {
       const text = brandedDocumentText(doc.pages);
       expect(text).not.toMatch(/\[Insert|\[Insérer/i);
       expect(text.length).toBeGreaterThan(400);
+      if (entry.id === "capability-bilingual") {
+        expect(text).toContain("From infrastructure priorities to financeable, deliverable projects");
+        expect(text).toContain("Des priorités d’infrastructures aux projets finançables et réalisables");
+        expect(text).toContain("01 · Pipeline and opportunity screening");
+        expect(text).toContain("01 · Portefeuilles et opportunités");
+        expect(text).toContain("deancin@gmail.com");
+        expect(text).toContain("www.linkedin.com/in/dean-eric-mulimbi");
+      }
     }
   });
 
