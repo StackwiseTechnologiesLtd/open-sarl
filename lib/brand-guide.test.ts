@@ -59,6 +59,10 @@ describe("brand guide", () => {
       "Marie France Bashizi",
       "Charles Irenge Katutu",
     ]);
+    expect(staffCards[0]).toMatchObject({
+      title: "Founder | Principle",
+      email: contactEmail,
+    });
     expect(staffCards[1]).toMatchObject({
       title: "Directrice Générale",
       email: "mf2dean@gmail.com",

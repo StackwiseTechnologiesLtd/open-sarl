@@ -29,6 +29,7 @@ describe("branded source documents", () => {
   it("prints the stationery contact line, not a placeholder", () => {
     const line = brandedContactLine("en");
     expect(line).toContain(correspondence.email);
+    expect(line).toContain("contact@opensarl.com");
     expect(line).not.toContain("gmail.com");
     expect(line).toContain(cardIdentity.phones[0]);
     expect(line).toContain("www.opensarl.com");

@@ -26,7 +26,7 @@ export type BrandedDocument = {
 export function brandedContactLine(lang: "en" | "fr") {
   const branch =
     lang === "fr" ? "Branche conseil en infrastructures" : "Infrastructure advisory";
-  return `${branch}. ${cardIdentity.address} ${cardIdentity.email} · ${cardIdentity.phones.join(" · ")} · ${correspondence.site}`;
+  return `${branch}. ${cardIdentity.address} ${correspondence.email} · ${cardIdentity.phones.join(" · ")} · ${correspondence.site}`;
 }
 
 export function projectBlock(
