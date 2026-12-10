@@ -1,5 +1,5 @@
 import PostalMime from "postal-mime";
-import type { D1Database, ForwardableEmailMessage } from "@cloudflare/workers-types";
+import type { D1Database, ExportedHandler } from "@cloudflare/workers-types";
 
 const CONTACT = "contact@opensarl.com";
 const STORE_MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
@@ -14,6 +14,10 @@ type StoredAttachment = {
 export type MailWorkerEnv = {
   MAIL_DB: D1Database;
 };
+
+function nonEmptyAddresses(addresses: (string | undefined)[] | undefined): string[] {
+  return (addresses ?? []).filter((value): value is string => Boolean(value?.trim()));
+}
 
 function mailSnippet(text: string, max = 140): string {
   const flat = text.replace(/\s+/g, " ").trim();
@@ -122,8 +126,8 @@ async function persistInbound(
     .run();
 }
 
-export default {
-  async email(message: ForwardableEmailMessage, env: MailWorkerEnv): Promise<void> {
+const handler = {
+  async email(message, env: MailWorkerEnv): Promise<void> {
     if (!env.MAIL_DB) {
       console.error("[open-sarl-mail] MAIL_DB binding missing");
       await message.setReject("Mail store not configured");
@@ -131,15 +135,14 @@ export default {
     }
 
     try {
-      const raw = await new Response(message.raw).arrayBuffer();
+      const raw = await new Response(message.raw as unknown as BodyInit).arrayBuffer();
       const parsed = await PostalMime.parse(raw);
 
       const from =
         parsed.from?.address?.trim() || message.from?.trim() || "unknown-sender@invalid";
-      const to =
-        parsed.to?.map((a) => a.address).filter(Boolean) ??
-        (message.to ? [message.to] : [CONTACT]);
-      const cc = parsed.cc?.map((a) => a.address).filter(Boolean) ?? [];
+      const parsedTo = nonEmptyAddresses(parsed.to?.map((a) => a.address));
+      const to = parsedTo.length ? parsedTo : message.to ? [message.to] : [CONTACT];
+      const cc = nonEmptyAddresses(parsed.cc?.map((a) => a.address));
       const subject = parsed.subject ?? message.headers.get("subject") ?? "";
       const text = parsed.text ?? "";
       const html = parsed.html ?? "";
@@ -152,3 +155,5 @@ export default {
     }
   },
 } satisfies ExportedHandler<MailWorkerEnv>;
+
+export default handler;

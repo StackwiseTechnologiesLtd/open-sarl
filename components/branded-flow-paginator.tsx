@@ -168,8 +168,6 @@ export function BrandedFlowPaginator({ blocks, bodyClassName, sectionKey, onShee
       return true;
     }
 
-    setPages(null);
-
     queueMicrotask(() => {
       if (cancelled || measure()) return;
       requestAnimationFrame(() => {

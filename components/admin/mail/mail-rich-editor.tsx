@@ -30,6 +30,7 @@ function MailEditorToolbar({
   const [linkUrl, setLinkUrl] = useState("https://");
 
   if (!editor) return null;
+  const activeEditor = editor;
 
   function setLinkPanel(open: boolean) {
     setLinkOpen(open);
@@ -37,7 +38,7 @@ function MailEditorToolbar({
   }
 
   function openLinkEditor() {
-    const prev = editor.getAttributes("link").href as string | undefined;
+    const prev = activeEditor.getAttributes("link").href as string | undefined;
     setLinkUrl(prev ?? "https://");
     setLinkPanel(true);
   }
@@ -45,17 +46,17 @@ function MailEditorToolbar({
   function applyLink() {
     const url = linkUrl.trim();
     if (!url) {
-      editor.chain().focus().extendMarkRange("link").unsetLink().run();
+      activeEditor.chain().focus().extendMarkRange("link").unsetLink().run();
     } else {
       const href = /^https?:\/\//i.test(url) ? url : `https://${url}`;
-      editor.chain().focus().extendMarkRange("link").setLink({ href }).run();
+      activeEditor.chain().focus().extendMarkRange("link").setLink({ href }).run();
     }
     setLinkPanel(false);
-    editor.chain().focus().run();
+    activeEditor.chain().focus().run();
   }
 
   function removeLink() {
-    editor.chain().focus().extendMarkRange("link").unsetLink().run();
+    activeEditor.chain().focus().extendMarkRange("link").unsetLink().run();
     setLinkPanel(false);
   }
 

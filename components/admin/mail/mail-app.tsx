@@ -135,7 +135,8 @@ export function MailApp({ locale, dict }: { locale: Locale; dict: Dictionary }) 
     let cancelled = false;
     void fetch("/api/admin/mail/templates", { credentials: "include" })
       .then((r) => r.json())
-      .then((d: { items: MailTemplate[] }) => {
+      .then((data) => {
+        const d = data as { items: MailTemplate[] };
         if (!cancelled) setTemplates(d.items ?? []);
       });
     return () => {
