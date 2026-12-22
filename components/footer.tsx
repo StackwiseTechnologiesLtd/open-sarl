@@ -83,14 +83,10 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </div>
           </div>
         </div>
-        <div className="mt-2 flex w-full min-w-0 flex-col items-start justify-between gap-8 border-t border-white/10 pt-2 sm:mt-4 sm:pt-4 lg:mt-4 lg:flex-row lg:items-center">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-            <div className="flex gap-6 text-label-md text-white/40">
-              <Link href="https://stackwisetechnologies.com/en" className="hover:text-white">
-                Built and Developed by Stackwise Technologies Ltd.
-              </Link>
-            </div>
-          </div>
+        <div className="mt-2 flex w-full min-w-0 flex-col items-start justify-center gap-8 border-t border-white/10 pt-2 sm:mt-4 sm:pt-4 lg:mt-4 lg:flex-row lg:items-center">
+          <Link href="https://stackwisetechnologies.com/en" className="text-label-md text-white/40 hover:text-white">
+            Built and Developed by Stackwise Technologies Ltd.
+          </Link>
         </div>
       </div>
     </footer>
