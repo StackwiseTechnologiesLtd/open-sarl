@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { contactEmail, offices, resolveNavItemHref, type Dictionary, type Locale } from "@/lib/i18n";
+import Link from "next/link";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const home = `/${locale}`;
@@ -82,6 +82,11 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               </Link>
             </div>
           </div>
+        </div>
+        <div className="mt-2 flex w-full min-w-0 flex-col items-start justify-center gap-8 border-t border-white/10 pt-2 sm:mt-4 sm:pt-4 lg:mt-4 lg:flex-row lg:items-center">
+          <Link href="https://stackwisetechnologies.com/en" className="text-label-md text-white/40 hover:text-white">
+            Built and Developed by Stackwise Technologies Ltd.
+          </Link>
         </div>
       </div>
     </footer>
